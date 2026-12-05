@@ -209,11 +209,25 @@ comparison.
 ## Improving the Spark kernels with this repository's tools
 
 Once the model runs correctly, the rest of this repository is a worked method for making it faster on GB10.
-There are no packaged agent skills; the method is [`../REPORT.md`](../REPORT.md) §4 (the triage flow, with
-the tool used at each step), and the tools are in [`../scripts/`](../scripts/) and
-[`../harness/`](../harness/). I ran the original investigation with an LLM agent driving this loop, and the
-quickest way to start one is to give it §4 and §14 of the report, the harness for the kernel in question,
-and this guide. The short version:
+The method is [`../REPORT.md`](../REPORT.md) §4 (the triage flow, with the tool used at each step), and the
+tools are in [`../scripts/`](../scripts/) and [`../harness/`](../harness/).
+
+The agent-facing part lives in my other repository, [sparkforge](https://github.com/swesty/sparkforge) (see
+"The sparkforge route" below):
+
+- **The `gb10-kernel-planning` skill** ([`.agents/skills/gb10-kernel-planning/SKILL.md`](https://github.com/swesty/sparkforge/blob/main/.agents/skills/gb10-kernel-planning/SKILL.md)).
+  Before a kernel is designed or sized, it makes the agent list every claim the plan rests on, label each one
+  measured, published, read in code or unverified, and name an experiment for each unverified one.
+- **The knowledge pack it reads** ([`knowledge/`](https://github.com/swesty/sparkforge/tree/main/knowledge)).
+  `gb10.md` holds the measured hardware limits, and `playbooks/` has one page per kernel class (GEMV at one
+  token, GEMV at 2 to 5 rows for speculative verify, grouped MoE GEMV, GDN recurrence, QSA attention,
+  HyperConnection, sampler) with what was tried on GB10 and what it measured.
+
+Both are written for Qwen3.8-Flash-Next, which shares every kernel class with Qwen4.
+
+I ran the original investigation with an LLM agent driving this loop. The quickest way to start one is to
+give it §4 and §14 of the report, the sparkforge skill and the playbook for the kernel in question, the
+harness for that kernel, and this guide. The short version:
 
 1. **Measure the ceilings before anything else.** `mma_peak.cu` gives the tensor-core peak and `bw.py` the
    achievable bandwidth. GB10's are already in the report: BF16 124, FP8 249 and NVFP4 498 TFLOPS with
@@ -258,6 +272,62 @@ Some of the report's lessons (§14) save a day each on a Spark: exhaustive b12x 
 memory because the GPU and every process share the same 128 GB; Nsight Compute kernel replay cannot profile
 the full model for the same reason; and with chunked prefill every per-layer cost repeats once per chunk, so
 multiply before sizing a change.
+
+## The sparkforge route
+
+Everything above runs Qwen4 inside vLLM. [sparkforge](https://github.com/swesty/sparkforge) is a different
+approach: a Rust engine for one GB10 that reads a model's `config.json`, plans every kernel for those exact
+shapes, and generates CUDA with the dimensions fixed at compile time. It was built for Qwen3.8-Flash-Next,
+handles single-request decode only (no prefill GEMMs for this model family yet), and uses MTP for speculative
+decoding, so the DFlash2 work in this folder does not apply to it. Its kernel history is in
+[`docs/kernels.md`](https://github.com/swesty/sparkforge/blob/main/docs/kernels.md).
+
+On 2026-12-05 I ran its CPU-only planning commands (`sparkforge gaps`, `plan` and `emit`, sparkforge `main`
+at `b9261fc`) on the real Qwen4-35B-A3B configs. No GPU was involved, so everything below is the planner's
+view, not a measurement.
+
+**As shipped, it refuses the config, for two reasons.** Qwen4 configs name the family `qwen4_moe`, and
+sparkforge accepts only `qwen4_exp` (Flash-Next's name for the same architecture), so it never reaches the
+parser that knows the layers. Both Qwen4 checkpoints also store the PLE n-gram table as FP8, a format
+sparkforge's loader does not support (Flash-Next's table is NVFP4). The table is gathered a few rows per
+token, so it costs almost no bandwidth, but it needs an FP8 gather.
+
+**With those two bypassed** (family relabelled, PLE marked NVFP4, as a what-if, not a working config), it
+plans:
+
+| | Flash-Next | Qwen4, `local-inference-lab` checkpoint | Qwen4, `RadixArk` checkpoint |
+|---|---|---|---|
+| What is quantized | MXFP8 dense layers, NVFP4 experts | MXFP8 GDN and QSA projections, NVFP4 experts | NVFP4 experts only; the other 248 modules are BF16 |
+| Decode kernels generated / planned only | 28 / 1 | 26 / 10 | fewer generated: the MXFP8 GEMVs do not apply |
+| Weights read per decoded token | 7.39 GB | 4.13 GB | 5.37 GB |
+| Planner's ceiling at 235 GB/s, no speculative decoding | 31.8 tok/s | 56.9 tok/s | 43.7 tok/s |
+
+For the `local-inference-lab` checkpoint, 23 of Flash-Next's kernels are generated unchanged at Qwen4's
+shapes: the NVFP4 expert GEMVs, the MoE router, the GDN and QSA output projections, the HyperConnection
+kernels, the QSA indexer, attention and RoPE kernels, the PLE projections, `lm_head` and the samplers.
+
+The 10 that are only planned come from one cause. sparkforge's biggest fusions (the GDN input projection
+with its conv1d epilogue, the fused QSA input projection, and the MoE kernels that run routed and shared
+experts in one launch) need every member of the fusion in the same format. In both Qwen4 checkpoints a few
+of those members are BF16 where Flash-Next has MXFP8 (GDN `in_proj_a`/`in_proj_b`, the QSA index projection
+and the shared experts), so the planner splits the fusions and asks for standalone kernels that do not exist
+yet. `gdn_recurrence` also drops to planned-only; I did not check why.
+
+So a sparkforge port is three pieces of work, none of them a new kind of kernel:
+
+1. Accept `qwen4_moe` as another name for the `qwen4_exp` architecture.
+2. Add an FP8 variant of the PLE n-gram gather.
+3. Either generate mixed-format versions of the three fusions, or re-quantize the few BF16 members to MXFP8
+   so the existing fusions apply.
+
+Start from the `local-inference-lab/Qwen4-35B-A3B-NVFP4` checkpoint (the one eugr's recipe uses). It needs
+the least of item 3 and reads 23% fewer bytes per token than RadixArk's. The DFlash2 drafter was trained
+against the base model, not either quantization, so whether its acceptance length holds on this checkpoint
+under vLLM is a separate, untested question.
+
+To reproduce the planner's view, run `sparkforge gaps <config.json>` on the checkpoint's config; once the two
+blockers are fixed, `sparkforge emit <config.json> --out <dir>` writes the kernels and a `manifest.json` whose
+`status` field says which are `generated` and which are only `planned`.
 
 ## Known limits that carry over
 

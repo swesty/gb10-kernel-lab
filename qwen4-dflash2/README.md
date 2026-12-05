@@ -62,7 +62,7 @@ HTTP 400.
 | [`tests/stress_metrics.py`](tests/stress_metrics.py) | Per-request TTFT and decode speed for each stress phase, from vLLM's histograms in Prometheus |
 | [`tests/fetch_gsm8k.sh`](tests/fetch_gsm8k.sh) | Downloads the GSM8K test set (MIT) and checks its hash; the scripts above need it |
 | [`RESULTS.md`](RESULTS.md) | Every number, with conditions |
-| [`PORTING-DGX-SPARK.md`](PORTING-DGX-SPARK.md) | How to try this on a DGX Spark, which kernels will run there, how to use the rest of this repository to speed them up, and what is still unknown |
+| [`PORTING-DGX-SPARK.md`](PORTING-DGX-SPARK.md) | How to try this on a DGX Spark, which kernels will run there, how to use the rest of this repository (and the sparkforge kernel-planning skill) to speed them up, what porting to the sparkforge engine would take, and what is still unknown |
 
 ## Quick start (x86 + Blackwell RTX)
 
