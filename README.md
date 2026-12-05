@@ -26,6 +26,7 @@ with teacher-forced log-probabilities, and the full set passed a mixed-load soak
 | [`reference/b12x-1.5.0/`](reference/b12x-1.5.0/) | Unmodified b12x source as deployed, for reading alongside the report |
 | [`upstream/`](upstream/) | Triage of the bugs and improvements for b12x and the vLLM fork, with issue drafts (checked against current upstream) |
 | `work/` | Raw working files from the investigation |
+| [`qwen4-dflash2/`](qwen4-dflash2/) | **Separate project:** Qwen4-35B-A3B NVFP4 with RadixArk's DFlash2 drafter in vLLM (a two-file patch, serving recipe, test scripts and results from an RTX PRO 6000), plus a [guide to porting it to a DGX Spark](qwen4-dflash2/PORTING-DGX-SPARK.md) |
 
 Two large files are attached to the GitHub release instead of the tree: the 4-layer side-engine Nsight
 Compute report (`data/ncu/side-engine/main.ncu-rep`, 150 MB) and the live QSA selection dumps

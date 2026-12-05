@@ -1,0 +1,19 @@
+# Optional: the patched image plus the standalone b12x package, so `--moe-backend b12x` is available.
+# b12x kernels are CuTe DSL, JIT-compiled for the GPU they run on (sm_121a on a DGX Spark), and autotuned on
+# first use. On the RTX PRO 6000 (sm_120) b12x 1.5.1 gave correct output (GSM8K 46/48 with MTP-3); the in-tree
+# `--moe-backend flashinfer_b12x` did not (0/48). Do not confuse the two.
+#
+#   docker build -f Dockerfile.b12x -t vllm-openai:qwen4-dflash-taps-b12x .
+#
+# b12x 1.5.1 pins nvidia-cutlass-dsl==4.8.0, which the day-0 base ships (checked on amd64 only). The
+# constraints stop pip from replacing torch / flashinfer / triton / CUTLASS DSL under the prebuilt vLLM; if
+# pip cannot satisfy them on arm64, the build fails here rather than at serve time.
+ARG BASE=vllm-openai:qwen4-dflash-taps
+FROM ${BASE}
+RUN set -eux; \
+    pip list --format=freeze 2>/dev/null \
+      | grep -i -E '^(torch|flashinfer[a-z_-]*|triton|nvidia-cutlass-dsl[a-z0-9_-]*|apache-tvm-ffi|cuda-python|transformers|safetensors)==' \
+      > /tmp/constraints.txt; \
+    cat /tmp/constraints.txt; \
+    pip install --no-cache-dir -c /tmp/constraints.txt b12x==1.5.1; \
+    python3 -c "import importlib.util, torch; assert importlib.util.find_spec('b12x'); print('b12x ok, torch', torch.__version__)"

@@ -1,0 +1,167 @@
+diff --color -ru a/vllm/model_executor/models/config.py b/vllm/model_executor/models/config.py
+--- a/vllm/model_executor/models/config.py	2026-12-04 14:58:04
++++ b/vllm/model_executor/models/config.py	2026-12-04 14:58:16
+@@ -1629,14 +1629,19 @@
+                 "Qwen4Exp PLE/QSA does not support dual-batch overlap or microbatching"
+             )
+         spec_config = vllm_config.speculative_config
++        # homelab qwen4-dflash-taps: "dflash" added. Qwen4ExpModel now emits
++        # the aux hidden states a DFlash drafter reads; the PLE n-gram context
++        # is rebuilt from num_computed_tokens (rollback-safe for any proposer)
++        # and QSA sizes its decode path from num_speculative_tokens.
+         if spec_config is not None and spec_config.method not in {
+             "mtp",
+             "ngram",
+             "ngram_gpu",
++            "dflash",
+         }:
+             raise NotImplementedError(
+                 "Qwen4Exp speculative decoding supports only its native MTP "
+-                "checkpoint and linear n-gram proposers"
++                "checkpoint, linear n-gram proposers and (homelab patch) DFlash"
+             )
+ 
+ 
+diff --color -ru a/vllm/models/qwen4_exp/nvidia/model.py b/vllm/models/qwen4_exp/nvidia/model.py
+--- a/vllm/models/qwen4_exp/nvidia/model.py	2026-12-04 14:53:58
++++ b/vllm/models/qwen4_exp/nvidia/model.py	2026-12-04 14:54:55
+@@ -38,6 +38,7 @@
+     MambaStateShapes,
+     MixtureOfExperts,
+     MultiModalEmbeddings,
++    SupportsEagle3,
+     SupportsHCSP,
+     SupportsLoRA,
+     SupportsMRoPE,
+@@ -374,6 +375,7 @@
+         input_ids: torch.Tensor | None,
+         query_start_loc: torch.Tensor | None,
+         ngram_context: torch.Tensor | None,
++        aux_out: list[torch.Tensor] | None = None,
+     ) -> tuple[torch.Tensor, BlockOutput, torch.Tensor]:
+         if prev_block_output is None:
+             assert prev_injection is None
+@@ -407,6 +409,13 @@
+         if self.use_hc_sequence_parallel:
+             # Positions retain the full token axis for both text and MRoPE inputs.
+             block_input = sp_all_gather(block_input)[: positions.shape[-1]]
++        if aux_out is not None:
++            # homelab qwen4-dflash-taps: DFlash/EAGLE3 aux tap. This is the HC
++            # read-out of the multi-stream state that feeds this layer's
++            # attention, the tensor SGLang captures at attn_boundary.prepare
++            # (sgl-project/sglang#55182, qwen4_exp.py `_prepare_attn_stage`).
++            # Cloned: HC kernels may write block_input into a reused buffer.
++            aux_out.append(block_input.clone())
+         if self.layer_type == "linear_attention":
+             attn_out = self.linear_attn(hidden_states=block_input)
+         elif self.layer_type in _QSA_LAYER_TYPES:
+@@ -591,6 +600,28 @@
+         else:
+             self._mtp_hidden_buffer = None
+ 
++        # homelab qwen4-dflash-taps: layers whose attention input (the HC
++        # read-out) a DFlash/EAGLE3 drafter reads, in vLLM's aux-id semantics
++        # (id L = the stream entering layer L; eagle3_utils adds 1 to DFlash
++        # target_layer_ids, matching SGLang's +1). Fixed before CUDA-graph
++        # capture, like Qwen3.5's.
++        self.aux_hidden_state_layers: tuple[int, ...] = ()
++
++    def set_aux_hidden_state_layers(self, layers: tuple[int, ...]) -> None:
++        layers = tuple(sorted({int(layer) for layer in layers}))
++        num_layers = self.config.num_hidden_layers
++        bad = [layer for layer in layers if not 0 <= layer < num_layers]
++        if bad:
++            raise ValueError(
++                f"Qwen4Exp aux hidden state layers {bad} are outside "
++                f"[0, {num_layers}); a tap is a layer's attention input"
++            )
++        if get_pp_group().world_size > 1:
++            raise NotImplementedError(
++                "Qwen4Exp aux hidden states are not relayed across PP stages"
++            )
++        self.aux_hidden_state_layers = layers
++
+     def process_weights_after_loading(self) -> None:
+         buffers = (self.topk_indices_buffer, self._mtp_hidden_buffer)
+         if all(buffer is None or not buffer.is_meta for buffer in buffers):
+@@ -663,6 +694,8 @@
+         block_output = None
+         injection = None
+         last_layer = None
++        aux_layers = self.aux_hidden_state_layers
++        aux_hidden_states: list[torch.Tensor] = []
+         if self.start_layer < self.end_layer:
+             self._start_layer_ple_prefetch(
+                 self.layers[self.start_layer],
+@@ -689,6 +722,7 @@
+                 input_ids=input_ids,
+                 query_start_loc=query_start_loc,
+                 ngram_context=ngram_context,
++                aux_out=aux_hidden_states if layer_idx in aux_layers else None,
+             )
+             if deepstack_input_embeds is not None and layer_idx < len(
+                 deepstack_input_embeds
+@@ -756,6 +790,13 @@
+             # this tensor is needed by the final mixer regardless).
+             num_tokens = multi_hidden.shape[0]
+             self._mtp_hidden_buffer[:num_tokens].copy_(multi_hidden)
++        if aux_layers:
++            if len(aux_hidden_states) != len(aux_layers):
++                raise RuntimeError(
++                    f"captured {len(aux_hidden_states)} of {len(aux_layers)} "
++                    "Qwen4Exp aux hidden states"
++                )
++            return sample_hidden_states, aux_hidden_states
+         return sample_hidden_states
+ 
+     def load_weights(self, weights: Iterable[tuple[str, torch.Tensor]]) -> set[str]:
+@@ -805,6 +846,7 @@
+ class Qwen4ExpForCausalLM(
+     nn.Module,
+     HasInnerState,
++    SupportsEagle3,
+     SupportsHCSP,
+     SupportsLoRA,
+     SupportsMRoPE,
+@@ -897,6 +939,16 @@
+     def embed_input_ids(self, input_ids: torch.Tensor) -> torch.Tensor:
+         return self.model.embed_input_ids(input_ids)
+ 
++    # homelab qwen4-dflash-taps: the SupportsEagle3 defaults require an
++    # EagleModelMixin decoder, whose hidden+residual capture is wrong for a
++    # hyper-connection model; route to Qwen4ExpModel's own taps instead.
++    def set_aux_hidden_state_layers(self, layers: tuple[int, ...]) -> None:
++        self.model.set_aux_hidden_state_layers(layers)
++
++    def get_eagle3_default_aux_hidden_state_layers(self) -> tuple[int, ...]:
++        num_layers = self.config.num_hidden_layers
++        return (2, num_layers // 2, num_layers - 3)
++
+     @classmethod
+     def get_ple_mamba_state_dtype_from_config(
+         cls,
+@@ -1214,6 +1266,15 @@
+     def get_mtp_target_hidden_states(self) -> torch.Tensor | None:
+         return self.language_model.get_mtp_target_hidden_states()
+ 
++    # homelab qwen4-dflash-taps: this class inherits SupportsEagle3 through
++    # Qwen3_5ForConditionalGeneration, but the inherited setter asserts an
++    # EagleModelMixin decoder that Qwen4ExpModel is not.
++    def set_aux_hidden_state_layers(self, layers: tuple[int, ...]) -> None:
++        self.language_model.set_aux_hidden_state_layers(layers)
++
++    def get_eagle3_default_aux_hidden_state_layers(self) -> tuple[int, ...]:
++        return self.language_model.get_eagle3_default_aux_hidden_state_layers()
++
+     def forward(
+         self,
+         input_ids: torch.Tensor | None,
+@@ -1221,7 +1282,7 @@
+         intermediate_tensors: IntermediateTensors | None = None,
+         inputs_embeds: torch.Tensor | None = None,
+         **kwargs: object,
+-    ) -> torch.Tensor | IntermediateTensors:
++    ) -> torch.Tensor | IntermediateTensors | tuple[torch.Tensor, list[torch.Tensor]]:
+         if intermediate_tensors is not None:
+             inputs_embeds = None
+         if inputs_embeds is not None and get_pp_group().is_first_rank:

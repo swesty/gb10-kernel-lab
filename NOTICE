@@ -6,6 +6,9 @@ This repository contains modified and unmodified copies of third-party Apache-2.
 - vLLM (https://github.com/vllm-project/vllm), Apache License 2.0. Modified files are under
   recipe/mods/flashnext-gb10-fast/files/vllm/, patches/vllm/ and patches/container-snapshot-20261119/vllm/;
   the changes are described in REPORT.md and recorded as diffs in patches/.
+  qwen4-dflash2/overlay/qwen4-dflash-taps.patch is a diff against two vLLM files
+  (vllm/models/qwen4_exp/nvidia/model.py and vllm/model_executor/models/config.py); it is described in
+  qwen4-dflash2/overlay/README.md.
 - b12x (https://github.com/lukealonso/b12x), version 1.5.0, Apache License 2.0. reference/b12x-1.5.0/ is an
   unmodified copy for reading; modified files are under recipe/mods/flashnext-gb10-fast/files/b12x/,
   patches/b12x/ and patches/container-snapshot-20261119/b12x/.

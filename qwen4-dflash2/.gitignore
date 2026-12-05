@@ -1,0 +1,3 @@
+tests/gsm8k_test.jsonl
+out/
+__pycache__/
