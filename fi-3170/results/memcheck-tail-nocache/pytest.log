@@ -1,0 +1,43 @@
+flashinfer v0.7.7 @ 7ac8e6a8; tests: tests/experimental/b12x/moe/test_w4a16_e2e.py
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+.Fatal Python error: Aborted
+
+Current thread 0x0000eff86a814020 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/reference.py", line 179 in _make_fp4_lut
+  File "/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/reference.py", line 891 in moe_reference_w4a16_fp4_e8m0_k32
+  File "/tmp/src/tests/experimental/b12x/moe/test_w4a16_e2e.py", line 1954 in test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid
+  File "/usr/local/lib/python3.12/dist-packages/_pytest/python.py", line 187 in pytest_pyfunc_call
+  File "/usr/local/lib/python3.12/dist-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/usr/local/lib/python3.12/dist-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/usr/local/lib/python3.12/dist-packages/pluggy/_caller.py", line 197 in __call__
+  File "/usr/local/lib/python3.12/dist-packages/_pytest/python.py", line 1798 in runtest
+  File "/usr/local/lib/python3.12/dist-packages/_pytest/runner.py", line 184 in pytest_runtest_call
+  File "/usr/local/lib/python3.12/dist-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/usr/local/lib/python3.12/dist-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/usr/local/lib/python3.12/dist-packages/pluggy/_caller.py", line 197 in __call__
+  File "/usr/local/lib/python3.12/dist-packages/_pytest/runner.py", line 250 in <lambda>
+  File "/usr/local/lib/python3.12/dist-packages/_pytest/runner.py", line 361 in from_call
+  File "/usr/local/lib/python3.12/dist-packages/_pytest/runner.py", line 249 in call_and_report
+  File "/usr/local/lib/python3.12/dist-packages/_pytest/runner.py", line 139 in runtestprotocol
+  File "/usr/local/lib/python3.12/dist-packages/_pytest/runner.py", line 118 in pytest_runtest_protocol
+  File "/usr/local/lib/python3.12/dist-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/usr/local/lib/python3.12/dist-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/usr/local/lib/python3.12/dist-packages/pluggy/_caller.py", line 197 in __call__
+  File "/usr/local/lib/python3.12/dist-packages/_pytest/main.py", line 411 in pytest_runtestloop
+  File "/usr/local/lib/python3.12/dist-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/usr/local/lib/python3.12/dist-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/usr/local/lib/python3.12/dist-packages/pluggy/_caller.py", line 197 in __call__
+  File "/usr/local/lib/python3.12/dist-packages/_pytest/main.py", line 387 in _main
+  File "/usr/local/lib/python3.12/dist-packages/_pytest/main.py", line 333 in wrap_session
+  File "/usr/local/lib/python3.12/dist-packages/_pytest/main.py", line 380 in pytest_cmdline_main
+  File "/usr/local/lib/python3.12/dist-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/usr/local/lib/python3.12/dist-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/usr/local/lib/python3.12/dist-packages/pluggy/_caller.py", line 197 in __call__
+  File "/usr/local/lib/python3.12/dist-packages/_pytest/config/__init__.py", line 262 in _main
+  File "/usr/local/lib/python3.12/dist-packages/_pytest/config/__init__.py", line 286 in _console_main
+  File "/usr/local/lib/python3.12/dist-packages/pytest/__main__.py", line 9 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 198 in _run_module_as_main
+
+Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, torch._C, torch._C._dynamo.autograd_compiler, torch._C._dynamo.eval_frame, torch._C._dynamo.guards, torch._C._dynamo.utils, torch._C._fft, torch._C._linalg, torch._C._nested, torch._C._nn, torch._C._sparse, torch._C._special, cuda.bindings._internal.utils, cuda.bindings._internal.driver, cuda.bindings.cydriver, cuda.bindings.driver, cuda.bindings._internal.runtime_ptds, cuda.bindings._internal.runtime, cuda.bindings.cyruntime, cuda.bindings.runtime, cuda.bindings._internal.nvrtc, cuda.bindings.cynvrtc, cuda.bindings.nvrtc, tvm_ffi.core, markupsafe._speedups, charset_normalizer.md, charset_normalizer.cd, requests.packages.charset_normalizer.md, requests.packages.chardet.md, requests.packages.charset_normalizer.cd, requests.packages.chardet.cd, numpy.random._common, numpy.random.bit_generator, numpy.random._bounded_integers, numpy.random._pcg64, numpy.random._mt19937, numpy.random._generator, numpy.random._philox, numpy.random._sfc64, numpy.random.mtrand, cuda_utils (total: 42)
+pytest-exit 6

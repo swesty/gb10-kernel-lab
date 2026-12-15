@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="4" time="2.055" timestamp="2026-12-14T22:09:00.105891+00:00" hostname="8a331a14f37b"><testcase classname="tests.experimental.b12x.moe.test_micro_trellis" name="test_micro_trellis_matches_reference[False-8-1]" time="0.898" /><testcase classname="tests.experimental.b12x.moe.test_micro_trellis" name="test_micro_trellis_matches_reference[False-64-1]" time="0.092"><failure message="cutlass.base_dsl.common.DSLCudaRuntimeError: &#10;#x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) &#10; &#10;&#10;#x1B[0m&#10;  #x1B[94m= note:#x1B[0m error code 720&#10;  #x1B[94m= note:#x1B[0m &#10;- #x1B[1mError name: cudaErrorCooperativeLaunchTooLarge&#10;- Error code: 720&#10;- CUDA_TOOLKIT_PATH: not set&#10;- Target SM ARCH: sm_121a (from env manager)#x1B[0m&#10;&#10;#x1B[94m📊 GPU Information:#x1B[0m&#10;#x1B[1m- CUDA devices available: 1 (current: &lt;CUdevice 0&gt;)&#10;- Architecture: #x1B[94mBlackwell#x1B[0m (#x1B[92msm_121a#x1B[0m)&#10;[+2 more lines; full report in element text]">m = 1, mac = 64, intermediate_hadamard = False
+
+    @pytest.mark.skipif(not torch.cuda.is_available(), reason="requires CUDA")
+    @pytest.mark.parametrize("m", [1])
+    # mac=8 pins the single-CTA FC1 path (trellis_ksplit=1); mac=64 exercises
+    # the K-split global-scratch merge at the maximum split factor.
+    @pytest.mark.parametrize("mac", [8, 64])
+    @pytest.mark.parametrize("intermediate_hadamard", [False, True])
+    def test_micro_trellis_matches_reference(
+        m: int, mac: int, intermediate_hadamard: bool
+    ) -&gt; None:
+&gt;       got, want = _run_micro_trellis(
+            E=8,
+            m=m,
+            K=512,
+            n=256,
+            top_k=4,
+            seed=20260815,
+            mac=mac,
+            intermediate_hadamard=intermediate_hadamard,
+        )
+
+tests/experimental/b12x/moe/test_micro_trellis.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/experimental/b12x/moe/test_micro_trellis.py:92: in _run_micro_trellis
+    MoEMicroKernelBackend.launch(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/micro.py:6039: in launch
+    compiled_fn(
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/dsl.py:712: in jit_wrapper
+    return BaseDSL._call_jit_target(func, executor_name, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/dsl_lock.py:73: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/dsl.py:671: in _call_jit_target
+    return getattr(func._dsl_object, executor_name)(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/dsl.py:2971: in _func
+    return self._func_impl(funcBody, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/dsl.py:3023: in _func_impl
+    result = self.generate_mlir(
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/dsl.py:2585: in generate_mlir
+    jit_function.run_compiled_program(exe_args)
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1812: in run_compiled_program
+    return self._default_executor.run_compiled_program(exe_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1410: in run_compiled_program
+    raise e
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;cutlass.base_dsl.jit_executor.JitExecutor object at 0xfae9cc5d68d0&gt;
+exe_args = [275882480347808, 275882480345120, 275882480340896, 275882480340768, 275882480340640, 275882480341536, ...]
+
+    def run_compiled_program(self, exe_args: list[Any]) -&gt; int | None:
+        try:
+            packed_args = self._get_invoke_packed_args_func(self, exe_args)
+            self.capi_func(packed_args)
+            if not self._has_cuda_result:
+                return None
+            error_code = self._tls.cuda_result.value
+            if error_code == 0:
+                return error_code
+&gt;           raise cuda_helpers.create_cuda_runtime_error(
+                error_code, cuda_helpers.cudart.cudaError_t
+            )
+E           cutlass.base_dsl.common.DSLCudaRuntimeError: 
+E           #x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) 
+E            
+E           
+E           #x1B[0m
+E             #x1B[94m= note:#x1B[0m error code 720
+E             #x1B[94m= note:#x1B[0m 
+E           - #x1B[1mError name: cudaErrorCooperativeLaunchTooLarge
+E           - Error code: 720
+E           - CUDA_TOOLKIT_PATH: not set
+E           - Target SM ARCH: sm_121a (from env manager)#x1B[0m
+E           
+E           #x1B[94m📊 GPU Information:#x1B[0m
+E           #x1B[1m- CUDA devices available: 1 (current: &lt;CUdevice 0&gt;)
+E           - Architecture: #x1B[94mBlackwell#x1B[0m (#x1B[92msm_121a#x1B[0m)
+E           - Compatible SM archs: #x1B[92msm_121a#x1B[0m
+E           - Total Memory: #x1B[94m121.69 GB#x1B[0m
+
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1406: DSLCudaRuntimeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_micro_trellis" name="test_micro_trellis_matches_reference[True-8-1]" time="0.102" /><testcase classname="tests.experimental.b12x.moe.test_micro_trellis" name="test_micro_trellis_matches_reference[True-64-1]" time="0.100"><failure message="cutlass.base_dsl.common.DSLCudaRuntimeError: &#10;#x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) &#10; &#10;&#10;#x1B[0m&#10;  #x1B[94m= note:#x1B[0m error code 720&#10;  #x1B[94m= note:#x1B[0m &#10;- #x1B[1mError name: cudaErrorCooperativeLaunchTooLarge&#10;- Error code: 720&#10;- CUDA_TOOLKIT_PATH: not set&#10;- Target SM ARCH: sm_121a (from env manager)#x1B[0m&#10;&#10;#x1B[94m📊 GPU Information:#x1B[0m&#10;#x1B[1m- CUDA devices available: 1 (current: &lt;CUdevice 0&gt;)&#10;- Architecture: #x1B[94mBlackwell#x1B[0m (#x1B[92msm_121a#x1B[0m)&#10;[+2 more lines; full report in element text]">m = 1, mac = 64, intermediate_hadamard = True
+
+    @pytest.mark.skipif(not torch.cuda.is_available(), reason="requires CUDA")
+    @pytest.mark.parametrize("m", [1])
+    # mac=8 pins the single-CTA FC1 path (trellis_ksplit=1); mac=64 exercises
+    # the K-split global-scratch merge at the maximum split factor.
+    @pytest.mark.parametrize("mac", [8, 64])
+    @pytest.mark.parametrize("intermediate_hadamard", [False, True])
+    def test_micro_trellis_matches_reference(
+        m: int, mac: int, intermediate_hadamard: bool
+    ) -&gt; None:
+&gt;       got, want = _run_micro_trellis(
+            E=8,
+            m=m,
+            K=512,
+            n=256,
+            top_k=4,
+            seed=20260815,
+            mac=mac,
+            intermediate_hadamard=intermediate_hadamard,
+        )
+
+tests/experimental/b12x/moe/test_micro_trellis.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/experimental/b12x/moe/test_micro_trellis.py:92: in _run_micro_trellis
+    MoEMicroKernelBackend.launch(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/micro.py:6039: in launch
+    compiled_fn(
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/dsl.py:712: in jit_wrapper
+    return BaseDSL._call_jit_target(func, executor_name, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/dsl_lock.py:73: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/dsl.py:671: in _call_jit_target
+    return getattr(func._dsl_object, executor_name)(func, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/dsl.py:2971: in _func
+    return self._func_impl(funcBody, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/dsl.py:3023: in _func_impl
+    result = self.generate_mlir(
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/dsl.py:2585: in generate_mlir
+    jit_function.run_compiled_program(exe_args)
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1812: in run_compiled_program
+    return self._default_executor.run_compiled_program(exe_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1410: in run_compiled_program
+    raise e
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;cutlass.base_dsl.jit_executor.JitExecutor object at 0xfae9cc5124e0&gt;
+exe_args = [275880382070944, 275880382071456, 275880382072736, 275880382072992, 275880382073632, 275880382073120, ...]
+
+    def run_compiled_program(self, exe_args: list[Any]) -&gt; int | None:
+        try:
+            packed_args = self._get_invoke_packed_args_func(self, exe_args)
+            self.capi_func(packed_args)
+            if not self._has_cuda_result:
+                return None
+            error_code = self._tls.cuda_result.value
+            if error_code == 0:
+                return error_code
+&gt;           raise cuda_helpers.create_cuda_runtime_error(
+                error_code, cuda_helpers.cudart.cudaError_t
+            )
+E           cutlass.base_dsl.common.DSLCudaRuntimeError: 
+E           #x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) 
+E            
+E           
+E           #x1B[0m
+E             #x1B[94m= note:#x1B[0m error code 720
+E             #x1B[94m= note:#x1B[0m 
+E           - #x1B[1mError name: cudaErrorCooperativeLaunchTooLarge
+E           - Error code: 720
+E           - CUDA_TOOLKIT_PATH: not set
+E           - Target SM ARCH: sm_121a (from env manager)#x1B[0m
+E           
+E           #x1B[94m📊 GPU Information:#x1B[0m
+E           #x1B[1m- CUDA devices available: 1 (current: &lt;CUdevice 0&gt;)
+E           - Architecture: #x1B[94mBlackwell#x1B[0m (#x1B[92msm_121a#x1B[0m)
+E           - Compatible SM archs: #x1B[92msm_121a#x1B[0m
+E           - Total Memory: #x1B[94m121.69 GB#x1B[0m
+
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1406: DSLCudaRuntimeError</failure></testcase></testsuite></testsuites>

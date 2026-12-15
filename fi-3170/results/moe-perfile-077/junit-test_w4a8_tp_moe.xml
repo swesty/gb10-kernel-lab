@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="5" tests="6" time="0.963" timestamp="2026-12-14T22:25:56.465477+00:00" hostname="8a331a14f37b"><testcase classname="tests.experimental.b12x.moe.test_w4a8_tp_moe" name="test_unswizzle_batched_matches_reference" time="0.002"><skipped type="pytest.skip" message="Model not found at /cache/home/.cache/huggingface/hub/models--nvidia--Qwen3.5-397B-A17B-NVFP4/snapshots/__missing__">/tmp/src/tests/experimental/b12x/moe/test_w4a8_tp_moe.py:34: Model not found at /cache/home/.cache/huggingface/hub/models--nvidia--Qwen3.5-397B-A17B-NVFP4/snapshots/__missing__</skipped></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_tp_moe" name="test_w4a8_nvfp4_dispatch_matches_oracle[4]" time="0.001"><skipped type="pytest.skip" message="Model not found at /cache/home/.cache/huggingface/hub/models--nvidia--Qwen3.5-397B-A17B-NVFP4/snapshots/__missing__">/tmp/src/tests/experimental/b12x/moe/test_w4a8_tp_moe.py:34: Model not found at /cache/home/.cache/huggingface/hub/models--nvidia--Qwen3.5-397B-A17B-NVFP4/snapshots/__missing__</skipped></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_tp_moe" name="test_w4a8_nvfp4_dispatch_matches_oracle[64]" time="0.001"><skipped type="pytest.skip" message="Model not found at /cache/home/.cache/huggingface/hub/models--nvidia--Qwen3.5-397B-A17B-NVFP4/snapshots/__missing__">/tmp/src/tests/experimental/b12x/moe/test_w4a8_tp_moe.py:34: Model not found at /cache/home/.cache/huggingface/hub/models--nvidia--Qwen3.5-397B-A17B-NVFP4/snapshots/__missing__</skipped></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_tp_moe" name="test_w4a8_nvfp4_dispatch_tracks_nvfp4[4]" time="0.001"><skipped type="pytest.skip" message="Model not found at /cache/home/.cache/huggingface/hub/models--nvidia--Qwen3.5-397B-A17B-NVFP4/snapshots/__missing__">/tmp/src/tests/experimental/b12x/moe/test_w4a8_tp_moe.py:34: Model not found at /cache/home/.cache/huggingface/hub/models--nvidia--Qwen3.5-397B-A17B-NVFP4/snapshots/__missing__</skipped></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_tp_moe" name="test_w4a8_nvfp4_dispatch_tracks_nvfp4[256]" time="0.001"><skipped type="pytest.skip" message="Model not found at /cache/home/.cache/huggingface/hub/models--nvidia--Qwen3.5-397B-A17B-NVFP4/snapshots/__missing__">/tmp/src/tests/experimental/b12x/moe/test_w4a8_tp_moe.py:34: Model not found at /cache/home/.cache/huggingface/hub/models--nvidia--Qwen3.5-397B-A17B-NVFP4/snapshots/__missing__</skipped></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_tp_moe" name="test_nvfp4_fused_micro_graph_replay_with_prequeued_aux_work" time="0.322"><failure message="TypeError: build_tp_moe_fp4_binding() missing 1 required keyword-only argument: 'decode_config'">def test_nvfp4_fused_micro_graph_replay_with_prequeued_aux_work() -&gt; None:
+        """Auxiliary work queued first cannot strand the fused micro grid."""
+        if not torch.cuda.is_available():
+            pytest.skip("No CUDA")
+    
+        from benchmarks.experimental.b12x.benchmark_moe import (
+            make_shape_only_expert_weights,
+        )
+        from b12x.moe.fused_moe._impl import (
+            allocate_tp_moe_workspace_pool,
+            build_tp_moe_fp4_binding,
+            clear_tp_moe_caches,
+            b12x_moe_fp4,
+        )
+    
+        clear_tp_moe_caches()
+        device = torch.device("cuda")
+        m = 4
+        spec = ModelSpec(
+            hidden_size=6144,
+            intermediate_size=2048,
+            num_experts=16,
+            top_k=8,
+            tp_size=8,
+            tp_rank=0,
+        )
+        weights = make_shape_only_expert_weights(
+            spec,
+            layer_idx=0,
+            activation="silu",
+        )
+        x, topk_ids, topk_weights = make_routed_inputs(
+            spec,
+            m,
+            seed=215,
+            device=device,
+        )
+        experts = prepare_tp_moe_fp4_experts(
+            a=x,
+            a1_gscale=weights.w13_input_scale_quant_per_expert,
+            w1_fp4=weights.w13_weight,
+            w1_blockscale=weights.w13_blockscale_swizzled,
+            w1_alphas=weights.g1_alphas_per_expert,
+            a2_gscale=weights.w2_input_scale_quant_per_expert,
+            w2_fp4=weights.w2_weight,
+            w2_blockscale=weights.w2_blockscale_swizzled,
+            w2_alphas=weights.g2_alphas_per_expert,
+            quant_mode="nvfp4",
+            w13_layout=weights.w13_layout,
+        )
+        output = torch.empty_like(x)
+&gt;       binding = build_tp_moe_fp4_binding(
+            scratch=allocate_tp_moe_workspace_pool(),
+            a=x,
+            experts=experts,
+            topk_weights=topk_weights.contiguous(),
+            topk_ids=topk_ids.contiguous(),
+            output=output,
+            input_scales_static=True,
+            quant_mode="nvfp4",
+        )
+E       TypeError: build_tp_moe_fp4_binding() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_w4a8_tp_moe.py:239: TypeError</failure></testcase></testsuite></testsuites>

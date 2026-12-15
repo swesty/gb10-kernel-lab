@@ -1,0 +1,741 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="12" skipped="0" tests="21" time="1.761" timestamp="2026-12-14T22:18:03.924715+00:00" hostname="8a331a14f37b"><testcase classname="tests.experimental.b12x.moe.test_sparse_moe_api" name="test_route_experts_fast_from_gate_weight_renormalizes" time="0.002"><failure message="ValueError: prepared native routing requires CUDA and at most 1024 experts">def test_route_experts_fast_from_gate_weight_renormalizes() -&gt; None:
+        hidden_states = torch.tensor(
+            [
+                [1.0, 0.0],
+                [0.0, 1.0],
+            ],
+            dtype=torch.float32,
+        )
+        gate_weight = torch.tensor(
+            [
+                [10.0, 0.0],
+                [0.0, 10.0],
+                [-1.0, -1.0],
+            ],
+            dtype=torch.float32,
+        )
+    
+        binding = build_tp_moe_route_binding(
+            hidden_states=hidden_states,
+            top_k=2,
+            gate_weight=gate_weight,
+        )
+&gt;       routing = b12x_route_experts_fast(binding=binding)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/experimental/b12x/moe/test_sparse_moe_api.py:171: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+binding = TPMoERouteBinding(hidden_states=tensor([[1., 0.],
+        [0., 1.]]), top_k=2, scratch=None, gate_weight=tensor([[10.,...unc='softmax', correction_bias=None, image_correction_bias=None, image_mask=None, routed_scaling_factor=1.0, plan=None)
+route_topk_launcher = None
+
+    def b12x_route_experts_fast(
+        *, binding: TPMoERouteBinding, route_topk_launcher=None
+    ) -&gt; B12XTopKRouting:
+        """Run top-k routing over the binding's caller-owned route buffers."""
+        if not isinstance(binding, TPMoERouteBinding):
+            raise TypeError("binding must be a TPMoERouteBinding")
+        hidden_states = binding.hidden_states
+        top_k = binding.top_k
+        gate_weight = binding.gate_weight
+        gate_bias = binding.gate_bias
+        router_logits = binding.router_logits
+        renormalize = binding.renormalize
+        score_func = binding.score_func
+        correction_bias = binding.correction_bias
+        image_correction_bias = binding.image_correction_bias
+        image_mask = binding.image_mask
+        routed_scaling_factor = binding.routed_scaling_factor
+        scratch = binding.scratch
+        if hidden_states.ndim != 2:
+            raise ValueError(
+                "expected hidden_states with rank 2, got shape "
+                f"{tuple(hidden_states.shape)}"
+            )
+        if top_k &lt;= 0:
+            raise ValueError(f"top_k must be positive, got {top_k}")
+        if router_logits is not None and gate_weight is not None:
+            raise ValueError("pass either router_logits or gate_weight, not both")
+        if router_logits is None and gate_weight is None:
+            raise ValueError("expected router_logits or gate_weight")
+    
+        if router_logits is None:
+            assert gate_weight is not None
+            if gate_weight.ndim != 2:
+                raise ValueError(
+                    f"expected gate_weight with rank 2, got shape {tuple(gate_weight.shape)}"
+                )
+            if gate_weight.shape[1] != hidden_states.shape[1]:
+                raise ValueError(
+                    "gate_weight hidden-size mismatch: expected "
+                    f"{hidden_states.shape[1]}, got {gate_weight.shape[1]}"
+                )
+            if gate_bias is not None:
+                if gate_bias.ndim != 1:
+                    raise ValueError(
+                        f"expected gate_bias with rank 1, got shape {tuple(gate_bias.shape)}"
+                    )
+                if gate_bias.shape[0] != gate_weight.shape[0]:
+                    raise ValueError(
+                        "gate_bias expert mismatch: expected "
+                        f"{gate_weight.shape[0]}, got {gate_bias.shape[0]}"
+                    )
+            num_experts = gate_weight.shape[0]
+            logits_dtype = torch.result_type(hidden_states, gate_weight)
+        else:
+            if router_logits.ndim != 2:
+                raise ValueError(
+                    "expected router_logits with rank 2, got shape "
+                    f"{tuple(router_logits.shape)}"
+                )
+            if router_logits.shape[0] != hidden_states.shape[0]:
+                raise ValueError(
+                    "router_logits batch mismatch: expected "
+                    f"{hidden_states.shape[0]}, got {router_logits.shape[0]}"
+                )
+            num_experts = router_logits.shape[1]
+            logits_dtype = router_logits.dtype
+    
+        if top_k &gt; num_experts:
+            raise ValueError(f"top_k={top_k} exceeds num_experts={num_experts}")
+    
+        if not hidden_states.is_cuda or num_experts &gt; 1024:
+&gt;           raise ValueError(
+                "prepared native routing requires CUDA and at most 1024 experts"
+            )
+E           ValueError: prepared native routing requires CUDA and at most 1024 experts
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_impl.py:14459: ValueError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_sparse_moe_api" name="test_route_experts_fast_without_renormalize_returns_topk_logits[cpu]" time="0.001"><failure message="ValueError: prepared native routing requires CUDA and at most 1024 experts">device = 'cpu'
+
+    @pytest.mark.parametrize(
+        "device",
+        [
+            "cpu",
+            pytest.param(
+                "cuda",
+                marks=pytest.mark.skipif(
+                    not torch.cuda.is_available(), reason="requires CUDA"
+                ),
+            ),
+        ],
+    )
+    def test_route_experts_fast_without_renormalize_returns_topk_logits(
+        device: str,
+    ) -&gt; None:
+        hidden_states = torch.tensor([[1.0, 2.0]], dtype=torch.float32, device=device)
+        router_logits = torch.tensor([[0.5, 3.0, -4.0]], dtype=torch.float32, device=device)
+    
+        binding = build_tp_moe_route_binding(
+            hidden_states=hidden_states,
+            top_k=2,
+            router_logits=router_logits,
+            renormalize=False,
+        )
+&gt;       routing = b12x_route_experts_fast(binding=binding)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/experimental/b12x/moe/test_sparse_moe_api.py:217: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+binding = TPMoERouteBinding(hidden_states=tensor([[1., 2.]]), top_k=2, scratch=None, gate_weight=None, gate_bias=None, router_lo...unc='softmax', correction_bias=None, image_correction_bias=None, image_mask=None, routed_scaling_factor=1.0, plan=None)
+route_topk_launcher = None
+
+    def b12x_route_experts_fast(
+        *, binding: TPMoERouteBinding, route_topk_launcher=None
+    ) -&gt; B12XTopKRouting:
+        """Run top-k routing over the binding's caller-owned route buffers."""
+        if not isinstance(binding, TPMoERouteBinding):
+            raise TypeError("binding must be a TPMoERouteBinding")
+        hidden_states = binding.hidden_states
+        top_k = binding.top_k
+        gate_weight = binding.gate_weight
+        gate_bias = binding.gate_bias
+        router_logits = binding.router_logits
+        renormalize = binding.renormalize
+        score_func = binding.score_func
+        correction_bias = binding.correction_bias
+        image_correction_bias = binding.image_correction_bias
+        image_mask = binding.image_mask
+        routed_scaling_factor = binding.routed_scaling_factor
+        scratch = binding.scratch
+        if hidden_states.ndim != 2:
+            raise ValueError(
+                "expected hidden_states with rank 2, got shape "
+                f"{tuple(hidden_states.shape)}"
+            )
+        if top_k &lt;= 0:
+            raise ValueError(f"top_k must be positive, got {top_k}")
+        if router_logits is not None and gate_weight is not None:
+            raise ValueError("pass either router_logits or gate_weight, not both")
+        if router_logits is None and gate_weight is None:
+            raise ValueError("expected router_logits or gate_weight")
+    
+        if router_logits is None:
+            assert gate_weight is not None
+            if gate_weight.ndim != 2:
+                raise ValueError(
+                    f"expected gate_weight with rank 2, got shape {tuple(gate_weight.shape)}"
+                )
+            if gate_weight.shape[1] != hidden_states.shape[1]:
+                raise ValueError(
+                    "gate_weight hidden-size mismatch: expected "
+                    f"{hidden_states.shape[1]}, got {gate_weight.shape[1]}"
+                )
+            if gate_bias is not None:
+                if gate_bias.ndim != 1:
+                    raise ValueError(
+                        f"expected gate_bias with rank 1, got shape {tuple(gate_bias.shape)}"
+                    )
+                if gate_bias.shape[0] != gate_weight.shape[0]:
+                    raise ValueError(
+                        "gate_bias expert mismatch: expected "
+                        f"{gate_weight.shape[0]}, got {gate_bias.shape[0]}"
+                    )
+            num_experts = gate_weight.shape[0]
+            logits_dtype = torch.result_type(hidden_states, gate_weight)
+        else:
+            if router_logits.ndim != 2:
+                raise ValueError(
+                    "expected router_logits with rank 2, got shape "
+                    f"{tuple(router_logits.shape)}"
+                )
+            if router_logits.shape[0] != hidden_states.shape[0]:
+                raise ValueError(
+                    "router_logits batch mismatch: expected "
+                    f"{hidden_states.shape[0]}, got {router_logits.shape[0]}"
+                )
+            num_experts = router_logits.shape[1]
+            logits_dtype = router_logits.dtype
+    
+        if top_k &gt; num_experts:
+            raise ValueError(f"top_k={top_k} exceeds num_experts={num_experts}")
+    
+        if not hidden_states.is_cuda or num_experts &gt; 1024:
+&gt;           raise ValueError(
+                "prepared native routing requires CUDA and at most 1024 experts"
+            )
+E           ValueError: prepared native routing requires CUDA and at most 1024 experts
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_impl.py:14459: ValueError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_sparse_moe_api" name="test_route_experts_fast_without_renormalize_returns_topk_logits[cuda]" time="0.553" /><testcase classname="tests.experimental.b12x.moe.test_sparse_moe_api" name="test_route_experts_fast_applies_gate_bias" time="0.001"><failure message="ValueError: prepared native routing requires CUDA and at most 1024 experts">def test_route_experts_fast_applies_gate_bias() -&gt; None:
+        hidden_states = torch.tensor([[1.0, 0.0]], dtype=torch.float32)
+        gate_weight = torch.tensor(
+            [
+                [0.0, 0.0],
+                [1.0, 0.0],
+            ],
+            dtype=torch.float32,
+        )
+        gate_bias = torch.tensor([5.0, 0.0], dtype=torch.float32)
+    
+        binding = build_tp_moe_route_binding(
+            hidden_states=hidden_states,
+            top_k=1,
+            gate_weight=gate_weight,
+            gate_bias=gate_bias,
+        )
+&gt;       routing = b12x_route_experts_fast(binding=binding)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/experimental/b12x/moe/test_sparse_moe_api.py:243: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+binding = TPMoERouteBinding(hidden_states=tensor([[1., 0.]]), top_k=1, scratch=None, gate_weight=tensor([[0., 0.],
+        [1., ...unc='softmax', correction_bias=None, image_correction_bias=None, image_mask=None, routed_scaling_factor=1.0, plan=None)
+route_topk_launcher = None
+
+    def b12x_route_experts_fast(
+        *, binding: TPMoERouteBinding, route_topk_launcher=None
+    ) -&gt; B12XTopKRouting:
+        """Run top-k routing over the binding's caller-owned route buffers."""
+        if not isinstance(binding, TPMoERouteBinding):
+            raise TypeError("binding must be a TPMoERouteBinding")
+        hidden_states = binding.hidden_states
+        top_k = binding.top_k
+        gate_weight = binding.gate_weight
+        gate_bias = binding.gate_bias
+        router_logits = binding.router_logits
+        renormalize = binding.renormalize
+        score_func = binding.score_func
+        correction_bias = binding.correction_bias
+        image_correction_bias = binding.image_correction_bias
+        image_mask = binding.image_mask
+        routed_scaling_factor = binding.routed_scaling_factor
+        scratch = binding.scratch
+        if hidden_states.ndim != 2:
+            raise ValueError(
+                "expected hidden_states with rank 2, got shape "
+                f"{tuple(hidden_states.shape)}"
+            )
+        if top_k &lt;= 0:
+            raise ValueError(f"top_k must be positive, got {top_k}")
+        if router_logits is not None and gate_weight is not None:
+            raise ValueError("pass either router_logits or gate_weight, not both")
+        if router_logits is None and gate_weight is None:
+            raise ValueError("expected router_logits or gate_weight")
+    
+        if router_logits is None:
+            assert gate_weight is not None
+            if gate_weight.ndim != 2:
+                raise ValueError(
+                    f"expected gate_weight with rank 2, got shape {tuple(gate_weight.shape)}"
+                )
+            if gate_weight.shape[1] != hidden_states.shape[1]:
+                raise ValueError(
+                    "gate_weight hidden-size mismatch: expected "
+                    f"{hidden_states.shape[1]}, got {gate_weight.shape[1]}"
+                )
+            if gate_bias is not None:
+                if gate_bias.ndim != 1:
+                    raise ValueError(
+                        f"expected gate_bias with rank 1, got shape {tuple(gate_bias.shape)}"
+                    )
+                if gate_bias.shape[0] != gate_weight.shape[0]:
+                    raise ValueError(
+                        "gate_bias expert mismatch: expected "
+                        f"{gate_weight.shape[0]}, got {gate_bias.shape[0]}"
+                    )
+            num_experts = gate_weight.shape[0]
+            logits_dtype = torch.result_type(hidden_states, gate_weight)
+        else:
+            if router_logits.ndim != 2:
+                raise ValueError(
+                    "expected router_logits with rank 2, got shape "
+                    f"{tuple(router_logits.shape)}"
+                )
+            if router_logits.shape[0] != hidden_states.shape[0]:
+                raise ValueError(
+                    "router_logits batch mismatch: expected "
+                    f"{hidden_states.shape[0]}, got {router_logits.shape[0]}"
+                )
+            num_experts = router_logits.shape[1]
+            logits_dtype = router_logits.dtype
+    
+        if top_k &gt; num_experts:
+            raise ValueError(f"top_k={top_k} exceeds num_experts={num_experts}")
+    
+        if not hidden_states.is_cuda or num_experts &gt; 1024:
+&gt;           raise ValueError(
+                "prepared native routing requires CUDA and at most 1024 experts"
+            )
+E           ValueError: prepared native routing requires CUDA and at most 1024 experts
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_impl.py:14459: ValueError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_sparse_moe_api" name="test_sqrtsoftplus_routing_mixed_modality_unbiased_weights[False-384-6]" time="0.065"><failure message="TypeError: bind_route() missing 1 required positional argument: 'plan'">num_experts = 384, top_k = 6, renormalize = False
+
+    @pytest.mark.skipif(not torch.cuda.is_available(), reason="requires CUDA")
+    @pytest.mark.parametrize("num_experts,top_k", [(384, 6), (128, 3)])
+    @pytest.mark.parametrize("renormalize", [False, True])
+    def test_sqrtsoftplus_routing_mixed_modality_unbiased_weights(
+        num_experts: int, top_k: int, renormalize: bool
+    ) -&gt; None:
+        from b12x.moe import fused_moe
+    
+        # Both modalities share logits, but disjoint correction peaks select
+        # different experts; neither peak is allowed to contaminate the weights.
+        logits = torch.linspace(-8.0, 8.0, num_experts, device="cuda").repeat(4, 1)
+        text_bias = torch.zeros(num_experts, device="cuda")
+        text_bias[:top_k] = 10.0
+        image_bias = torch.zeros_like(text_bias)
+        image_bias[num_experts // 2 : num_experts // 2 + top_k] = 10.0
+        image_mask = torch.tensor([False, True, True, False], device="cuda")
+        scores = torch.nn.functional.softplus(logits.float()).sqrt()
+        selection = scores + torch.where(image_mask[:, None], image_bias, text_bias)
+        expected_ids = selection.topk(top_k, dim=-1).indices
+        expected_weights = scores.gather(1, expected_ids)
+        if renormalize:
+            expected_weights /= expected_weights.sum(dim=-1, keepdim=True) + 1e-20
+        expected_weights *= 1.5
+        assert not torch.equal(expected_ids[0], scores[0].topk(top_k).indices)
+        assert not torch.equal(expected_ids[0], expected_ids[1])
+    
+        routing = fused_moe.route(
+&gt;           binding=fused_moe.bind_route(
+                hidden_states=torch.empty(4, 1, device="cuda"),
+                router_logits=logits,
+                top_k=top_k,
+                renormalize=renormalize,
+                score_func="sqrtsoftplus",
+                correction_bias=text_bias,
+                image_correction_bias=image_bias,
+                image_mask=image_mask,
+                routed_scaling_factor=1.5,
+            )
+        )
+E       TypeError: bind_route() missing 1 required positional argument: 'plan'
+
+tests/experimental/b12x/moe/test_sparse_moe_api.py:276: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_sparse_moe_api" name="test_sqrtsoftplus_routing_mixed_modality_unbiased_weights[False-128-3]" time="0.001"><failure message="TypeError: bind_route() missing 1 required positional argument: 'plan'">num_experts = 128, top_k = 3, renormalize = False
+
+    @pytest.mark.skipif(not torch.cuda.is_available(), reason="requires CUDA")
+    @pytest.mark.parametrize("num_experts,top_k", [(384, 6), (128, 3)])
+    @pytest.mark.parametrize("renormalize", [False, True])
+    def test_sqrtsoftplus_routing_mixed_modality_unbiased_weights(
+        num_experts: int, top_k: int, renormalize: bool
+    ) -&gt; None:
+        from b12x.moe import fused_moe
+    
+        # Both modalities share logits, but disjoint correction peaks select
+        # different experts; neither peak is allowed to contaminate the weights.
+        logits = torch.linspace(-8.0, 8.0, num_experts, device="cuda").repeat(4, 1)
+        text_bias = torch.zeros(num_experts, device="cuda")
+        text_bias[:top_k] = 10.0
+        image_bias = torch.zeros_like(text_bias)
+        image_bias[num_experts // 2 : num_experts // 2 + top_k] = 10.0
+        image_mask = torch.tensor([False, True, True, False], device="cuda")
+        scores = torch.nn.functional.softplus(logits.float()).sqrt()
+        selection = scores + torch.where(image_mask[:, None], image_bias, text_bias)
+        expected_ids = selection.topk(top_k, dim=-1).indices
+        expected_weights = scores.gather(1, expected_ids)
+        if renormalize:
+            expected_weights /= expected_weights.sum(dim=-1, keepdim=True) + 1e-20
+        expected_weights *= 1.5
+        assert not torch.equal(expected_ids[0], scores[0].topk(top_k).indices)
+        assert not torch.equal(expected_ids[0], expected_ids[1])
+    
+        routing = fused_moe.route(
+&gt;           binding=fused_moe.bind_route(
+                hidden_states=torch.empty(4, 1, device="cuda"),
+                router_logits=logits,
+                top_k=top_k,
+                renormalize=renormalize,
+                score_func="sqrtsoftplus",
+                correction_bias=text_bias,
+                image_correction_bias=image_bias,
+                image_mask=image_mask,
+                routed_scaling_factor=1.5,
+            )
+        )
+E       TypeError: bind_route() missing 1 required positional argument: 'plan'
+
+tests/experimental/b12x/moe/test_sparse_moe_api.py:276: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_sparse_moe_api" name="test_sqrtsoftplus_routing_mixed_modality_unbiased_weights[True-384-6]" time="0.014"><failure message="TypeError: bind_route() missing 1 required positional argument: 'plan'">num_experts = 384, top_k = 6, renormalize = True
+
+    @pytest.mark.skipif(not torch.cuda.is_available(), reason="requires CUDA")
+    @pytest.mark.parametrize("num_experts,top_k", [(384, 6), (128, 3)])
+    @pytest.mark.parametrize("renormalize", [False, True])
+    def test_sqrtsoftplus_routing_mixed_modality_unbiased_weights(
+        num_experts: int, top_k: int, renormalize: bool
+    ) -&gt; None:
+        from b12x.moe import fused_moe
+    
+        # Both modalities share logits, but disjoint correction peaks select
+        # different experts; neither peak is allowed to contaminate the weights.
+        logits = torch.linspace(-8.0, 8.0, num_experts, device="cuda").repeat(4, 1)
+        text_bias = torch.zeros(num_experts, device="cuda")
+        text_bias[:top_k] = 10.0
+        image_bias = torch.zeros_like(text_bias)
+        image_bias[num_experts // 2 : num_experts // 2 + top_k] = 10.0
+        image_mask = torch.tensor([False, True, True, False], device="cuda")
+        scores = torch.nn.functional.softplus(logits.float()).sqrt()
+        selection = scores + torch.where(image_mask[:, None], image_bias, text_bias)
+        expected_ids = selection.topk(top_k, dim=-1).indices
+        expected_weights = scores.gather(1, expected_ids)
+        if renormalize:
+            expected_weights /= expected_weights.sum(dim=-1, keepdim=True) + 1e-20
+        expected_weights *= 1.5
+        assert not torch.equal(expected_ids[0], scores[0].topk(top_k).indices)
+        assert not torch.equal(expected_ids[0], expected_ids[1])
+    
+        routing = fused_moe.route(
+&gt;           binding=fused_moe.bind_route(
+                hidden_states=torch.empty(4, 1, device="cuda"),
+                router_logits=logits,
+                top_k=top_k,
+                renormalize=renormalize,
+                score_func="sqrtsoftplus",
+                correction_bias=text_bias,
+                image_correction_bias=image_bias,
+                image_mask=image_mask,
+                routed_scaling_factor=1.5,
+            )
+        )
+E       TypeError: bind_route() missing 1 required positional argument: 'plan'
+
+tests/experimental/b12x/moe/test_sparse_moe_api.py:276: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_sparse_moe_api" name="test_sqrtsoftplus_routing_mixed_modality_unbiased_weights[True-128-3]" time="0.001"><failure message="TypeError: bind_route() missing 1 required positional argument: 'plan'">num_experts = 128, top_k = 3, renormalize = True
+
+    @pytest.mark.skipif(not torch.cuda.is_available(), reason="requires CUDA")
+    @pytest.mark.parametrize("num_experts,top_k", [(384, 6), (128, 3)])
+    @pytest.mark.parametrize("renormalize", [False, True])
+    def test_sqrtsoftplus_routing_mixed_modality_unbiased_weights(
+        num_experts: int, top_k: int, renormalize: bool
+    ) -&gt; None:
+        from b12x.moe import fused_moe
+    
+        # Both modalities share logits, but disjoint correction peaks select
+        # different experts; neither peak is allowed to contaminate the weights.
+        logits = torch.linspace(-8.0, 8.0, num_experts, device="cuda").repeat(4, 1)
+        text_bias = torch.zeros(num_experts, device="cuda")
+        text_bias[:top_k] = 10.0
+        image_bias = torch.zeros_like(text_bias)
+        image_bias[num_experts // 2 : num_experts // 2 + top_k] = 10.0
+        image_mask = torch.tensor([False, True, True, False], device="cuda")
+        scores = torch.nn.functional.softplus(logits.float()).sqrt()
+        selection = scores + torch.where(image_mask[:, None], image_bias, text_bias)
+        expected_ids = selection.topk(top_k, dim=-1).indices
+        expected_weights = scores.gather(1, expected_ids)
+        if renormalize:
+            expected_weights /= expected_weights.sum(dim=-1, keepdim=True) + 1e-20
+        expected_weights *= 1.5
+        assert not torch.equal(expected_ids[0], scores[0].topk(top_k).indices)
+        assert not torch.equal(expected_ids[0], expected_ids[1])
+    
+        routing = fused_moe.route(
+&gt;           binding=fused_moe.bind_route(
+                hidden_states=torch.empty(4, 1, device="cuda"),
+                router_logits=logits,
+                top_k=top_k,
+                renormalize=renormalize,
+                score_func="sqrtsoftplus",
+                correction_bias=text_bias,
+                image_correction_bias=image_bias,
+                image_mask=image_mask,
+                routed_scaling_factor=1.5,
+            )
+        )
+E       TypeError: bind_route() missing 1 required positional argument: 'plan'
+
+tests/experimental/b12x/moe/test_sparse_moe_api.py:276: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_sparse_moe_api" name="test_sqrtsoftplus_top1_and_extreme_logits" time="0.001"><failure message="TypeError: route_topk() missing 1 required positional argument: 'topk_weights'">@pytest.mark.skipif(not torch.cuda.is_available(), reason="requires CUDA")
+    def test_sqrtsoftplus_top1_and_extreme_logits() -&gt; None:
+        from b12x.moe.fused_moe import route_topk
+    
+        logits = torch.tensor([[-80.0, -25.0, 0.0, 25.0, 80.0, 1000.0]], device="cuda")
+        # Force selection across softplus's tiny-value, transition, and linear regions.
+        for expert in range(6):
+            bias = torch.zeros(6, device="cuda")
+            bias[expert] = 100.0
+            selected_logits = torch.empty(1, 1, device="cuda")
+            ids = torch.empty(1, 1, dtype=torch.int32, device="cuda")
+            weights = torch.empty_like(selected_logits)
+&gt;           route_topk(
+                logits,
+                selected_logits,
+                ids,
+                weights,
+                renormalize=True,
+                score_func="sqrtsoftplus",
+                correction_bias=bias,
+                routed_scaling_factor=1.5,
+            )
+E           TypeError: route_topk() missing 1 required positional argument: 'topk_weights'
+
+tests/experimental/b12x/moe/test_sparse_moe_api.py:306: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_sparse_moe_api" name="test_route_topk_ties_exclude_padded_and_selected_lanes[softmax]" time="0.001"><failure message="TypeError: route_topk() missing 1 required positional argument: 'topk_weights'">score_func = 'softmax'
+
+    @pytest.mark.skipif(not torch.cuda.is_available(), reason="requires CUDA")
+    @pytest.mark.parametrize("score_func", ["softmax", "sqrtsoftplus"])
+    def test_route_topk_ties_exclude_padded_and_selected_lanes(score_func: str) -&gt; None:
+        from b12x.moe.fused_moe import route_topk
+    
+        # A 384-expert row is padded to 512. Real scores tie at -inf for the legacy
+        # route and zero for sqrtsoftplus; padding must never win either selection.
+        logits = torch.full((2, 384), -float("inf"), device="cuda")
+        selected_logits = torch.empty(2, 6, device="cuda")
+        ids = torch.empty(2, 6, dtype=torch.int32, device="cuda")
+        weights = torch.empty_like(selected_logits)
+&gt;       route_topk(
+            logits,
+            selected_logits,
+            ids,
+            weights,
+            renormalize=score_func == "sqrtsoftplus",
+            score_func=score_func,
+            routed_scaling_factor=1.5,
+        )
+E       TypeError: route_topk() missing 1 required positional argument: 'topk_weights'
+
+tests/experimental/b12x/moe/test_sparse_moe_api.py:335: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_sparse_moe_api" name="test_route_topk_ties_exclude_padded_and_selected_lanes[sqrtsoftplus]" time="0.001"><failure message="TypeError: route_topk() missing 1 required positional argument: 'topk_weights'">score_func = 'sqrtsoftplus'
+
+    @pytest.mark.skipif(not torch.cuda.is_available(), reason="requires CUDA")
+    @pytest.mark.parametrize("score_func", ["softmax", "sqrtsoftplus"])
+    def test_route_topk_ties_exclude_padded_and_selected_lanes(score_func: str) -&gt; None:
+        from b12x.moe.fused_moe import route_topk
+    
+        # A 384-expert row is padded to 512. Real scores tie at -inf for the legacy
+        # route and zero for sqrtsoftplus; padding must never win either selection.
+        logits = torch.full((2, 384), -float("inf"), device="cuda")
+        selected_logits = torch.empty(2, 6, device="cuda")
+        ids = torch.empty(2, 6, dtype=torch.int32, device="cuda")
+        weights = torch.empty_like(selected_logits)
+&gt;       route_topk(
+            logits,
+            selected_logits,
+            ids,
+            weights,
+            renormalize=score_func == "sqrtsoftplus",
+            score_func=score_func,
+            routed_scaling_factor=1.5,
+        )
+E       TypeError: route_topk() missing 1 required positional argument: 'topk_weights'
+
+tests/experimental/b12x/moe/test_sparse_moe_api.py:335: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_sparse_moe_api" name="test_sqrtsoftplus_routing_graph_replays_modality_and_strided_outputs" time="0.013"><failure message="TypeError: route_topk() missing 1 required positional argument: 'topk_weights'">@pytest.mark.skipif(not torch.cuda.is_available(), reason="requires CUDA")
+    def test_sqrtsoftplus_routing_graph_replays_modality_and_strided_outputs() -&gt; None:
+        from b12x.moe.fused_moe import route_topk
+    
+        logits = torch.linspace(-6.0, 6.0, 384, device="cuda").repeat(7, 1)
+        text_bias = torch.zeros(384, device="cuda")
+        text_bias[:6] = 10.0
+        image_bias = text_bias.flip(0)
+        image_mask = torch.zeros(7, dtype=torch.bool, device="cuda")
+        # Distinct row strides are valid caller-owned scratch layouts.
+        selected_logits = torch.empty(7, 9, device="cuda")[:, :6]
+        ids = torch.empty(7, 8, dtype=torch.int32, device="cuda")[:, :6]
+        weights = torch.empty(7, 10, device="cuda")[:, :6]
+    
+        def launch(rows: int) -&gt; None:
+            route_topk(
+                logits[:rows],
+                selected_logits[:rows],
+                ids[:rows],
+                weights[:rows],
+                renormalize=True,
+                score_func="sqrtsoftplus",
+                correction_bias=text_bias,
+                image_correction_bias=image_bias,
+                image_mask=image_mask[:rows],
+                routed_scaling_factor=1.5,
+            )
+    
+&gt;       launch(1)
+
+tests/experimental/b12x/moe/test_sparse_moe_api.py:383: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = 1
+
+    def launch(rows: int) -&gt; None:
+&gt;       route_topk(
+            logits[:rows],
+            selected_logits[:rows],
+            ids[:rows],
+            weights[:rows],
+            renormalize=True,
+            score_func="sqrtsoftplus",
+            correction_bias=text_bias,
+            image_correction_bias=image_bias,
+            image_mask=image_mask[:rows],
+            routed_scaling_factor=1.5,
+        )
+E       TypeError: route_topk() missing 1 required positional argument: 'topk_weights'
+
+tests/experimental/b12x/moe/test_sparse_moe_api.py:370: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_sparse_moe_api" name="test_sparse_moe_fp4_accepts_precomputed_router_logits" time="0.001"><failure message="ValueError: prepared native routing requires CUDA and at most 1024 experts">def test_sparse_moe_fp4_accepts_precomputed_router_logits() -&gt; None:
+        hidden_states = torch.randn(2, 4)
+        experts = _make_experts(hidden_size=4)
+        captured: dict[str, torch.Tensor | object] = {}
+    
+        def fake_build_tp_moe_fp4_binding(**kwargs):
+            return _make_fp4_binding_from_kwargs(**kwargs)
+    
+        def fake_b12x_moe_fp4(*, binding):
+            captured["a"] = binding.a
+            captured["topk_weights"] = binding.topk_weights
+            captured["topk_ids"] = binding.topk_ids
+            if binding.output is None:
+                return torch.full_like(binding.a, 7.0)
+            binding.output.fill_(7.0)
+            return binding.output
+    
+        router_logits = torch.tensor(
+            [
+                [0.5, 3.0, -1.0],
+                [2.0, 0.5, 1.0],
+            ],
+            dtype=torch.float32,
+        )
+        binding = _make_sparse_binding(
+            hidden_states,
+            experts,
+            top_k=2,
+            router_logits=router_logits,
+            return_routing=True,
+        )
+        with (
+            patch.object(tp_moe, "build_tp_moe_fp4_binding", fake_build_tp_moe_fp4_binding),
+            patch.object(tp_moe, "b12x_moe_fp4", fake_b12x_moe_fp4),
+        ):
+&gt;           out, routing = b12x_sparse_moe_fp4(binding=binding)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/experimental/b12x/moe/test_sparse_moe_api.py:438: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_impl.py:14585: in b12x_sparse_moe_fp4
+    selected = b12x_route_experts_fast(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+binding = TPMoERouteBinding(hidden_states=tensor([[ 0.3367,  0.1288,  0.2345,  0.2303],
+        [-1.1229, -0.1863,  2.2082, -0.6...unc='softmax', correction_bias=None, image_correction_bias=None, image_mask=None, routed_scaling_factor=1.0, plan=None)
+route_topk_launcher = None
+
+    def b12x_route_experts_fast(
+        *, binding: TPMoERouteBinding, route_topk_launcher=None
+    ) -&gt; B12XTopKRouting:
+        """Run top-k routing over the binding's caller-owned route buffers."""
+        if not isinstance(binding, TPMoERouteBinding):
+            raise TypeError("binding must be a TPMoERouteBinding")
+        hidden_states = binding.hidden_states
+        top_k = binding.top_k
+        gate_weight = binding.gate_weight
+        gate_bias = binding.gate_bias
+        router_logits = binding.router_logits
+        renormalize = binding.renormalize
+        score_func = binding.score_func
+        correction_bias = binding.correction_bias
+        image_correction_bias = binding.image_correction_bias
+        image_mask = binding.image_mask
+        routed_scaling_factor = binding.routed_scaling_factor
+        scratch = binding.scratch
+        if hidden_states.ndim != 2:
+            raise ValueError(
+                "expected hidden_states with rank 2, got shape "
+                f"{tuple(hidden_states.shape)}"
+            )
+        if top_k &lt;= 0:
+            raise ValueError(f"top_k must be positive, got {top_k}")
+        if router_logits is not None and gate_weight is not None:
+            raise ValueError("pass either router_logits or gate_weight, not both")
+        if router_logits is None and gate_weight is None:
+            raise ValueError("expected router_logits or gate_weight")
+    
+        if router_logits is None:
+            assert gate_weight is not None
+            if gate_weight.ndim != 2:
+                raise ValueError(
+                    f"expected gate_weight with rank 2, got shape {tuple(gate_weight.shape)}"
+                )
+            if gate_weight.shape[1] != hidden_states.shape[1]:
+                raise ValueError(
+                    "gate_weight hidden-size mismatch: expected "
+                    f"{hidden_states.shape[1]}, got {gate_weight.shape[1]}"
+                )
+            if gate_bias is not None:
+                if gate_bias.ndim != 1:
+                    raise ValueError(
+                        f"expected gate_bias with rank 1, got shape {tuple(gate_bias.shape)}"
+                    )
+                if gate_bias.shape[0] != gate_weight.shape[0]:
+                    raise ValueError(
+                        "gate_bias expert mismatch: expected "
+                        f"{gate_weight.shape[0]}, got {gate_bias.shape[0]}"
+                    )
+            num_experts = gate_weight.shape[0]
+            logits_dtype = torch.result_type(hidden_states, gate_weight)
+        else:
+            if router_logits.ndim != 2:
+                raise ValueError(
+                    "expected router_logits with rank 2, got shape "
+                    f"{tuple(router_logits.shape)}"
+                )
+            if router_logits.shape[0] != hidden_states.shape[0]:
+                raise ValueError(
+                    "router_logits batch mismatch: expected "
+                    f"{hidden_states.shape[0]}, got {router_logits.shape[0]}"
+                )
+            num_experts = router_logits.shape[1]
+            logits_dtype = router_logits.dtype
+    
+        if top_k &gt; num_experts:
+            raise ValueError(f"top_k={top_k} exceeds num_experts={num_experts}")
+    
+        if not hidden_states.is_cuda or num_experts &gt; 1024:
+&gt;           raise ValueError(
+                "prepared native routing requires CUDA and at most 1024 experts"
+            )
+E           ValueError: prepared native routing requires CUDA and at most 1024 experts
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_impl.py:14459: ValueError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_sparse_moe_api" name="test_sparse_moe_fp4_forwards_prepared_contract_and_launch_options" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_sparse_moe_api" name="test_moe_fp4_rejects_compressed_tensors_with_nvfp4" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_sparse_moe_api" name="test_sparse_moe_fp4_rejects_compressed_tensors_with_nvfp4" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_sparse_moe_api" name="test_sparse_moe_fp4_prepared_plan_ignores_runtime_force_env" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_sparse_moe_api" name="test_sparse_moe_fp4_scales_output_in_place" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_sparse_moe_api" name="test_sparse_moe_fp4_requires_topk_or_routing" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_sparse_moe_api" name="test_sparse_moe_fp4_keeps_routing_path_explicit" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_sparse_moe_api" name="test_sparse_moe_fp4_rejects_routing_batch_mismatch" time="0.001" /></testsuite></testsuites>

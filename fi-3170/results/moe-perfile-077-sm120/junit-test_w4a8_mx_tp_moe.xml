@@ -1,0 +1,2475 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="39" skipped="0" tests="86" time="115.464" timestamp="2026-12-14T23:09:02.339370+00:00" hostname="3f00c31a5e44"><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_dynamic_tile_density_boundaries[256-16]" time="0.540" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_dynamic_tile_density_boundaries[257-32]" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_dynamic_tile_density_boundaries[575-32]" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_dynamic_tile_density_boundaries[576-64]" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_ds4_tp2_batch_m_uses_m32[384]" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_ds4_tp2_batch_m_uses_m32[768]" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_ds4_tp2_batch_m_uses_m32[1536]" time="0.000" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_ds4_tp2_batch_m_uses_m32[2304]" time="0.000" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_ds4_tp2_batch_m_tactic_is_band_limited[383]" time="0.000" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_ds4_tp2_batch_m_tactic_is_band_limited[2305]" time="0.000" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_ds4_tp2_sm121_prefill_uses_fused_m32[1024]" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_ds4_tp2_sm121_prefill_uses_fused_m32[4096]" time="0.000" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_ds4_tp2_sm121_prefill_uses_fused_m32[8192]" time="0.000" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_ds4_tp2_sm121_prefill_uses_fused_m32[16384]" time="0.000" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_ds4_tp2_sm120_prefill_keeps_coarse_tactic[4096]" time="0.000" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_ds4_tp2_sm120_prefill_keeps_coarse_tactic[8192]" time="0.000" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_ds4_tp2_sm120_prefill_keeps_coarse_tactic[16384]" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_dynamic_matches_oracle[1024]" time="0.594"><failure message="TypeError: experts must be canonical fused_moe.PreparedExperts">n = 1024
+
+    @pytest.mark.parametrize("n", [_N, 384, 352, 192, 320])
+    def test_w4a8_mx_dynamic_matches_oracle(n: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe._shared.kernels.reference import moe_reference_w4a8_mx
+    
+        weights = _weights(n=n)
+        m = 16
+        x, topk_ids, topk_weights = _routed_inputs(m, 33)
+        ref = moe_reference_w4a8_mx(
+            x.float(),
+            weights["w13_fp4"],
+            weights["w13_mx"],
+            None,
+            weights["alphas"],
+            weights["w2_fp4"],
+            weights["w2_mx"],
+            None,
+            weights["alphas"],
+            topk_ids,
+            topk_weights,
+            _E,
+            _K,
+            n,
+            activation="silu",
+        )
+        prepared = _prepare(weights, n=n)
+&gt;       out = _run(m, prepared)
+              ^^^^^^^^^^^^^^^^^
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:245: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:207: in _run
+    out = run_tp_moe_fp4(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:267: in run_tp_moe_fp4
+    with make_tp_moe_fp4_binding(**kwargs) as binding:
+/usr/lib/python3.12/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = tensor([[ 0.3516,  1.2734, -1.2422,  ..., -1.3125, -2.8281,  1.7109],
+        [ 0.3613,  1.5078,  1.9219,  ..., -3.375...],
+        [ 1.3672,  2.3281, -2.0312,  ..., -5.0000,  3.9688, -1.7500]],
+       device='cuda:0', dtype=torch.bfloat16)
+experts = B12XFP4ExpertWeights(plan=MoEWeightPreparationPlan(specs=(MoESpec(quant_mode='w4a8_mx', source_format='fp4_e8m0_k32', ...pack=False)), immutable_input_scales=False, nvfp4_csf=None, w4a16_expanded=None, mxfp4_csf=None, mxfp4_csf_inline=None)
+topk_weights = tensor([[0.3047, 0.2333, 0.2311, 0.2308],
+        [0.5388, 0.2776, 0.1042, 0.0794],
+        [0.3569, 0.2843, 0.2042, 0... 0.1600, 0.1585],
+        [0.6489, 0.1457, 0.1223, 0.0831],
+        [0.3238, 0.2397, 0.2338, 0.2026]], device='cuda:0')
+topk_ids = tensor([[12,  1,  2,  7],
+        [ 3,  4, 11,  1],
+        [ 7, 15,  2,  5],
+        [ 4, 11,  6,  5],
+        [12,  ...10],
+        [ 2,  8,  3, 14],
+        [ 1,  0, 10,  8],
+        [ 1,  2, 13,  0]], device='cuda:0', dtype=torch.int32)
+apply_router_weight_on_input = False, output = None, input_scales_static = True
+fast_math = None, quant_mode = 'w4a8_mx', swiglu_limit = None
+swiglu_alpha = None, swiglu_beta = None, deterministic_output = None
+
+    @contextmanager
+    def make_tp_moe_fp4_binding(
+        *,
+        a: torch.Tensor,
+        experts: object,
+        topk_weights: torch.Tensor,
+        topk_ids: torch.Tensor,
+        apply_router_weight_on_input: bool = False,
+        output: torch.Tensor | None = None,
+        input_scales_static: bool = False,
+        fast_math: bool | None = None,
+        quant_mode: str | None = None,
+        swiglu_limit: float | None = None,
+        swiglu_alpha: float | None = None,
+        swiglu_beta: float | None = None,
+        deterministic_output: bool | None = None,
+    ) -&gt; Iterator[object]:
+        """Prepare one exact-M execution and yield its real caller-owned binding."""
+        from b12x.moe import fused_moe
+        from b12x.preparation import FrozenMapping, PreparationSession, PreparedCall
+        from b12x.preparation.types import require_prepared
+    
+        if not isinstance(experts, fused_moe.PreparedExperts):
+&gt;           raise TypeError("experts must be canonical fused_moe.PreparedExperts")
+E           TypeError: experts must be canonical fused_moe.PreparedExperts
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:174: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_dynamic_matches_oracle[384]" time="0.259"><failure message="TypeError: experts must be canonical fused_moe.PreparedExperts">n = 384
+
+    @pytest.mark.parametrize("n", [_N, 384, 352, 192, 320])
+    def test_w4a8_mx_dynamic_matches_oracle(n: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe._shared.kernels.reference import moe_reference_w4a8_mx
+    
+        weights = _weights(n=n)
+        m = 16
+        x, topk_ids, topk_weights = _routed_inputs(m, 33)
+        ref = moe_reference_w4a8_mx(
+            x.float(),
+            weights["w13_fp4"],
+            weights["w13_mx"],
+            None,
+            weights["alphas"],
+            weights["w2_fp4"],
+            weights["w2_mx"],
+            None,
+            weights["alphas"],
+            topk_ids,
+            topk_weights,
+            _E,
+            _K,
+            n,
+            activation="silu",
+        )
+        prepared = _prepare(weights, n=n)
+&gt;       out = _run(m, prepared)
+              ^^^^^^^^^^^^^^^^^
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:245: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:207: in _run
+    out = run_tp_moe_fp4(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:267: in run_tp_moe_fp4
+    with make_tp_moe_fp4_binding(**kwargs) as binding:
+/usr/lib/python3.12/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = tensor([[ 0.3516,  1.2734, -1.2422,  ..., -1.3125, -2.8281,  1.7109],
+        [ 0.3613,  1.5078,  1.9219,  ..., -3.375...],
+        [ 1.3672,  2.3281, -2.0312,  ..., -5.0000,  3.9688, -1.7500]],
+       device='cuda:0', dtype=torch.bfloat16)
+experts = B12XFP4ExpertWeights(plan=MoEWeightPreparationPlan(specs=(MoESpec(quant_mode='w4a8_mx', source_format='fp4_e8m0_k32', ...pack=False)), immutable_input_scales=False, nvfp4_csf=None, w4a16_expanded=None, mxfp4_csf=None, mxfp4_csf_inline=None)
+topk_weights = tensor([[0.3047, 0.2333, 0.2311, 0.2308],
+        [0.5388, 0.2776, 0.1042, 0.0794],
+        [0.3569, 0.2843, 0.2042, 0... 0.1600, 0.1585],
+        [0.6489, 0.1457, 0.1223, 0.0831],
+        [0.3238, 0.2397, 0.2338, 0.2026]], device='cuda:0')
+topk_ids = tensor([[12,  1,  2,  7],
+        [ 3,  4, 11,  1],
+        [ 7, 15,  2,  5],
+        [ 4, 11,  6,  5],
+        [12,  ...10],
+        [ 2,  8,  3, 14],
+        [ 1,  0, 10,  8],
+        [ 1,  2, 13,  0]], device='cuda:0', dtype=torch.int32)
+apply_router_weight_on_input = False, output = None, input_scales_static = True
+fast_math = None, quant_mode = 'w4a8_mx', swiglu_limit = None
+swiglu_alpha = None, swiglu_beta = None, deterministic_output = None
+
+    @contextmanager
+    def make_tp_moe_fp4_binding(
+        *,
+        a: torch.Tensor,
+        experts: object,
+        topk_weights: torch.Tensor,
+        topk_ids: torch.Tensor,
+        apply_router_weight_on_input: bool = False,
+        output: torch.Tensor | None = None,
+        input_scales_static: bool = False,
+        fast_math: bool | None = None,
+        quant_mode: str | None = None,
+        swiglu_limit: float | None = None,
+        swiglu_alpha: float | None = None,
+        swiglu_beta: float | None = None,
+        deterministic_output: bool | None = None,
+    ) -&gt; Iterator[object]:
+        """Prepare one exact-M execution and yield its real caller-owned binding."""
+        from b12x.moe import fused_moe
+        from b12x.preparation import FrozenMapping, PreparationSession, PreparedCall
+        from b12x.preparation.types import require_prepared
+    
+        if not isinstance(experts, fused_moe.PreparedExperts):
+&gt;           raise TypeError("experts must be canonical fused_moe.PreparedExperts")
+E           TypeError: experts must be canonical fused_moe.PreparedExperts
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:174: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_dynamic_matches_oracle[352]" time="0.252"><failure message="TypeError: experts must be canonical fused_moe.PreparedExperts">n = 352
+
+    @pytest.mark.parametrize("n", [_N, 384, 352, 192, 320])
+    def test_w4a8_mx_dynamic_matches_oracle(n: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe._shared.kernels.reference import moe_reference_w4a8_mx
+    
+        weights = _weights(n=n)
+        m = 16
+        x, topk_ids, topk_weights = _routed_inputs(m, 33)
+        ref = moe_reference_w4a8_mx(
+            x.float(),
+            weights["w13_fp4"],
+            weights["w13_mx"],
+            None,
+            weights["alphas"],
+            weights["w2_fp4"],
+            weights["w2_mx"],
+            None,
+            weights["alphas"],
+            topk_ids,
+            topk_weights,
+            _E,
+            _K,
+            n,
+            activation="silu",
+        )
+        prepared = _prepare(weights, n=n)
+&gt;       out = _run(m, prepared)
+              ^^^^^^^^^^^^^^^^^
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:245: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:207: in _run
+    out = run_tp_moe_fp4(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:267: in run_tp_moe_fp4
+    with make_tp_moe_fp4_binding(**kwargs) as binding:
+/usr/lib/python3.12/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = tensor([[ 0.3516,  1.2734, -1.2422,  ..., -1.3125, -2.8281,  1.7109],
+        [ 0.3613,  1.5078,  1.9219,  ..., -3.375...],
+        [ 1.3672,  2.3281, -2.0312,  ..., -5.0000,  3.9688, -1.7500]],
+       device='cuda:0', dtype=torch.bfloat16)
+experts = B12XFP4ExpertWeights(plan=MoEWeightPreparationPlan(specs=(MoESpec(quant_mode='w4a8_mx', source_format='fp4_e8m0_k32', ...pack=False)), immutable_input_scales=False, nvfp4_csf=None, w4a16_expanded=None, mxfp4_csf=None, mxfp4_csf_inline=None)
+topk_weights = tensor([[0.3047, 0.2333, 0.2311, 0.2308],
+        [0.5388, 0.2776, 0.1042, 0.0794],
+        [0.3569, 0.2843, 0.2042, 0... 0.1600, 0.1585],
+        [0.6489, 0.1457, 0.1223, 0.0831],
+        [0.3238, 0.2397, 0.2338, 0.2026]], device='cuda:0')
+topk_ids = tensor([[12,  1,  2,  7],
+        [ 3,  4, 11,  1],
+        [ 7, 15,  2,  5],
+        [ 4, 11,  6,  5],
+        [12,  ...10],
+        [ 2,  8,  3, 14],
+        [ 1,  0, 10,  8],
+        [ 1,  2, 13,  0]], device='cuda:0', dtype=torch.int32)
+apply_router_weight_on_input = False, output = None, input_scales_static = True
+fast_math = None, quant_mode = 'w4a8_mx', swiglu_limit = None
+swiglu_alpha = None, swiglu_beta = None, deterministic_output = None
+
+    @contextmanager
+    def make_tp_moe_fp4_binding(
+        *,
+        a: torch.Tensor,
+        experts: object,
+        topk_weights: torch.Tensor,
+        topk_ids: torch.Tensor,
+        apply_router_weight_on_input: bool = False,
+        output: torch.Tensor | None = None,
+        input_scales_static: bool = False,
+        fast_math: bool | None = None,
+        quant_mode: str | None = None,
+        swiglu_limit: float | None = None,
+        swiglu_alpha: float | None = None,
+        swiglu_beta: float | None = None,
+        deterministic_output: bool | None = None,
+    ) -&gt; Iterator[object]:
+        """Prepare one exact-M execution and yield its real caller-owned binding."""
+        from b12x.moe import fused_moe
+        from b12x.preparation import FrozenMapping, PreparationSession, PreparedCall
+        from b12x.preparation.types import require_prepared
+    
+        if not isinstance(experts, fused_moe.PreparedExperts):
+&gt;           raise TypeError("experts must be canonical fused_moe.PreparedExperts")
+E           TypeError: experts must be canonical fused_moe.PreparedExperts
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:174: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_dynamic_matches_oracle[192]" time="0.234"><failure message="TypeError: experts must be canonical fused_moe.PreparedExperts">n = 192
+
+    @pytest.mark.parametrize("n", [_N, 384, 352, 192, 320])
+    def test_w4a8_mx_dynamic_matches_oracle(n: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe._shared.kernels.reference import moe_reference_w4a8_mx
+    
+        weights = _weights(n=n)
+        m = 16
+        x, topk_ids, topk_weights = _routed_inputs(m, 33)
+        ref = moe_reference_w4a8_mx(
+            x.float(),
+            weights["w13_fp4"],
+            weights["w13_mx"],
+            None,
+            weights["alphas"],
+            weights["w2_fp4"],
+            weights["w2_mx"],
+            None,
+            weights["alphas"],
+            topk_ids,
+            topk_weights,
+            _E,
+            _K,
+            n,
+            activation="silu",
+        )
+        prepared = _prepare(weights, n=n)
+&gt;       out = _run(m, prepared)
+              ^^^^^^^^^^^^^^^^^
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:245: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:207: in _run
+    out = run_tp_moe_fp4(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:267: in run_tp_moe_fp4
+    with make_tp_moe_fp4_binding(**kwargs) as binding:
+/usr/lib/python3.12/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = tensor([[ 0.3516,  1.2734, -1.2422,  ..., -1.3125, -2.8281,  1.7109],
+        [ 0.3613,  1.5078,  1.9219,  ..., -3.375...],
+        [ 1.3672,  2.3281, -2.0312,  ..., -5.0000,  3.9688, -1.7500]],
+       device='cuda:0', dtype=torch.bfloat16)
+experts = B12XFP4ExpertWeights(plan=MoEWeightPreparationPlan(specs=(MoESpec(quant_mode='w4a8_mx', source_format='fp4_e8m0_k32', ...epack=True)), immutable_input_scales=False, nvfp4_csf=None, w4a16_expanded=None, mxfp4_csf=None, mxfp4_csf_inline=None)
+topk_weights = tensor([[0.3047, 0.2333, 0.2311, 0.2308],
+        [0.5388, 0.2776, 0.1042, 0.0794],
+        [0.3569, 0.2843, 0.2042, 0... 0.1600, 0.1585],
+        [0.6489, 0.1457, 0.1223, 0.0831],
+        [0.3238, 0.2397, 0.2338, 0.2026]], device='cuda:0')
+topk_ids = tensor([[12,  1,  2,  7],
+        [ 3,  4, 11,  1],
+        [ 7, 15,  2,  5],
+        [ 4, 11,  6,  5],
+        [12,  ...10],
+        [ 2,  8,  3, 14],
+        [ 1,  0, 10,  8],
+        [ 1,  2, 13,  0]], device='cuda:0', dtype=torch.int32)
+apply_router_weight_on_input = False, output = None, input_scales_static = True
+fast_math = None, quant_mode = 'w4a8_mx', swiglu_limit = None
+swiglu_alpha = None, swiglu_beta = None, deterministic_output = None
+
+    @contextmanager
+    def make_tp_moe_fp4_binding(
+        *,
+        a: torch.Tensor,
+        experts: object,
+        topk_weights: torch.Tensor,
+        topk_ids: torch.Tensor,
+        apply_router_weight_on_input: bool = False,
+        output: torch.Tensor | None = None,
+        input_scales_static: bool = False,
+        fast_math: bool | None = None,
+        quant_mode: str | None = None,
+        swiglu_limit: float | None = None,
+        swiglu_alpha: float | None = None,
+        swiglu_beta: float | None = None,
+        deterministic_output: bool | None = None,
+    ) -&gt; Iterator[object]:
+        """Prepare one exact-M execution and yield its real caller-owned binding."""
+        from b12x.moe import fused_moe
+        from b12x.preparation import FrozenMapping, PreparationSession, PreparedCall
+        from b12x.preparation.types import require_prepared
+    
+        if not isinstance(experts, fused_moe.PreparedExperts):
+&gt;           raise TypeError("experts must be canonical fused_moe.PreparedExperts")
+E           TypeError: experts must be canonical fused_moe.PreparedExperts
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:174: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_dynamic_matches_oracle[320]" time="0.234"><failure message="TypeError: experts must be canonical fused_moe.PreparedExperts">n = 320
+
+    @pytest.mark.parametrize("n", [_N, 384, 352, 192, 320])
+    def test_w4a8_mx_dynamic_matches_oracle(n: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe._shared.kernels.reference import moe_reference_w4a8_mx
+    
+        weights = _weights(n=n)
+        m = 16
+        x, topk_ids, topk_weights = _routed_inputs(m, 33)
+        ref = moe_reference_w4a8_mx(
+            x.float(),
+            weights["w13_fp4"],
+            weights["w13_mx"],
+            None,
+            weights["alphas"],
+            weights["w2_fp4"],
+            weights["w2_mx"],
+            None,
+            weights["alphas"],
+            topk_ids,
+            topk_weights,
+            _E,
+            _K,
+            n,
+            activation="silu",
+        )
+        prepared = _prepare(weights, n=n)
+&gt;       out = _run(m, prepared)
+              ^^^^^^^^^^^^^^^^^
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:245: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:207: in _run
+    out = run_tp_moe_fp4(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:267: in run_tp_moe_fp4
+    with make_tp_moe_fp4_binding(**kwargs) as binding:
+/usr/lib/python3.12/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = tensor([[ 0.3516,  1.2734, -1.2422,  ..., -1.3125, -2.8281,  1.7109],
+        [ 0.3613,  1.5078,  1.9219,  ..., -3.375...],
+        [ 1.3672,  2.3281, -2.0312,  ..., -5.0000,  3.9688, -1.7500]],
+       device='cuda:0', dtype=torch.bfloat16)
+experts = B12XFP4ExpertWeights(plan=MoEWeightPreparationPlan(specs=(MoESpec(quant_mode='w4a8_mx', source_format='fp4_e8m0_k32', ...epack=True)), immutable_input_scales=False, nvfp4_csf=None, w4a16_expanded=None, mxfp4_csf=None, mxfp4_csf_inline=None)
+topk_weights = tensor([[0.3047, 0.2333, 0.2311, 0.2308],
+        [0.5388, 0.2776, 0.1042, 0.0794],
+        [0.3569, 0.2843, 0.2042, 0... 0.1600, 0.1585],
+        [0.6489, 0.1457, 0.1223, 0.0831],
+        [0.3238, 0.2397, 0.2338, 0.2026]], device='cuda:0')
+topk_ids = tensor([[12,  1,  2,  7],
+        [ 3,  4, 11,  1],
+        [ 7, 15,  2,  5],
+        [ 4, 11,  6,  5],
+        [12,  ...10],
+        [ 2,  8,  3, 14],
+        [ 1,  0, 10,  8],
+        [ 1,  2, 13,  0]], device='cuda:0', dtype=torch.int32)
+apply_router_weight_on_input = False, output = None, input_scales_static = True
+fast_math = None, quant_mode = 'w4a8_mx', swiglu_limit = None
+swiglu_alpha = None, swiglu_beta = None, deterministic_output = None
+
+    @contextmanager
+    def make_tp_moe_fp4_binding(
+        *,
+        a: torch.Tensor,
+        experts: object,
+        topk_weights: torch.Tensor,
+        topk_ids: torch.Tensor,
+        apply_router_weight_on_input: bool = False,
+        output: torch.Tensor | None = None,
+        input_scales_static: bool = False,
+        fast_math: bool | None = None,
+        quant_mode: str | None = None,
+        swiglu_limit: float | None = None,
+        swiglu_alpha: float | None = None,
+        swiglu_beta: float | None = None,
+        deterministic_output: bool | None = None,
+    ) -&gt; Iterator[object]:
+        """Prepare one exact-M execution and yield its real caller-owned binding."""
+        from b12x.moe import fused_moe
+        from b12x.preparation import FrozenMapping, PreparationSession, PreparedCall
+        from b12x.preparation.types import require_prepared
+    
+        if not isinstance(experts, fused_moe.PreparedExperts):
+&gt;           raise TypeError("experts must be canonical fused_moe.PreparedExperts")
+E           TypeError: experts must be canonical fused_moe.PreparedExperts
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:174: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_situ_public_path_matches_oracle[8]" time="0.231"><failure message="TypeError: experts must be canonical fused_moe.PreparedExperts">m = 8
+
+    @pytest.mark.parametrize("m", [8, 144])
+    def test_w4a8_mx_situ_public_path_matches_oracle(m: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe._shared.kernels.reference import moe_reference_w4a8_mx
+    
+        n = 128
+        weights = _weights(n=n, seed=20260726)
+        x, topk_ids, topk_weights = _routed_inputs(m, 33)
+        ref = moe_reference_w4a8_mx(
+            x.float(),
+            weights["w13_fp4"],
+            weights["w13_mx"],
+            None,
+            weights["alphas"],
+            weights["w2_fp4"],
+            weights["w2_mx"],
+            None,
+            weights["alphas"],
+            topk_ids,
+            topk_weights,
+            _E,
+            _K,
+            n,
+            activation="situ",
+        )
+        prepared = _prepare(weights, n=n, activation="situ")
+&gt;       out = _run(m, prepared)
+              ^^^^^^^^^^^^^^^^^
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:282: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:207: in _run
+    out = run_tp_moe_fp4(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:267: in run_tp_moe_fp4
+    with make_tp_moe_fp4_binding(**kwargs) as binding:
+/usr/lib/python3.12/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = tensor([[ 0.3516,  1.2734, -1.2422,  ..., -1.3125, -2.8281,  1.7109],
+        [ 0.3613,  1.5078,  1.9219,  ..., -3.375...],
+        [ 0.6680, -0.2617,  5.6562,  ...,  0.7461,  0.9844,  0.3496]],
+       device='cuda:0', dtype=torch.bfloat16)
+experts = B12XFP4ExpertWeights(plan=MoEWeightPreparationPlan(specs=(MoESpec(quant_mode='w4a8_mx', source_format='fp4_e8m0_k32', ...pack=False)), immutable_input_scales=False, nvfp4_csf=None, w4a16_expanded=None, mxfp4_csf=None, mxfp4_csf_inline=None)
+topk_weights = tensor([[0.3047, 0.2333, 0.2311, 0.2308],
+        [0.5388, 0.2776, 0.1042, 0.0794],
+        [0.3569, 0.2843, 0.2042, 0... 0.1516, 0.1471],
+        [0.3132, 0.3079, 0.2113, 0.1676],
+        [0.3548, 0.3444, 0.2175, 0.0833]], device='cuda:0')
+topk_ids = tensor([[12,  1,  2,  7],
+        [ 3,  4, 11,  1],
+        [ 7, 15,  2,  5],
+        [ 4, 11,  6,  5],
+        [12,  ...10],
+        [ 5,  3, 15, 13],
+        [ 1, 13,  7,  0],
+        [ 8,  0, 11,  7]], device='cuda:0', dtype=torch.int32)
+apply_router_weight_on_input = False, output = None, input_scales_static = True
+fast_math = None, quant_mode = 'w4a8_mx', swiglu_limit = None
+swiglu_alpha = None, swiglu_beta = None, deterministic_output = None
+
+    @contextmanager
+    def make_tp_moe_fp4_binding(
+        *,
+        a: torch.Tensor,
+        experts: object,
+        topk_weights: torch.Tensor,
+        topk_ids: torch.Tensor,
+        apply_router_weight_on_input: bool = False,
+        output: torch.Tensor | None = None,
+        input_scales_static: bool = False,
+        fast_math: bool | None = None,
+        quant_mode: str | None = None,
+        swiglu_limit: float | None = None,
+        swiglu_alpha: float | None = None,
+        swiglu_beta: float | None = None,
+        deterministic_output: bool | None = None,
+    ) -&gt; Iterator[object]:
+        """Prepare one exact-M execution and yield its real caller-owned binding."""
+        from b12x.moe import fused_moe
+        from b12x.preparation import FrozenMapping, PreparationSession, PreparedCall
+        from b12x.preparation.types import require_prepared
+    
+        if not isinstance(experts, fused_moe.PreparedExperts):
+&gt;           raise TypeError("experts must be canonical fused_moe.PreparedExperts")
+E           TypeError: experts must be canonical fused_moe.PreparedExperts
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:174: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_situ_public_path_matches_oracle[144]" time="0.012"><failure message="TypeError: experts must be canonical fused_moe.PreparedExperts">m = 144
+
+    @pytest.mark.parametrize("m", [8, 144])
+    def test_w4a8_mx_situ_public_path_matches_oracle(m: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe._shared.kernels.reference import moe_reference_w4a8_mx
+    
+        n = 128
+        weights = _weights(n=n, seed=20260726)
+        x, topk_ids, topk_weights = _routed_inputs(m, 33)
+        ref = moe_reference_w4a8_mx(
+            x.float(),
+            weights["w13_fp4"],
+            weights["w13_mx"],
+            None,
+            weights["alphas"],
+            weights["w2_fp4"],
+            weights["w2_mx"],
+            None,
+            weights["alphas"],
+            topk_ids,
+            topk_weights,
+            _E,
+            _K,
+            n,
+            activation="situ",
+        )
+        prepared = _prepare(weights, n=n, activation="situ")
+&gt;       out = _run(m, prepared)
+              ^^^^^^^^^^^^^^^^^
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:282: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:207: in _run
+    out = run_tp_moe_fp4(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:267: in run_tp_moe_fp4
+    with make_tp_moe_fp4_binding(**kwargs) as binding:
+/usr/lib/python3.12/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = tensor([[ 0.3516,  1.2734, -1.2422,  ..., -1.3125, -2.8281,  1.7109],
+        [ 0.3613,  1.5078,  1.9219,  ..., -3.375...],
+        [ 0.3672,  0.3926, -1.1953,  ...,  0.7852, -0.1699,  1.8672]],
+       device='cuda:0', dtype=torch.bfloat16)
+experts = B12XFP4ExpertWeights(plan=MoEWeightPreparationPlan(specs=(MoESpec(quant_mode='w4a8_mx', source_format='fp4_e8m0_k32', ...pack=False)), immutable_input_scales=False, nvfp4_csf=None, w4a16_expanded=None, mxfp4_csf=None, mxfp4_csf_inline=None)
+topk_weights = tensor([[0.3047, 0.2333, 0.2311, 0.2308],
+        [0.5388, 0.2776, 0.1042, 0.0794],
+        [0.3569, 0.2843, 0.2042, 0... 0.2438, 0.2398],
+        [0.4690, 0.4268, 0.0632, 0.0410],
+        [0.5141, 0.2205, 0.1371, 0.1283]], device='cuda:0')
+topk_ids = tensor([[12,  1,  2,  7],
+        [ 3,  4, 11,  1],
+        [ 7, 15,  2,  5],
+        [ 4, 11,  6,  5],
+        [12,  ... 8],
+        [ 4, 11, 10,  1],
+        [ 7,  1, 10, 11],
+        [ 4,  3, 13,  8]], device='cuda:0', dtype=torch.int32)
+apply_router_weight_on_input = False, output = None, input_scales_static = True
+fast_math = None, quant_mode = 'w4a8_mx', swiglu_limit = None
+swiglu_alpha = None, swiglu_beta = None, deterministic_output = None
+
+    @contextmanager
+    def make_tp_moe_fp4_binding(
+        *,
+        a: torch.Tensor,
+        experts: object,
+        topk_weights: torch.Tensor,
+        topk_ids: torch.Tensor,
+        apply_router_weight_on_input: bool = False,
+        output: torch.Tensor | None = None,
+        input_scales_static: bool = False,
+        fast_math: bool | None = None,
+        quant_mode: str | None = None,
+        swiglu_limit: float | None = None,
+        swiglu_alpha: float | None = None,
+        swiglu_beta: float | None = None,
+        deterministic_output: bool | None = None,
+    ) -&gt; Iterator[object]:
+        """Prepare one exact-M execution and yield its real caller-owned binding."""
+        from b12x.moe import fused_moe
+        from b12x.preparation import FrozenMapping, PreparationSession, PreparedCall
+        from b12x.preparation.types import require_prepared
+    
+        if not isinstance(experts, fused_moe.PreparedExperts):
+&gt;           raise TypeError("experts must be canonical fused_moe.PreparedExperts")
+E           TypeError: experts must be canonical fused_moe.PreparedExperts
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:174: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_situ_cuda_graph_replay_matches_oracle[1]" time="0.006"><failure message="TypeError: experts must be canonical fused_moe.PreparedExperts">m = 1
+
+    @pytest.mark.parametrize("m", [1, 144])
+    def test_w4a8_mx_situ_cuda_graph_replay_matches_oracle(m: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe._shared.kernels.reference import moe_reference_w4a8_mx
+        from b12x.moe.fused_moe._impl import b12x_moe_fp4
+        from b12x.testing.reference.helpers import make_tp_moe_fp4_binding
+    
+        n = 128
+        weights = _weights(n=n, seed=20260728)
+        x, topk_ids, topk_weights = _routed_inputs(m, 20260729)
+        new_x, new_ids, new_weights = _routed_inputs(m, 20260730)
+        expected = moe_reference_w4a8_mx(
+            new_x.float(),
+            weights["w13_fp4"],
+            weights["w13_mx"],
+            None,
+            weights["alphas"],
+            weights["w2_fp4"],
+            weights["w2_mx"],
+            None,
+            weights["alphas"],
+            new_ids,
+            new_weights,
+            _E,
+            _K,
+            n,
+            activation="situ",
+        )
+        prepared = _prepare(weights, n=n, activation="situ")
+        output = torch.zeros(m, _K, dtype=torch.bfloat16, device="cuda")
+        bindings = ExitStack()
+&gt;       binding = bindings.enter_context(
+            make_tp_moe_fp4_binding(
+                a=x,
+                experts=prepared,
+                topk_weights=topk_weights.contiguous(),
+                topk_ids=topk_ids.contiguous(),
+                output=output,
+                input_scales_static=True,
+                quant_mode="w4a8_mx",
+            )
+        )
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:324: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/contextlib.py:526: in enter_context
+    result = _enter(cm)
+             ^^^^^^^^^^
+/usr/lib/python3.12/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = tensor([[ 4.6250, -1.7109,  4.4062,  ...,  2.2031,  2.4844,  1.2344]],
+       device='cuda:0', dtype=torch.bfloat16)
+experts = B12XFP4ExpertWeights(plan=MoEWeightPreparationPlan(specs=(MoESpec(quant_mode='w4a8_mx', source_format='fp4_e8m0_k32', ...pack=False)), immutable_input_scales=False, nvfp4_csf=None, w4a16_expanded=None, mxfp4_csf=None, mxfp4_csf_inline=None)
+topk_weights = tensor([[0.4431, 0.2092, 0.1776, 0.1700]], device='cuda:0')
+topk_ids = tensor([[15, 14,  1,  3]], device='cuda:0', dtype=torch.int32)
+apply_router_weight_on_input = False
+output = tensor([[0., 0., 0.,  ..., 0., 0., 0.]], device='cuda:0', dtype=torch.bfloat16)
+input_scales_static = True, fast_math = None, quant_mode = 'w4a8_mx'
+swiglu_limit = None, swiglu_alpha = None, swiglu_beta = None
+deterministic_output = None
+
+    @contextmanager
+    def make_tp_moe_fp4_binding(
+        *,
+        a: torch.Tensor,
+        experts: object,
+        topk_weights: torch.Tensor,
+        topk_ids: torch.Tensor,
+        apply_router_weight_on_input: bool = False,
+        output: torch.Tensor | None = None,
+        input_scales_static: bool = False,
+        fast_math: bool | None = None,
+        quant_mode: str | None = None,
+        swiglu_limit: float | None = None,
+        swiglu_alpha: float | None = None,
+        swiglu_beta: float | None = None,
+        deterministic_output: bool | None = None,
+    ) -&gt; Iterator[object]:
+        """Prepare one exact-M execution and yield its real caller-owned binding."""
+        from b12x.moe import fused_moe
+        from b12x.preparation import FrozenMapping, PreparationSession, PreparedCall
+        from b12x.preparation.types import require_prepared
+    
+        if not isinstance(experts, fused_moe.PreparedExperts):
+&gt;           raise TypeError("experts must be canonical fused_moe.PreparedExperts")
+E           TypeError: experts must be canonical fused_moe.PreparedExperts
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:174: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_situ_cuda_graph_replay_matches_oracle[144]" time="0.012"><failure message="TypeError: experts must be canonical fused_moe.PreparedExperts">m = 144
+
+    @pytest.mark.parametrize("m", [1, 144])
+    def test_w4a8_mx_situ_cuda_graph_replay_matches_oracle(m: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe._shared.kernels.reference import moe_reference_w4a8_mx
+        from b12x.moe.fused_moe._impl import b12x_moe_fp4
+        from b12x.testing.reference.helpers import make_tp_moe_fp4_binding
+    
+        n = 128
+        weights = _weights(n=n, seed=20260728)
+        x, topk_ids, topk_weights = _routed_inputs(m, 20260729)
+        new_x, new_ids, new_weights = _routed_inputs(m, 20260730)
+        expected = moe_reference_w4a8_mx(
+            new_x.float(),
+            weights["w13_fp4"],
+            weights["w13_mx"],
+            None,
+            weights["alphas"],
+            weights["w2_fp4"],
+            weights["w2_mx"],
+            None,
+            weights["alphas"],
+            new_ids,
+            new_weights,
+            _E,
+            _K,
+            n,
+            activation="situ",
+        )
+        prepared = _prepare(weights, n=n, activation="situ")
+        output = torch.zeros(m, _K, dtype=torch.bfloat16, device="cuda")
+        bindings = ExitStack()
+&gt;       binding = bindings.enter_context(
+            make_tp_moe_fp4_binding(
+                a=x,
+                experts=prepared,
+                topk_weights=topk_weights.contiguous(),
+                topk_ids=topk_ids.contiguous(),
+                output=output,
+                input_scales_static=True,
+                quant_mode="w4a8_mx",
+            )
+        )
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:324: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/contextlib.py:526: in enter_context
+    result = _enter(cm)
+             ^^^^^^^^^^
+/usr/lib/python3.12/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = tensor([[ 4.6250, -1.7109,  4.4062,  ...,  2.2031,  2.4844,  1.2344],
+        [-2.1719, -3.3594,  0.1992,  ...,  0.773...],
+        [ 1.7266,  0.8281,  2.0938,  ...,  0.8594,  1.8125,  2.0938]],
+       device='cuda:0', dtype=torch.bfloat16)
+experts = B12XFP4ExpertWeights(plan=MoEWeightPreparationPlan(specs=(MoESpec(quant_mode='w4a8_mx', source_format='fp4_e8m0_k32', ...pack=False)), immutable_input_scales=False, nvfp4_csf=None, w4a16_expanded=None, mxfp4_csf=None, mxfp4_csf_inline=None)
+topk_weights = tensor([[0.4431, 0.2092, 0.1776, 0.1700],
+        [0.2985, 0.2951, 0.2049, 0.2016],
+        [0.5168, 0.1778, 0.1601, 0... 0.0677, 0.0609],
+        [0.3362, 0.3147, 0.1792, 0.1700],
+        [0.3158, 0.2819, 0.2240, 0.1782]], device='cuda:0')
+topk_ids = tensor([[15, 14,  1,  3],
+        [ 4, 13,  8,  7],
+        [ 1, 15,  6,  4],
+        [ 6,  0, 10, 14],
+        [ 5,  ... 4],
+        [14,  8,  2,  9],
+        [ 9, 15,  7, 12],
+        [ 4, 12, 14,  6]], device='cuda:0', dtype=torch.int32)
+apply_router_weight_on_input = False
+output = tensor([[0., 0., 0.,  ..., 0., 0., 0.],
+        [0., 0., 0.,  ..., 0., 0., 0.],
+        [0., 0., 0.,  ..., 0., 0., 0.]...        [0., 0., 0.,  ..., 0., 0., 0.],
+        [0., 0., 0.,  ..., 0., 0., 0.]], device='cuda:0', dtype=torch.bfloat16)
+input_scales_static = True, fast_math = None, quant_mode = 'w4a8_mx'
+swiglu_limit = None, swiglu_alpha = None, swiglu_beta = None
+deterministic_output = None
+
+    @contextmanager
+    def make_tp_moe_fp4_binding(
+        *,
+        a: torch.Tensor,
+        experts: object,
+        topk_weights: torch.Tensor,
+        topk_ids: torch.Tensor,
+        apply_router_weight_on_input: bool = False,
+        output: torch.Tensor | None = None,
+        input_scales_static: bool = False,
+        fast_math: bool | None = None,
+        quant_mode: str | None = None,
+        swiglu_limit: float | None = None,
+        swiglu_alpha: float | None = None,
+        swiglu_beta: float | None = None,
+        deterministic_output: bool | None = None,
+    ) -&gt; Iterator[object]:
+        """Prepare one exact-M execution and yield its real caller-owned binding."""
+        from b12x.moe import fused_moe
+        from b12x.preparation import FrozenMapping, PreparationSession, PreparedCall
+        from b12x.preparation.types import require_prepared
+    
+        if not isinstance(experts, fused_moe.PreparedExperts):
+&gt;           raise TypeError("experts must be canonical fused_moe.PreparedExperts")
+E           TypeError: experts must be canonical fused_moe.PreparedExperts
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:174: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_kimi_k3_tp8_situ_reuses_checkpoint_storage" time="0.240"><failure message="TypeError: experts must be canonical fused_moe.PreparedExperts">def test_w4a8_mx_kimi_k3_tp8_situ_reuses_checkpoint_storage() -&gt; None:
+        """K3 TP8: K=3584, N=3072/8=384, gate/up checkpoint order."""
+    
+        _skip_if_unavailable()
+        from b12x.moe._shared.kernels.reference import moe_reference_w4a8_mx
+        from b12x.moe.fused_moe import (
+            plan_weights,
+            prepare_weights,
+            run,
+        )
+        from b12x.testing.reference.helpers import make_tp_moe_fp4_binding
+    
+        experts_count = 16
+        hidden_size = 3584
+        intermediate_size = 384
+        topk = 16
+        m = 8
+        device = torch.device("cuda")
+        weights = make_synthetic_mxfp4_moe(
+            experts_count,
+            hidden_size,
+            intermediate_size,
+            seed=20260731,
+            device=device,
+        )
+    
+        # The synthetic helper emits [up; gate]. K3 stores [w1/gate; w3/up].
+        for name in ("w13_fp4", "w13_mx"):
+            tensor = weights[name]
+            first = tensor[:, :intermediate_size].clone()
+            tensor[:, :intermediate_size].copy_(tensor[:, intermediate_size:])
+            tensor[:, intermediate_size:].copy_(first)
+    
+        gen = torch.Generator(device=device)
+        gen.manual_seed(20260801)
+        x = torch.randn(
+            m,
+            hidden_size,
+            dtype=torch.bfloat16,
+            generator=gen,
+            device=device,
+        )
+        logits = torch.randn(m, experts_count, generator=gen, device=device)
+        topk_logits, topk_ids = torch.topk(logits, topk, dim=-1)
+        topk_weights = torch.softmax(topk_logits, dim=-1).float().contiguous()
+        topk_ids = topk_ids.to(torch.int32).contiguous()
+        expected = moe_reference_w4a8_mx(
+            x.float(),
+            weights["w13_fp4"],
+            weights["w13_mx"],
+            None,
+            weights["alphas"],
+            weights["w2_fp4"],
+            weights["w2_mx"],
+            None,
+            weights["alphas"],
+            topk_ids,
+            topk_weights,
+            experts_count,
+            hidden_size,
+            intermediate_size,
+            activation="situ",
+            w13_layout="w31",
+        )
+        source_ptrs = tuple(
+            weights[name].untyped_storage().data_ptr()
+            for name in ("w13_fp4", "w13_mx", "w2_fp4", "w2_mx")
+        )
+        weight_plan = plan_weights(
+            quant_modes="w4a8_mx",
+            source_format="fp4_e8m0_k32",
+            activation="situ",
+            params_dtype=torch.bfloat16,
+            num_experts=experts_count,
+            hidden_size=hidden_size,
+            intermediate_size=intermediate_size,
+            w13_layout="w31",
+        )
+        prepared = prepare_weights(
+            plan=weight_plan,
+            w1_fp4=weights["w13_fp4"],
+            w1_blockscale=weights["w13_mx"],
+            w1_global_scale=weights["alphas"],
+            a1_gscale=weights["input_scale"],
+            w2_fp4=weights["w2_fp4"],
+            w2_blockscale=weights["w2_mx"],
+            w2_global_scale=weights["alphas"],
+            a2_gscale=weights["input_scale"],
+            params_dtype=torch.bfloat16,
+        )
+        runtime = prepared.representation_for("w4a8_mx")
+        runtime_ptrs = tuple(
+            tensor.untyped_storage().data_ptr()
+            for tensor in (
+                runtime.w13_rp,
+                runtime.w13_sfb,
+                runtime.w2_rp,
+                runtime.w2_sfb,
+            )
+        )
+        assert runtime_ptrs == source_ptrs
+    
+        output = torch.zeros(m, hidden_size, dtype=torch.bfloat16, device=device)
+        bindings = ExitStack()
+&gt;       binding = bindings.enter_context(
+            make_tp_moe_fp4_binding(
+                a=x,
+                experts=prepared,
+                topk_weights=topk_weights,
+                topk_ids=topk_ids,
+                output=output,
+                input_scales_static=True,
+                quant_mode="w4a8_mx",
+            )
+        )
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:467: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/contextlib.py:526: in enter_context
+    result = _enter(cm)
+             ^^^^^^^^^^
+/usr/lib/python3.12/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = tensor([[-0.0854, -1.7891,  0.9062,  ...,  0.7852, -0.0903,  1.1719],
+        [ 1.4844,  0.4609, -0.0269,  ..., -0.644...],
+        [ 0.9844,  0.1055,  0.2715,  ...,  1.2734, -0.5273, -0.6719]],
+       device='cuda:0', dtype=torch.bfloat16)
+experts = B12XFP4ExpertWeights(plan=MoEWeightPreparationPlan(specs=(MoESpec(quant_mode='w4a8_mx', source_format='fp4_e8m0_k32', ...pack=False)), immutable_input_scales=False, nvfp4_csf=None, w4a16_expanded=None, mxfp4_csf=None, mxfp4_csf_inline=None)
+topk_weights = tensor([[0.2143, 0.1332, 0.1272, 0.0946, 0.0840, 0.0783, 0.0778, 0.0421, 0.0414,
+         0.0262, 0.0183, 0.0156, 0.01...586, 0.0503, 0.0445, 0.0442,
+         0.0406, 0.0248, 0.0154, 0.0132, 0.0102, 0.0081, 0.0068]],
+       device='cuda:0')
+topk_ids = tensor([[ 6,  3, 14,  9, 10,  1,  2, 12, 15,  7, 11,  5,  4,  8, 13,  0],
+        [ 0,  4,  5, 14, 11,  1,  8, 12,  3,...,
+        [ 5, 14,  3,  2,  9, 13,  1,  0, 15,  4, 12,  6, 10,  7, 11,  8]],
+       device='cuda:0', dtype=torch.int32)
+apply_router_weight_on_input = False
+output = tensor([[0., 0., 0.,  ..., 0., 0., 0.],
+        [0., 0., 0.,  ..., 0., 0., 0.],
+        [0., 0., 0.,  ..., 0., 0., 0.]...        [0., 0., 0.,  ..., 0., 0., 0.],
+        [0., 0., 0.,  ..., 0., 0., 0.]], device='cuda:0', dtype=torch.bfloat16)
+input_scales_static = True, fast_math = None, quant_mode = 'w4a8_mx'
+swiglu_limit = None, swiglu_alpha = None, swiglu_beta = None
+deterministic_output = None
+
+    @contextmanager
+    def make_tp_moe_fp4_binding(
+        *,
+        a: torch.Tensor,
+        experts: object,
+        topk_weights: torch.Tensor,
+        topk_ids: torch.Tensor,
+        apply_router_weight_on_input: bool = False,
+        output: torch.Tensor | None = None,
+        input_scales_static: bool = False,
+        fast_math: bool | None = None,
+        quant_mode: str | None = None,
+        swiglu_limit: float | None = None,
+        swiglu_alpha: float | None = None,
+        swiglu_beta: float | None = None,
+        deterministic_output: bool | None = None,
+    ) -&gt; Iterator[object]:
+        """Prepare one exact-M execution and yield its real caller-owned binding."""
+        from b12x.moe import fused_moe
+        from b12x.preparation import FrozenMapping, PreparationSession, PreparedCall
+        from b12x.preparation.types import require_prepared
+    
+        if not isinstance(experts, fused_moe.PreparedExperts):
+&gt;           raise TypeError("experts must be canonical fused_moe.PreparedExperts")
+E           TypeError: experts must be canonical fused_moe.PreparedExperts
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:174: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_w31_layout_flip[silu]" time="0.048"><failure message="TypeError: experts must be canonical fused_moe.PreparedExperts">activation = 'silu'
+
+    @pytest.mark.parametrize("activation", ["silu", "situ"])
+    def test_w4a8_mx_w31_layout_flip(activation: str) -&gt; None:
+        _skip_if_unavailable()
+        weights = _weights()
+        m = 16
+        prepared = _prepare(weights, activation=activation)
+&gt;       baseline = _run(m, prepared)
+                   ^^^^^^^^^^^^^^^^^
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:516: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:207: in _run
+    out = run_tp_moe_fp4(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:267: in run_tp_moe_fp4
+    with make_tp_moe_fp4_binding(**kwargs) as binding:
+/usr/lib/python3.12/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = tensor([[ 0.3516,  1.2734, -1.2422,  ..., -1.3125, -2.8281,  1.7109],
+        [ 0.3613,  1.5078,  1.9219,  ..., -3.375...],
+        [ 1.3672,  2.3281, -2.0312,  ..., -5.0000,  3.9688, -1.7500]],
+       device='cuda:0', dtype=torch.bfloat16)
+experts = B12XFP4ExpertWeights(plan=MoEWeightPreparationPlan(specs=(MoESpec(quant_mode='w4a8_mx', source_format='fp4_e8m0_k32', ...pack=False)), immutable_input_scales=False, nvfp4_csf=None, w4a16_expanded=None, mxfp4_csf=None, mxfp4_csf_inline=None)
+topk_weights = tensor([[0.3047, 0.2333, 0.2311, 0.2308],
+        [0.5388, 0.2776, 0.1042, 0.0794],
+        [0.3569, 0.2843, 0.2042, 0... 0.1600, 0.1585],
+        [0.6489, 0.1457, 0.1223, 0.0831],
+        [0.3238, 0.2397, 0.2338, 0.2026]], device='cuda:0')
+topk_ids = tensor([[12,  1,  2,  7],
+        [ 3,  4, 11,  1],
+        [ 7, 15,  2,  5],
+        [ 4, 11,  6,  5],
+        [12,  ...10],
+        [ 2,  8,  3, 14],
+        [ 1,  0, 10,  8],
+        [ 1,  2, 13,  0]], device='cuda:0', dtype=torch.int32)
+apply_router_weight_on_input = False, output = None, input_scales_static = True
+fast_math = None, quant_mode = 'w4a8_mx', swiglu_limit = None
+swiglu_alpha = None, swiglu_beta = None, deterministic_output = None
+
+    @contextmanager
+    def make_tp_moe_fp4_binding(
+        *,
+        a: torch.Tensor,
+        experts: object,
+        topk_weights: torch.Tensor,
+        topk_ids: torch.Tensor,
+        apply_router_weight_on_input: bool = False,
+        output: torch.Tensor | None = None,
+        input_scales_static: bool = False,
+        fast_math: bool | None = None,
+        quant_mode: str | None = None,
+        swiglu_limit: float | None = None,
+        swiglu_alpha: float | None = None,
+        swiglu_beta: float | None = None,
+        deterministic_output: bool | None = None,
+    ) -&gt; Iterator[object]:
+        """Prepare one exact-M execution and yield its real caller-owned binding."""
+        from b12x.moe import fused_moe
+        from b12x.preparation import FrozenMapping, PreparationSession, PreparedCall
+        from b12x.preparation.types import require_prepared
+    
+        if not isinstance(experts, fused_moe.PreparedExperts):
+&gt;           raise TypeError("experts must be canonical fused_moe.PreparedExperts")
+E           TypeError: experts must be canonical fused_moe.PreparedExperts
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:174: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_w31_layout_flip[situ]" time="0.057"><failure message="TypeError: experts must be canonical fused_moe.PreparedExperts">activation = 'situ'
+
+    @pytest.mark.parametrize("activation", ["silu", "situ"])
+    def test_w4a8_mx_w31_layout_flip(activation: str) -&gt; None:
+        _skip_if_unavailable()
+        weights = _weights()
+        m = 16
+        prepared = _prepare(weights, activation=activation)
+&gt;       baseline = _run(m, prepared)
+                   ^^^^^^^^^^^^^^^^^
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:516: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:207: in _run
+    out = run_tp_moe_fp4(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:267: in run_tp_moe_fp4
+    with make_tp_moe_fp4_binding(**kwargs) as binding:
+/usr/lib/python3.12/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = tensor([[ 0.3516,  1.2734, -1.2422,  ..., -1.3125, -2.8281,  1.7109],
+        [ 0.3613,  1.5078,  1.9219,  ..., -3.375...],
+        [ 1.3672,  2.3281, -2.0312,  ..., -5.0000,  3.9688, -1.7500]],
+       device='cuda:0', dtype=torch.bfloat16)
+experts = B12XFP4ExpertWeights(plan=MoEWeightPreparationPlan(specs=(MoESpec(quant_mode='w4a8_mx', source_format='fp4_e8m0_k32', ...pack=False)), immutable_input_scales=False, nvfp4_csf=None, w4a16_expanded=None, mxfp4_csf=None, mxfp4_csf_inline=None)
+topk_weights = tensor([[0.3047, 0.2333, 0.2311, 0.2308],
+        [0.5388, 0.2776, 0.1042, 0.0794],
+        [0.3569, 0.2843, 0.2042, 0... 0.1600, 0.1585],
+        [0.6489, 0.1457, 0.1223, 0.0831],
+        [0.3238, 0.2397, 0.2338, 0.2026]], device='cuda:0')
+topk_ids = tensor([[12,  1,  2,  7],
+        [ 3,  4, 11,  1],
+        [ 7, 15,  2,  5],
+        [ 4, 11,  6,  5],
+        [12,  ...10],
+        [ 2,  8,  3, 14],
+        [ 1,  0, 10,  8],
+        [ 1,  2, 13,  0]], device='cuda:0', dtype=torch.int32)
+apply_router_weight_on_input = False, output = None, input_scales_static = True
+fast_math = None, quant_mode = 'w4a8_mx', swiglu_limit = None
+swiglu_alpha = None, swiglu_beta = None, deterministic_output = None
+
+    @contextmanager
+    def make_tp_moe_fp4_binding(
+        *,
+        a: torch.Tensor,
+        experts: object,
+        topk_weights: torch.Tensor,
+        topk_ids: torch.Tensor,
+        apply_router_weight_on_input: bool = False,
+        output: torch.Tensor | None = None,
+        input_scales_static: bool = False,
+        fast_math: bool | None = None,
+        quant_mode: str | None = None,
+        swiglu_limit: float | None = None,
+        swiglu_alpha: float | None = None,
+        swiglu_beta: float | None = None,
+        deterministic_output: bool | None = None,
+    ) -&gt; Iterator[object]:
+        """Prepare one exact-M execution and yield its real caller-owned binding."""
+        from b12x.moe import fused_moe
+        from b12x.preparation import FrozenMapping, PreparationSession, PreparedCall
+        from b12x.preparation.types import require_prepared
+    
+        if not isinstance(experts, fused_moe.PreparedExperts):
+&gt;           raise TypeError("experts must be canonical fused_moe.PreparedExperts")
+E           TypeError: experts must be canonical fused_moe.PreparedExperts
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:174: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_small_band_matches_fp32_oracle[1024-1]" time="0.002"><failure message="TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'">m = 1, n = 1024
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4])
+    # n=384 covers odd rp K-tile counts on FC2; 352/192/320 cover ceil-tiled
+    # tails (GLM-5.2 2048/TP6, DS4-Pro 3072/TP16 and 3072/TP10 native shards).
+    @pytest.mark.parametrize("n", [_N, 384, 352, 192, 320])
+    def test_w4a8_mx_small_band_matches_fp32_oracle(m: int, n: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe.fused_moe._impl import plan_b12x_fp4_moe_weights
+        import b12x.moe.fused_moe._impl as tp_moe
+        from b12x.moe._shared.kernels.reference import (
+            moe_reference_w4a16_fp4_e8m0_k32,
+        )
+    
+        weights = _weights(n=n)
+        weight_plan = plan_b12x_fp4_moe_weights(
+            quant_modes="w4a8_mx",
+            source_format="fp4_e8m0_k32",
+            activation="silu",
+            params_dtype=torch.bfloat16,
+            num_experts=_E,
+            hidden_size=_K,
+            intermediate_size=n,
+        )
+&gt;       plan = tp_moe.plan_tp_moe_execution(
+            num_tokens=m,
+            num_topk=_TOPK,
+            device=torch.device("cuda"),
+            weight_plan=weight_plan,
+            quant_mode="w4a8_mx",
+        )
+E       TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:570: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_small_band_matches_fp32_oracle[1024-2]" time="0.002"><failure message="TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'">m = 2, n = 1024
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4])
+    # n=384 covers odd rp K-tile counts on FC2; 352/192/320 cover ceil-tiled
+    # tails (GLM-5.2 2048/TP6, DS4-Pro 3072/TP16 and 3072/TP10 native shards).
+    @pytest.mark.parametrize("n", [_N, 384, 352, 192, 320])
+    def test_w4a8_mx_small_band_matches_fp32_oracle(m: int, n: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe.fused_moe._impl import plan_b12x_fp4_moe_weights
+        import b12x.moe.fused_moe._impl as tp_moe
+        from b12x.moe._shared.kernels.reference import (
+            moe_reference_w4a16_fp4_e8m0_k32,
+        )
+    
+        weights = _weights(n=n)
+        weight_plan = plan_b12x_fp4_moe_weights(
+            quant_modes="w4a8_mx",
+            source_format="fp4_e8m0_k32",
+            activation="silu",
+            params_dtype=torch.bfloat16,
+            num_experts=_E,
+            hidden_size=_K,
+            intermediate_size=n,
+        )
+&gt;       plan = tp_moe.plan_tp_moe_execution(
+            num_tokens=m,
+            num_topk=_TOPK,
+            device=torch.device("cuda"),
+            weight_plan=weight_plan,
+            quant_mode="w4a8_mx",
+        )
+E       TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:570: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_small_band_matches_fp32_oracle[1024-3]" time="0.002"><failure message="TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'">m = 3, n = 1024
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4])
+    # n=384 covers odd rp K-tile counts on FC2; 352/192/320 cover ceil-tiled
+    # tails (GLM-5.2 2048/TP6, DS4-Pro 3072/TP16 and 3072/TP10 native shards).
+    @pytest.mark.parametrize("n", [_N, 384, 352, 192, 320])
+    def test_w4a8_mx_small_band_matches_fp32_oracle(m: int, n: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe.fused_moe._impl import plan_b12x_fp4_moe_weights
+        import b12x.moe.fused_moe._impl as tp_moe
+        from b12x.moe._shared.kernels.reference import (
+            moe_reference_w4a16_fp4_e8m0_k32,
+        )
+    
+        weights = _weights(n=n)
+        weight_plan = plan_b12x_fp4_moe_weights(
+            quant_modes="w4a8_mx",
+            source_format="fp4_e8m0_k32",
+            activation="silu",
+            params_dtype=torch.bfloat16,
+            num_experts=_E,
+            hidden_size=_K,
+            intermediate_size=n,
+        )
+&gt;       plan = tp_moe.plan_tp_moe_execution(
+            num_tokens=m,
+            num_topk=_TOPK,
+            device=torch.device("cuda"),
+            weight_plan=weight_plan,
+            quant_mode="w4a8_mx",
+        )
+E       TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:570: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_small_band_matches_fp32_oracle[1024-4]" time="0.002"><failure message="TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'">m = 4, n = 1024
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4])
+    # n=384 covers odd rp K-tile counts on FC2; 352/192/320 cover ceil-tiled
+    # tails (GLM-5.2 2048/TP6, DS4-Pro 3072/TP16 and 3072/TP10 native shards).
+    @pytest.mark.parametrize("n", [_N, 384, 352, 192, 320])
+    def test_w4a8_mx_small_band_matches_fp32_oracle(m: int, n: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe.fused_moe._impl import plan_b12x_fp4_moe_weights
+        import b12x.moe.fused_moe._impl as tp_moe
+        from b12x.moe._shared.kernels.reference import (
+            moe_reference_w4a16_fp4_e8m0_k32,
+        )
+    
+        weights = _weights(n=n)
+        weight_plan = plan_b12x_fp4_moe_weights(
+            quant_modes="w4a8_mx",
+            source_format="fp4_e8m0_k32",
+            activation="silu",
+            params_dtype=torch.bfloat16,
+            num_experts=_E,
+            hidden_size=_K,
+            intermediate_size=n,
+        )
+&gt;       plan = tp_moe.plan_tp_moe_execution(
+            num_tokens=m,
+            num_topk=_TOPK,
+            device=torch.device("cuda"),
+            weight_plan=weight_plan,
+            quant_mode="w4a8_mx",
+        )
+E       TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:570: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_small_band_matches_fp32_oracle[384-1]" time="0.002"><failure message="TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'">m = 1, n = 384
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4])
+    # n=384 covers odd rp K-tile counts on FC2; 352/192/320 cover ceil-tiled
+    # tails (GLM-5.2 2048/TP6, DS4-Pro 3072/TP16 and 3072/TP10 native shards).
+    @pytest.mark.parametrize("n", [_N, 384, 352, 192, 320])
+    def test_w4a8_mx_small_band_matches_fp32_oracle(m: int, n: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe.fused_moe._impl import plan_b12x_fp4_moe_weights
+        import b12x.moe.fused_moe._impl as tp_moe
+        from b12x.moe._shared.kernels.reference import (
+            moe_reference_w4a16_fp4_e8m0_k32,
+        )
+    
+        weights = _weights(n=n)
+        weight_plan = plan_b12x_fp4_moe_weights(
+            quant_modes="w4a8_mx",
+            source_format="fp4_e8m0_k32",
+            activation="silu",
+            params_dtype=torch.bfloat16,
+            num_experts=_E,
+            hidden_size=_K,
+            intermediate_size=n,
+        )
+&gt;       plan = tp_moe.plan_tp_moe_execution(
+            num_tokens=m,
+            num_topk=_TOPK,
+            device=torch.device("cuda"),
+            weight_plan=weight_plan,
+            quant_mode="w4a8_mx",
+        )
+E       TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:570: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_small_band_matches_fp32_oracle[384-2]" time="0.002"><failure message="TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'">m = 2, n = 384
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4])
+    # n=384 covers odd rp K-tile counts on FC2; 352/192/320 cover ceil-tiled
+    # tails (GLM-5.2 2048/TP6, DS4-Pro 3072/TP16 and 3072/TP10 native shards).
+    @pytest.mark.parametrize("n", [_N, 384, 352, 192, 320])
+    def test_w4a8_mx_small_band_matches_fp32_oracle(m: int, n: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe.fused_moe._impl import plan_b12x_fp4_moe_weights
+        import b12x.moe.fused_moe._impl as tp_moe
+        from b12x.moe._shared.kernels.reference import (
+            moe_reference_w4a16_fp4_e8m0_k32,
+        )
+    
+        weights = _weights(n=n)
+        weight_plan = plan_b12x_fp4_moe_weights(
+            quant_modes="w4a8_mx",
+            source_format="fp4_e8m0_k32",
+            activation="silu",
+            params_dtype=torch.bfloat16,
+            num_experts=_E,
+            hidden_size=_K,
+            intermediate_size=n,
+        )
+&gt;       plan = tp_moe.plan_tp_moe_execution(
+            num_tokens=m,
+            num_topk=_TOPK,
+            device=torch.device("cuda"),
+            weight_plan=weight_plan,
+            quant_mode="w4a8_mx",
+        )
+E       TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:570: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_small_band_matches_fp32_oracle[384-3]" time="0.002"><failure message="TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'">m = 3, n = 384
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4])
+    # n=384 covers odd rp K-tile counts on FC2; 352/192/320 cover ceil-tiled
+    # tails (GLM-5.2 2048/TP6, DS4-Pro 3072/TP16 and 3072/TP10 native shards).
+    @pytest.mark.parametrize("n", [_N, 384, 352, 192, 320])
+    def test_w4a8_mx_small_band_matches_fp32_oracle(m: int, n: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe.fused_moe._impl import plan_b12x_fp4_moe_weights
+        import b12x.moe.fused_moe._impl as tp_moe
+        from b12x.moe._shared.kernels.reference import (
+            moe_reference_w4a16_fp4_e8m0_k32,
+        )
+    
+        weights = _weights(n=n)
+        weight_plan = plan_b12x_fp4_moe_weights(
+            quant_modes="w4a8_mx",
+            source_format="fp4_e8m0_k32",
+            activation="silu",
+            params_dtype=torch.bfloat16,
+            num_experts=_E,
+            hidden_size=_K,
+            intermediate_size=n,
+        )
+&gt;       plan = tp_moe.plan_tp_moe_execution(
+            num_tokens=m,
+            num_topk=_TOPK,
+            device=torch.device("cuda"),
+            weight_plan=weight_plan,
+            quant_mode="w4a8_mx",
+        )
+E       TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:570: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_small_band_matches_fp32_oracle[384-4]" time="0.002"><failure message="TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'">m = 4, n = 384
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4])
+    # n=384 covers odd rp K-tile counts on FC2; 352/192/320 cover ceil-tiled
+    # tails (GLM-5.2 2048/TP6, DS4-Pro 3072/TP16 and 3072/TP10 native shards).
+    @pytest.mark.parametrize("n", [_N, 384, 352, 192, 320])
+    def test_w4a8_mx_small_band_matches_fp32_oracle(m: int, n: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe.fused_moe._impl import plan_b12x_fp4_moe_weights
+        import b12x.moe.fused_moe._impl as tp_moe
+        from b12x.moe._shared.kernels.reference import (
+            moe_reference_w4a16_fp4_e8m0_k32,
+        )
+    
+        weights = _weights(n=n)
+        weight_plan = plan_b12x_fp4_moe_weights(
+            quant_modes="w4a8_mx",
+            source_format="fp4_e8m0_k32",
+            activation="silu",
+            params_dtype=torch.bfloat16,
+            num_experts=_E,
+            hidden_size=_K,
+            intermediate_size=n,
+        )
+&gt;       plan = tp_moe.plan_tp_moe_execution(
+            num_tokens=m,
+            num_topk=_TOPK,
+            device=torch.device("cuda"),
+            weight_plan=weight_plan,
+            quant_mode="w4a8_mx",
+        )
+E       TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:570: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_small_band_matches_fp32_oracle[352-1]" time="0.037"><failure message="TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'">m = 1, n = 352
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4])
+    # n=384 covers odd rp K-tile counts on FC2; 352/192/320 cover ceil-tiled
+    # tails (GLM-5.2 2048/TP6, DS4-Pro 3072/TP16 and 3072/TP10 native shards).
+    @pytest.mark.parametrize("n", [_N, 384, 352, 192, 320])
+    def test_w4a8_mx_small_band_matches_fp32_oracle(m: int, n: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe.fused_moe._impl import plan_b12x_fp4_moe_weights
+        import b12x.moe.fused_moe._impl as tp_moe
+        from b12x.moe._shared.kernels.reference import (
+            moe_reference_w4a16_fp4_e8m0_k32,
+        )
+    
+        weights = _weights(n=n)
+        weight_plan = plan_b12x_fp4_moe_weights(
+            quant_modes="w4a8_mx",
+            source_format="fp4_e8m0_k32",
+            activation="silu",
+            params_dtype=torch.bfloat16,
+            num_experts=_E,
+            hidden_size=_K,
+            intermediate_size=n,
+        )
+&gt;       plan = tp_moe.plan_tp_moe_execution(
+            num_tokens=m,
+            num_topk=_TOPK,
+            device=torch.device("cuda"),
+            weight_plan=weight_plan,
+            quant_mode="w4a8_mx",
+        )
+E       TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:570: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_small_band_matches_fp32_oracle[352-2]" time="0.020"><failure message="TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'">m = 2, n = 352
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4])
+    # n=384 covers odd rp K-tile counts on FC2; 352/192/320 cover ceil-tiled
+    # tails (GLM-5.2 2048/TP6, DS4-Pro 3072/TP16 and 3072/TP10 native shards).
+    @pytest.mark.parametrize("n", [_N, 384, 352, 192, 320])
+    def test_w4a8_mx_small_band_matches_fp32_oracle(m: int, n: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe.fused_moe._impl import plan_b12x_fp4_moe_weights
+        import b12x.moe.fused_moe._impl as tp_moe
+        from b12x.moe._shared.kernels.reference import (
+            moe_reference_w4a16_fp4_e8m0_k32,
+        )
+    
+        weights = _weights(n=n)
+        weight_plan = plan_b12x_fp4_moe_weights(
+            quant_modes="w4a8_mx",
+            source_format="fp4_e8m0_k32",
+            activation="silu",
+            params_dtype=torch.bfloat16,
+            num_experts=_E,
+            hidden_size=_K,
+            intermediate_size=n,
+        )
+&gt;       plan = tp_moe.plan_tp_moe_execution(
+            num_tokens=m,
+            num_topk=_TOPK,
+            device=torch.device("cuda"),
+            weight_plan=weight_plan,
+            quant_mode="w4a8_mx",
+        )
+E       TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:570: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_small_band_matches_fp32_oracle[352-3]" time="0.006"><failure message="TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'">m = 3, n = 352
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4])
+    # n=384 covers odd rp K-tile counts on FC2; 352/192/320 cover ceil-tiled
+    # tails (GLM-5.2 2048/TP6, DS4-Pro 3072/TP16 and 3072/TP10 native shards).
+    @pytest.mark.parametrize("n", [_N, 384, 352, 192, 320])
+    def test_w4a8_mx_small_band_matches_fp32_oracle(m: int, n: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe.fused_moe._impl import plan_b12x_fp4_moe_weights
+        import b12x.moe.fused_moe._impl as tp_moe
+        from b12x.moe._shared.kernels.reference import (
+            moe_reference_w4a16_fp4_e8m0_k32,
+        )
+    
+        weights = _weights(n=n)
+        weight_plan = plan_b12x_fp4_moe_weights(
+            quant_modes="w4a8_mx",
+            source_format="fp4_e8m0_k32",
+            activation="silu",
+            params_dtype=torch.bfloat16,
+            num_experts=_E,
+            hidden_size=_K,
+            intermediate_size=n,
+        )
+&gt;       plan = tp_moe.plan_tp_moe_execution(
+            num_tokens=m,
+            num_topk=_TOPK,
+            device=torch.device("cuda"),
+            weight_plan=weight_plan,
+            quant_mode="w4a8_mx",
+        )
+E       TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:570: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_small_band_matches_fp32_oracle[352-4]" time="0.007"><failure message="TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'">m = 4, n = 352
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4])
+    # n=384 covers odd rp K-tile counts on FC2; 352/192/320 cover ceil-tiled
+    # tails (GLM-5.2 2048/TP6, DS4-Pro 3072/TP16 and 3072/TP10 native shards).
+    @pytest.mark.parametrize("n", [_N, 384, 352, 192, 320])
+    def test_w4a8_mx_small_band_matches_fp32_oracle(m: int, n: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe.fused_moe._impl import plan_b12x_fp4_moe_weights
+        import b12x.moe.fused_moe._impl as tp_moe
+        from b12x.moe._shared.kernels.reference import (
+            moe_reference_w4a16_fp4_e8m0_k32,
+        )
+    
+        weights = _weights(n=n)
+        weight_plan = plan_b12x_fp4_moe_weights(
+            quant_modes="w4a8_mx",
+            source_format="fp4_e8m0_k32",
+            activation="silu",
+            params_dtype=torch.bfloat16,
+            num_experts=_E,
+            hidden_size=_K,
+            intermediate_size=n,
+        )
+&gt;       plan = tp_moe.plan_tp_moe_execution(
+            num_tokens=m,
+            num_topk=_TOPK,
+            device=torch.device("cuda"),
+            weight_plan=weight_plan,
+            quant_mode="w4a8_mx",
+        )
+E       TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:570: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_small_band_matches_fp32_oracle[192-1]" time="0.007"><failure message="TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'">m = 1, n = 192
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4])
+    # n=384 covers odd rp K-tile counts on FC2; 352/192/320 cover ceil-tiled
+    # tails (GLM-5.2 2048/TP6, DS4-Pro 3072/TP16 and 3072/TP10 native shards).
+    @pytest.mark.parametrize("n", [_N, 384, 352, 192, 320])
+    def test_w4a8_mx_small_band_matches_fp32_oracle(m: int, n: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe.fused_moe._impl import plan_b12x_fp4_moe_weights
+        import b12x.moe.fused_moe._impl as tp_moe
+        from b12x.moe._shared.kernels.reference import (
+            moe_reference_w4a16_fp4_e8m0_k32,
+        )
+    
+        weights = _weights(n=n)
+        weight_plan = plan_b12x_fp4_moe_weights(
+            quant_modes="w4a8_mx",
+            source_format="fp4_e8m0_k32",
+            activation="silu",
+            params_dtype=torch.bfloat16,
+            num_experts=_E,
+            hidden_size=_K,
+            intermediate_size=n,
+        )
+&gt;       plan = tp_moe.plan_tp_moe_execution(
+            num_tokens=m,
+            num_topk=_TOPK,
+            device=torch.device("cuda"),
+            weight_plan=weight_plan,
+            quant_mode="w4a8_mx",
+        )
+E       TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:570: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_small_band_matches_fp32_oracle[192-2]" time="0.008"><failure message="TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'">m = 2, n = 192
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4])
+    # n=384 covers odd rp K-tile counts on FC2; 352/192/320 cover ceil-tiled
+    # tails (GLM-5.2 2048/TP6, DS4-Pro 3072/TP16 and 3072/TP10 native shards).
+    @pytest.mark.parametrize("n", [_N, 384, 352, 192, 320])
+    def test_w4a8_mx_small_band_matches_fp32_oracle(m: int, n: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe.fused_moe._impl import plan_b12x_fp4_moe_weights
+        import b12x.moe.fused_moe._impl as tp_moe
+        from b12x.moe._shared.kernels.reference import (
+            moe_reference_w4a16_fp4_e8m0_k32,
+        )
+    
+        weights = _weights(n=n)
+        weight_plan = plan_b12x_fp4_moe_weights(
+            quant_modes="w4a8_mx",
+            source_format="fp4_e8m0_k32",
+            activation="silu",
+            params_dtype=torch.bfloat16,
+            num_experts=_E,
+            hidden_size=_K,
+            intermediate_size=n,
+        )
+&gt;       plan = tp_moe.plan_tp_moe_execution(
+            num_tokens=m,
+            num_topk=_TOPK,
+            device=torch.device("cuda"),
+            weight_plan=weight_plan,
+            quant_mode="w4a8_mx",
+        )
+E       TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:570: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_small_band_matches_fp32_oracle[192-3]" time="0.002"><failure message="TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'">m = 3, n = 192
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4])
+    # n=384 covers odd rp K-tile counts on FC2; 352/192/320 cover ceil-tiled
+    # tails (GLM-5.2 2048/TP6, DS4-Pro 3072/TP16 and 3072/TP10 native shards).
+    @pytest.mark.parametrize("n", [_N, 384, 352, 192, 320])
+    def test_w4a8_mx_small_band_matches_fp32_oracle(m: int, n: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe.fused_moe._impl import plan_b12x_fp4_moe_weights
+        import b12x.moe.fused_moe._impl as tp_moe
+        from b12x.moe._shared.kernels.reference import (
+            moe_reference_w4a16_fp4_e8m0_k32,
+        )
+    
+        weights = _weights(n=n)
+        weight_plan = plan_b12x_fp4_moe_weights(
+            quant_modes="w4a8_mx",
+            source_format="fp4_e8m0_k32",
+            activation="silu",
+            params_dtype=torch.bfloat16,
+            num_experts=_E,
+            hidden_size=_K,
+            intermediate_size=n,
+        )
+&gt;       plan = tp_moe.plan_tp_moe_execution(
+            num_tokens=m,
+            num_topk=_TOPK,
+            device=torch.device("cuda"),
+            weight_plan=weight_plan,
+            quant_mode="w4a8_mx",
+        )
+E       TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:570: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_small_band_matches_fp32_oracle[192-4]" time="0.007"><failure message="TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'">m = 4, n = 192
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4])
+    # n=384 covers odd rp K-tile counts on FC2; 352/192/320 cover ceil-tiled
+    # tails (GLM-5.2 2048/TP6, DS4-Pro 3072/TP16 and 3072/TP10 native shards).
+    @pytest.mark.parametrize("n", [_N, 384, 352, 192, 320])
+    def test_w4a8_mx_small_band_matches_fp32_oracle(m: int, n: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe.fused_moe._impl import plan_b12x_fp4_moe_weights
+        import b12x.moe.fused_moe._impl as tp_moe
+        from b12x.moe._shared.kernels.reference import (
+            moe_reference_w4a16_fp4_e8m0_k32,
+        )
+    
+        weights = _weights(n=n)
+        weight_plan = plan_b12x_fp4_moe_weights(
+            quant_modes="w4a8_mx",
+            source_format="fp4_e8m0_k32",
+            activation="silu",
+            params_dtype=torch.bfloat16,
+            num_experts=_E,
+            hidden_size=_K,
+            intermediate_size=n,
+        )
+&gt;       plan = tp_moe.plan_tp_moe_execution(
+            num_tokens=m,
+            num_topk=_TOPK,
+            device=torch.device("cuda"),
+            weight_plan=weight_plan,
+            quant_mode="w4a8_mx",
+        )
+E       TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:570: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_small_band_matches_fp32_oracle[320-1]" time="0.006"><failure message="TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'">m = 1, n = 320
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4])
+    # n=384 covers odd rp K-tile counts on FC2; 352/192/320 cover ceil-tiled
+    # tails (GLM-5.2 2048/TP6, DS4-Pro 3072/TP16 and 3072/TP10 native shards).
+    @pytest.mark.parametrize("n", [_N, 384, 352, 192, 320])
+    def test_w4a8_mx_small_band_matches_fp32_oracle(m: int, n: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe.fused_moe._impl import plan_b12x_fp4_moe_weights
+        import b12x.moe.fused_moe._impl as tp_moe
+        from b12x.moe._shared.kernels.reference import (
+            moe_reference_w4a16_fp4_e8m0_k32,
+        )
+    
+        weights = _weights(n=n)
+        weight_plan = plan_b12x_fp4_moe_weights(
+            quant_modes="w4a8_mx",
+            source_format="fp4_e8m0_k32",
+            activation="silu",
+            params_dtype=torch.bfloat16,
+            num_experts=_E,
+            hidden_size=_K,
+            intermediate_size=n,
+        )
+&gt;       plan = tp_moe.plan_tp_moe_execution(
+            num_tokens=m,
+            num_topk=_TOPK,
+            device=torch.device("cuda"),
+            weight_plan=weight_plan,
+            quant_mode="w4a8_mx",
+        )
+E       TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:570: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_small_band_matches_fp32_oracle[320-2]" time="0.002"><failure message="TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'">m = 2, n = 320
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4])
+    # n=384 covers odd rp K-tile counts on FC2; 352/192/320 cover ceil-tiled
+    # tails (GLM-5.2 2048/TP6, DS4-Pro 3072/TP16 and 3072/TP10 native shards).
+    @pytest.mark.parametrize("n", [_N, 384, 352, 192, 320])
+    def test_w4a8_mx_small_band_matches_fp32_oracle(m: int, n: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe.fused_moe._impl import plan_b12x_fp4_moe_weights
+        import b12x.moe.fused_moe._impl as tp_moe
+        from b12x.moe._shared.kernels.reference import (
+            moe_reference_w4a16_fp4_e8m0_k32,
+        )
+    
+        weights = _weights(n=n)
+        weight_plan = plan_b12x_fp4_moe_weights(
+            quant_modes="w4a8_mx",
+            source_format="fp4_e8m0_k32",
+            activation="silu",
+            params_dtype=torch.bfloat16,
+            num_experts=_E,
+            hidden_size=_K,
+            intermediate_size=n,
+        )
+&gt;       plan = tp_moe.plan_tp_moe_execution(
+            num_tokens=m,
+            num_topk=_TOPK,
+            device=torch.device("cuda"),
+            weight_plan=weight_plan,
+            quant_mode="w4a8_mx",
+        )
+E       TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:570: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_small_band_matches_fp32_oracle[320-3]" time="0.002"><failure message="TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'">m = 3, n = 320
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4])
+    # n=384 covers odd rp K-tile counts on FC2; 352/192/320 cover ceil-tiled
+    # tails (GLM-5.2 2048/TP6, DS4-Pro 3072/TP16 and 3072/TP10 native shards).
+    @pytest.mark.parametrize("n", [_N, 384, 352, 192, 320])
+    def test_w4a8_mx_small_band_matches_fp32_oracle(m: int, n: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe.fused_moe._impl import plan_b12x_fp4_moe_weights
+        import b12x.moe.fused_moe._impl as tp_moe
+        from b12x.moe._shared.kernels.reference import (
+            moe_reference_w4a16_fp4_e8m0_k32,
+        )
+    
+        weights = _weights(n=n)
+        weight_plan = plan_b12x_fp4_moe_weights(
+            quant_modes="w4a8_mx",
+            source_format="fp4_e8m0_k32",
+            activation="silu",
+            params_dtype=torch.bfloat16,
+            num_experts=_E,
+            hidden_size=_K,
+            intermediate_size=n,
+        )
+&gt;       plan = tp_moe.plan_tp_moe_execution(
+            num_tokens=m,
+            num_topk=_TOPK,
+            device=torch.device("cuda"),
+            weight_plan=weight_plan,
+            quant_mode="w4a8_mx",
+        )
+E       TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:570: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_small_band_matches_fp32_oracle[320-4]" time="0.002"><failure message="TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'">m = 4, n = 320
+
+    @pytest.mark.parametrize("m", [1, 2, 3, 4])
+    # n=384 covers odd rp K-tile counts on FC2; 352/192/320 cover ceil-tiled
+    # tails (GLM-5.2 2048/TP6, DS4-Pro 3072/TP16 and 3072/TP10 native shards).
+    @pytest.mark.parametrize("n", [_N, 384, 352, 192, 320])
+    def test_w4a8_mx_small_band_matches_fp32_oracle(m: int, n: int) -&gt; None:
+        _skip_if_unavailable()
+        from b12x.moe.fused_moe._impl import plan_b12x_fp4_moe_weights
+        import b12x.moe.fused_moe._impl as tp_moe
+        from b12x.moe._shared.kernels.reference import (
+            moe_reference_w4a16_fp4_e8m0_k32,
+        )
+    
+        weights = _weights(n=n)
+        weight_plan = plan_b12x_fp4_moe_weights(
+            quant_modes="w4a8_mx",
+            source_format="fp4_e8m0_k32",
+            activation="silu",
+            params_dtype=torch.bfloat16,
+            num_experts=_E,
+            hidden_size=_K,
+            intermediate_size=n,
+        )
+&gt;       plan = tp_moe.plan_tp_moe_execution(
+            num_tokens=m,
+            num_topk=_TOPK,
+            device=torch.device("cuda"),
+            weight_plan=weight_plan,
+            quant_mode="w4a8_mx",
+        )
+E       TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:570: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_dense_band_defaults_to_dynamic_and_matches_oracle" time="0.096"><failure message="TypeError: experts must be canonical fused_moe.PreparedExperts">def test_w4a8_mx_dense_band_defaults_to_dynamic_and_matches_oracle() -&gt; None:
+        """The planner-selected dense band runs unified dynamic and matches its oracle."""
+        _skip_if_unavailable()
+        weights = _weights()
+        m = 1024
+        ref = _oracle(m, weights)
+        prepared = _prepare(weights)
+&gt;       out = _run(m, prepared)
+              ^^^^^^^^^^^^^^^^^
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:643: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:207: in _run
+    out = run_tp_moe_fp4(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:267: in run_tp_moe_fp4
+    with make_tp_moe_fp4_binding(**kwargs) as binding:
+/usr/lib/python3.12/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = tensor([[ 0.3516,  1.2734, -1.2422,  ..., -1.3125, -2.8281,  1.7109],
+        [ 0.3613,  1.5078,  1.9219,  ..., -3.375...],
+        [-1.9297,  3.3438,  0.4473,  ..., -3.3125, -3.0469,  2.4219]],
+       device='cuda:0', dtype=torch.bfloat16)
+experts = B12XFP4ExpertWeights(plan=MoEWeightPreparationPlan(specs=(MoESpec(quant_mode='w4a8_mx', source_format='fp4_e8m0_k32', ...pack=False)), immutable_input_scales=False, nvfp4_csf=None, w4a16_expanded=None, mxfp4_csf=None, mxfp4_csf_inline=None)
+topk_weights = tensor([[0.5573, 0.3264, 0.0788, 0.0376],
+        [0.3748, 0.3120, 0.1569, 0.1564],
+        [0.3409, 0.2634, 0.2089, 0... 0.2288, 0.1730],
+        [0.4216, 0.2639, 0.1904, 0.1241],
+        [0.3698, 0.2558, 0.2233, 0.1512]], device='cuda:0')
+topk_ids = tensor([[ 5,  1,  4,  2],
+        [11,  0,  9,  3],
+        [ 1,  6, 14,  7],
+        ...,
+        [ 6,  9,  3,  4],
+        [ 7,  9,  6, 11],
+        [ 9,  7,  8,  3]], device='cuda:0', dtype=torch.int32)
+apply_router_weight_on_input = False, output = None, input_scales_static = True
+fast_math = None, quant_mode = 'w4a8_mx', swiglu_limit = None
+swiglu_alpha = None, swiglu_beta = None, deterministic_output = None
+
+    @contextmanager
+    def make_tp_moe_fp4_binding(
+        *,
+        a: torch.Tensor,
+        experts: object,
+        topk_weights: torch.Tensor,
+        topk_ids: torch.Tensor,
+        apply_router_weight_on_input: bool = False,
+        output: torch.Tensor | None = None,
+        input_scales_static: bool = False,
+        fast_math: bool | None = None,
+        quant_mode: str | None = None,
+        swiglu_limit: float | None = None,
+        swiglu_alpha: float | None = None,
+        swiglu_beta: float | None = None,
+        deterministic_output: bool | None = None,
+    ) -&gt; Iterator[object]:
+        """Prepare one exact-M execution and yield its real caller-owned binding."""
+        from b12x.moe import fused_moe
+        from b12x.preparation import FrozenMapping, PreparationSession, PreparedCall
+        from b12x.preparation.types import require_prepared
+    
+        if not isinstance(experts, fused_moe.PreparedExperts):
+&gt;           raise TypeError("experts must be canonical fused_moe.PreparedExperts")
+E           TypeError: experts must be canonical fused_moe.PreparedExperts
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:174: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_materialized_dense_override_matches_oracle[64]" time="0.058"><failure message="TypeError: experts must be canonical fused_moe.PreparedExperts">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x74128d785190&gt;
+tile_m = 64
+
+    @pytest.mark.parametrize("tile_m", [64, 128])
+    def test_w4a8_mx_materialized_dense_override_matches_oracle(
+        monkeypatch, tile_m: int
+    ) -&gt; None:
+        """The split dense-prefill specializations remain correct when forced."""
+    
+        _skip_if_unavailable()
+        monkeypatch.setenv("B12X_DYNAMIC_TILE_MN", f"{tile_m}x128")
+        weights = _weights()
+        m = 1024
+        ref = _oracle(m, weights)
+        prepared = _prepare(weights)
+&gt;       out = _run(m, prepared)
+              ^^^^^^^^^^^^^^^^^
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:666: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:207: in _run
+    out = run_tp_moe_fp4(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:267: in run_tp_moe_fp4
+    with make_tp_moe_fp4_binding(**kwargs) as binding:
+/usr/lib/python3.12/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = tensor([[ 0.3516,  1.2734, -1.2422,  ..., -1.3125, -2.8281,  1.7109],
+        [ 0.3613,  1.5078,  1.9219,  ..., -3.375...],
+        [-1.9297,  3.3438,  0.4473,  ..., -3.3125, -3.0469,  2.4219]],
+       device='cuda:0', dtype=torch.bfloat16)
+experts = B12XFP4ExpertWeights(plan=MoEWeightPreparationPlan(specs=(MoESpec(quant_mode='w4a8_mx', source_format='fp4_e8m0_k32', ...pack=False)), immutable_input_scales=False, nvfp4_csf=None, w4a16_expanded=None, mxfp4_csf=None, mxfp4_csf_inline=None)
+topk_weights = tensor([[0.5573, 0.3264, 0.0788, 0.0376],
+        [0.3748, 0.3120, 0.1569, 0.1564],
+        [0.3409, 0.2634, 0.2089, 0... 0.2288, 0.1730],
+        [0.4216, 0.2639, 0.1904, 0.1241],
+        [0.3698, 0.2558, 0.2233, 0.1512]], device='cuda:0')
+topk_ids = tensor([[ 5,  1,  4,  2],
+        [11,  0,  9,  3],
+        [ 1,  6, 14,  7],
+        ...,
+        [ 6,  9,  3,  4],
+        [ 7,  9,  6, 11],
+        [ 9,  7,  8,  3]], device='cuda:0', dtype=torch.int32)
+apply_router_weight_on_input = False, output = None, input_scales_static = True
+fast_math = None, quant_mode = 'w4a8_mx', swiglu_limit = None
+swiglu_alpha = None, swiglu_beta = None, deterministic_output = None
+
+    @contextmanager
+    def make_tp_moe_fp4_binding(
+        *,
+        a: torch.Tensor,
+        experts: object,
+        topk_weights: torch.Tensor,
+        topk_ids: torch.Tensor,
+        apply_router_weight_on_input: bool = False,
+        output: torch.Tensor | None = None,
+        input_scales_static: bool = False,
+        fast_math: bool | None = None,
+        quant_mode: str | None = None,
+        swiglu_limit: float | None = None,
+        swiglu_alpha: float | None = None,
+        swiglu_beta: float | None = None,
+        deterministic_output: bool | None = None,
+    ) -&gt; Iterator[object]:
+        """Prepare one exact-M execution and yield its real caller-owned binding."""
+        from b12x.moe import fused_moe
+        from b12x.preparation import FrozenMapping, PreparationSession, PreparedCall
+        from b12x.preparation.types import require_prepared
+    
+        if not isinstance(experts, fused_moe.PreparedExperts):
+&gt;           raise TypeError("experts must be canonical fused_moe.PreparedExperts")
+E           TypeError: experts must be canonical fused_moe.PreparedExperts
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:174: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_materialized_dense_override_matches_oracle[128]" time="0.058"><failure message="TypeError: experts must be canonical fused_moe.PreparedExperts">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x74128d3caed0&gt;
+tile_m = 128
+
+    @pytest.mark.parametrize("tile_m", [64, 128])
+    def test_w4a8_mx_materialized_dense_override_matches_oracle(
+        monkeypatch, tile_m: int
+    ) -&gt; None:
+        """The split dense-prefill specializations remain correct when forced."""
+    
+        _skip_if_unavailable()
+        monkeypatch.setenv("B12X_DYNAMIC_TILE_MN", f"{tile_m}x128")
+        weights = _weights()
+        m = 1024
+        ref = _oracle(m, weights)
+        prepared = _prepare(weights)
+&gt;       out = _run(m, prepared)
+              ^^^^^^^^^^^^^^^^^
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:666: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:207: in _run
+    out = run_tp_moe_fp4(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:267: in run_tp_moe_fp4
+    with make_tp_moe_fp4_binding(**kwargs) as binding:
+/usr/lib/python3.12/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = tensor([[ 0.3516,  1.2734, -1.2422,  ..., -1.3125, -2.8281,  1.7109],
+        [ 0.3613,  1.5078,  1.9219,  ..., -3.375...],
+        [-1.9297,  3.3438,  0.4473,  ..., -3.3125, -3.0469,  2.4219]],
+       device='cuda:0', dtype=torch.bfloat16)
+experts = B12XFP4ExpertWeights(plan=MoEWeightPreparationPlan(specs=(MoESpec(quant_mode='w4a8_mx', source_format='fp4_e8m0_k32', ...pack=False)), immutable_input_scales=False, nvfp4_csf=None, w4a16_expanded=None, mxfp4_csf=None, mxfp4_csf_inline=None)
+topk_weights = tensor([[0.5573, 0.3264, 0.0788, 0.0376],
+        [0.3748, 0.3120, 0.1569, 0.1564],
+        [0.3409, 0.2634, 0.2089, 0... 0.2288, 0.1730],
+        [0.4216, 0.2639, 0.1904, 0.1241],
+        [0.3698, 0.2558, 0.2233, 0.1512]], device='cuda:0')
+topk_ids = tensor([[ 5,  1,  4,  2],
+        [11,  0,  9,  3],
+        [ 1,  6, 14,  7],
+        ...,
+        [ 6,  9,  3,  4],
+        [ 7,  9,  6, 11],
+        [ 9,  7,  8,  3]], device='cuda:0', dtype=torch.int32)
+apply_router_weight_on_input = False, output = None, input_scales_static = True
+fast_math = None, quant_mode = 'w4a8_mx', swiglu_limit = None
+swiglu_alpha = None, swiglu_beta = None, deterministic_output = None
+
+    @contextmanager
+    def make_tp_moe_fp4_binding(
+        *,
+        a: torch.Tensor,
+        experts: object,
+        topk_weights: torch.Tensor,
+        topk_ids: torch.Tensor,
+        apply_router_weight_on_input: bool = False,
+        output: torch.Tensor | None = None,
+        input_scales_static: bool = False,
+        fast_math: bool | None = None,
+        quant_mode: str | None = None,
+        swiglu_limit: float | None = None,
+        swiglu_alpha: float | None = None,
+        swiglu_beta: float | None = None,
+        deterministic_output: bool | None = None,
+    ) -&gt; Iterator[object]:
+        """Prepare one exact-M execution and yield its real caller-owned binding."""
+        from b12x.moe import fused_moe
+        from b12x.preparation import FrozenMapping, PreparationSession, PreparedCall
+        from b12x.preparation.types import require_prepared
+    
+        if not isinstance(experts, fused_moe.PreparedExperts):
+&gt;           raise TypeError("experts must be canonical fused_moe.PreparedExperts")
+E           TypeError: experts must be canonical fused_moe.PreparedExperts
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:174: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_prepared_dynamic_runs_with_compacted_sources" time="0.241"><failure message="TypeError: experts must be canonical fused_moe.PreparedExperts">def test_w4a8_mx_prepared_dynamic_runs_with_compacted_sources() -&gt; None:
+        """The serving representation must not retain logical checkpoint weights."""
+    
+        _skip_if_unavailable()
+        from b12x.moe.fused_moe._impl import (
+            plan_b12x_fp4_moe_weights,
+            prepare_b12x_fp4_moe_weights,
+        )
+        from b12x.moe._shared.kernels.reference import moe_reference_w4a8_mx
+        from b12x.testing.reference.helpers import run_tp_moe_fp4
+    
+        n = 256
+        weights = _weights(n=n, seed=91)
+        m = 16
+        x, topk_ids, topk_weights = _routed_inputs(m, 92)
+        ref = moe_reference_w4a8_mx(
+            x.float(),
+            weights["w13_fp4"],
+            weights["w13_mx"],
+            None,
+            weights["alphas"],
+            weights["w2_fp4"],
+            weights["w2_mx"],
+            None,
+            weights["alphas"],
+            topk_ids,
+            topk_weights,
+            _E,
+            _K,
+            n,
+            activation="silu",
+        )
+        weight_plan = plan_b12x_fp4_moe_weights(
+            quant_modes="w4a8_mx",
+            source_format="fp4_e8m0_k32",
+            activation="silu",
+            params_dtype=torch.bfloat16,
+            num_experts=_E,
+            hidden_size=_K,
+            intermediate_size=n,
+            w13_layout="w13",
+        )
+        prepared = prepare_b12x_fp4_moe_weights(
+            plan=weight_plan,
+            w1_fp4=weights["w13_fp4"],
+            w1_blockscale=weights["w13_mx"],
+            w1_global_scale=weights["alphas"],
+            a1_gscale=weights["input_scale"],
+            w2_fp4=weights["w2_fp4"],
+            w2_blockscale=weights["w2_mx"],
+            w2_global_scale=weights["alphas"],
+            a2_gscale=weights["input_scale"],
+            params_dtype=torch.bfloat16,
+        )
+        runtime = prepared.representation_for("w4a8_mx")
+        assert tuple(
+            tensor.untyped_storage().data_ptr()
+            for tensor in (
+                runtime.w13_rp,
+                runtime.w13_sfb,
+                runtime.w2_rp,
+                runtime.w2_sfb,
+            )
+        ) == tuple(
+            weights[name].untyped_storage().data_ptr()
+            for name in ("w13_fp4", "w13_mx", "w2_fp4", "w2_mx")
+        )
+    
+&gt;       out = run_tp_moe_fp4(
+            a=x,
+            experts=prepared,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            input_scales_static=True,
+            quant_mode="w4a8_mx",
+        )
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:745: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:267: in run_tp_moe_fp4
+    with make_tp_moe_fp4_binding(**kwargs) as binding:
+/usr/lib/python3.12/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = tensor([[ 1.8984, -6.1875,  2.6250,  ..., -2.9688,  1.1250, -4.1250],
+        [ 3.4844, -0.3633, -0.8438,  ..., -0.414...],
+        [-2.2500, -3.2031,  3.6250,  ...,  0.4629,  1.5781, -2.0156]],
+       device='cuda:0', dtype=torch.bfloat16)
+experts = B12XFP4ExpertWeights(plan=MoEWeightPreparationPlan(specs=(MoESpec(quant_mode='w4a8_mx', source_format='fp4_e8m0_k32', ...pack=False)), immutable_input_scales=False, nvfp4_csf=None, w4a16_expanded=None, mxfp4_csf=None, mxfp4_csf_inline=None)
+topk_weights = tensor([[0.5104, 0.2081, 0.1543, 0.1272],
+        [0.5298, 0.2246, 0.1239, 0.1217],
+        [0.4706, 0.2512, 0.1658, 0... 0.1443, 0.1215],
+        [0.3367, 0.2832, 0.2008, 0.1794],
+        [0.4643, 0.2255, 0.1782, 0.1320]], device='cuda:0')
+topk_ids = tensor([[14, 12,  4, 10],
+        [13, 14,  9, 10],
+        [ 2,  0,  3,  8],
+        [ 7,  8, 14, 15],
+        [ 7,  ... 7],
+        [12,  0,  7, 10],
+        [ 0, 13,  8,  1],
+        [ 1, 13,  3,  4]], device='cuda:0', dtype=torch.int32)
+apply_router_weight_on_input = False, output = None, input_scales_static = True
+fast_math = None, quant_mode = 'w4a8_mx', swiglu_limit = None
+swiglu_alpha = None, swiglu_beta = None, deterministic_output = None
+
+    @contextmanager
+    def make_tp_moe_fp4_binding(
+        *,
+        a: torch.Tensor,
+        experts: object,
+        topk_weights: torch.Tensor,
+        topk_ids: torch.Tensor,
+        apply_router_weight_on_input: bool = False,
+        output: torch.Tensor | None = None,
+        input_scales_static: bool = False,
+        fast_math: bool | None = None,
+        quant_mode: str | None = None,
+        swiglu_limit: float | None = None,
+        swiglu_alpha: float | None = None,
+        swiglu_beta: float | None = None,
+        deterministic_output: bool | None = None,
+    ) -&gt; Iterator[object]:
+        """Prepare one exact-M execution and yield its real caller-owned binding."""
+        from b12x.moe import fused_moe
+        from b12x.preparation import FrozenMapping, PreparationSession, PreparedCall
+        from b12x.preparation.types import require_prepared
+    
+        if not isinstance(experts, fused_moe.PreparedExperts):
+&gt;           raise TypeError("experts must be canonical fused_moe.PreparedExperts")
+E           TypeError: experts must be canonical fused_moe.PreparedExperts
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:174: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_dynamic_graph_replay_tracks_routing_updates" time="0.075"><failure message="TypeError: experts must be canonical fused_moe.PreparedExperts">def test_w4a8_mx_dynamic_graph_replay_tracks_routing_updates() -&gt; None:
+        """Capture unified dynamic in a CUDA graph (caller-owned output buffer);
+        replay with routing/activations mutated IN PLACE must track the update
+        (vs a fresh eager call on the same inputs, and vs the oracle)."""
+        _skip_if_unavailable()
+        from b12x.moe.fused_moe._impl import b12x_moe_fp4, clear_tp_moe_caches
+        from b12x.testing.reference.helpers import make_tp_moe_fp4_binding
+    
+        clear_tp_moe_caches()
+        device = torch.device("cuda")
+        weights = _weights()
+        m = 256
+        from b12x.moe._shared.kernels.reference import moe_reference_w4a8_mx
+    
+        initial_x, initial_ids, initial_w = _routed_inputs(m, 33)
+        rounds = []
+        for round_idx in range(3):
+            new_x, new_ids, new_w = _routed_inputs(m, 500 + round_idx)
+            ref = moe_reference_w4a8_mx(
+                new_x.float(),
+                weights["w13_fp4"],
+                weights["w13_mx"],
+                None,
+                weights["alphas"],
+                weights["w2_fp4"],
+                weights["w2_mx"],
+                None,
+                weights["alphas"],
+                new_ids,
+                new_w,
+                _E,
+                _K,
+                _N,
+                activation="silu",
+            )
+            rounds.append((new_x, new_ids, new_w, ref))
+        prepared = _prepare(weights)
+        x, topk_ids, topk_weights = initial_x, initial_ids, initial_w
+        topk_ids = topk_ids.contiguous()
+        topk_weights = topk_weights.contiguous()
+        graph_out = torch.zeros(m, _K, dtype=torch.bfloat16, device=device)
+        eager_out = torch.zeros_like(graph_out)
+    
+        bindings = ExitStack()
+    
+        def _make_binding(out: torch.Tensor):
+            return bindings.enter_context(
+                make_tp_moe_fp4_binding(
+                    a=x,
+                    experts=prepared,
+                    topk_weights=topk_weights,
+                    topk_ids=topk_ids,
+                    output=out,
+                    input_scales_static=True,
+                    quant_mode="w4a8_mx",
+                )
+            )
+    
+&gt;       graph_binding = _make_binding(graph_out)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:819: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:807: in _make_binding
+    return bindings.enter_context(
+/usr/lib/python3.12/contextlib.py:526: in enter_context
+    result = _enter(cm)
+             ^^^^^^^^^^
+/usr/lib/python3.12/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = tensor([[ 0.3516,  1.2734, -1.2422,  ..., -1.3125, -2.8281,  1.7109],
+        [ 0.3613,  1.5078,  1.9219,  ..., -3.375...],
+        [ 0.8516, -0.7852, -0.9570,  ..., -0.6797, -0.5742, -1.0391]],
+       device='cuda:0', dtype=torch.bfloat16)
+experts = B12XFP4ExpertWeights(plan=MoEWeightPreparationPlan(specs=(MoESpec(quant_mode='w4a8_mx', source_format='fp4_e8m0_k32', ...pack=False)), immutable_input_scales=False, nvfp4_csf=None, w4a16_expanded=None, mxfp4_csf=None, mxfp4_csf_inline=None)
+topk_weights = tensor([[0.3047, 0.2333, 0.2311, 0.2308],
+        [0.5388, 0.2776, 0.1042, 0.0794],
+        [0.3569, 0.2843, 0.2042, 0... 0.2391, 0.2046],
+        [0.3665, 0.2843, 0.1758, 0.1734],
+        [0.3625, 0.2852, 0.2051, 0.1472]], device='cuda:0')
+topk_ids = tensor([[12,  1,  2,  7],
+        [ 3,  4, 11,  1],
+        [ 7, 15,  2,  5],
+        ...,
+        [10, 15, 12,  0],
+        [ 3,  9,  7,  5],
+        [12,  9,  3,  4]], device='cuda:0', dtype=torch.int32)
+apply_router_weight_on_input = False
+output = tensor([[0., 0., 0.,  ..., 0., 0., 0.],
+        [0., 0., 0.,  ..., 0., 0., 0.],
+        [0., 0., 0.,  ..., 0., 0., 0.]...        [0., 0., 0.,  ..., 0., 0., 0.],
+        [0., 0., 0.,  ..., 0., 0., 0.]], device='cuda:0', dtype=torch.bfloat16)
+input_scales_static = True, fast_math = None, quant_mode = 'w4a8_mx'
+swiglu_limit = None, swiglu_alpha = None, swiglu_beta = None
+deterministic_output = None
+
+    @contextmanager
+    def make_tp_moe_fp4_binding(
+        *,
+        a: torch.Tensor,
+        experts: object,
+        topk_weights: torch.Tensor,
+        topk_ids: torch.Tensor,
+        apply_router_weight_on_input: bool = False,
+        output: torch.Tensor | None = None,
+        input_scales_static: bool = False,
+        fast_math: bool | None = None,
+        quant_mode: str | None = None,
+        swiglu_limit: float | None = None,
+        swiglu_alpha: float | None = None,
+        swiglu_beta: float | None = None,
+        deterministic_output: bool | None = None,
+    ) -&gt; Iterator[object]:
+        """Prepare one exact-M execution and yield its real caller-owned binding."""
+        from b12x.moe import fused_moe
+        from b12x.preparation import FrozenMapping, PreparationSession, PreparedCall
+        from b12x.preparation.types import require_prepared
+    
+        if not isinstance(experts, fused_moe.PreparedExperts):
+&gt;           raise TypeError("experts must be canonical fused_moe.PreparedExperts")
+E           TypeError: experts must be canonical fused_moe.PreparedExperts
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:174: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_m9_graph_replay_with_aux_stream_work" time="0.048"><failure message="TypeError: experts must be canonical fused_moe.PreparedExperts">def test_w4a8_mx_m9_graph_replay_with_aux_stream_work() -&gt; None:
+        """The M=9 two-CTA/SM grid must remain valid beside aux-stream work.
+    
+        Dynamic MoE synchronizes all CTAs between routing and compute phases.  At
+        M=9 the W4A8 dispatcher uses the full two-CTA-per-SM resident grid (376
+        CTAs on RTX 6000 Pro Blackwell), which requires a cooperative launch when
+        shared-expert work is active on another stream.
+        """
+        _skip_if_unavailable()
+        from b12x.moe.fused_moe._impl import b12x_moe_fp4, clear_tp_moe_caches
+        from b12x.testing.reference.helpers import make_tp_moe_fp4_binding
+    
+        clear_tp_moe_caches()
+        device = torch.device("cuda")
+        m = 9
+        weights = _weights(seed=91)
+        prepared = _prepare(weights)
+        x, topk_ids, topk_weights = _routed_inputs(m, 92)
+        output = torch.zeros(m, _K, dtype=torch.bfloat16, device=device)
+        bindings = ExitStack()
+&gt;       binding = bindings.enter_context(
+            make_tp_moe_fp4_binding(
+                a=x,
+                experts=prepared,
+                topk_weights=topk_weights.contiguous(),
+                topk_ids=topk_ids.contiguous(),
+                output=output,
+                input_scales_static=True,
+                quant_mode="w4a8_mx",
+            )
+        )
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:886: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/contextlib.py:526: in enter_context
+    result = _enter(cm)
+             ^^^^^^^^^^
+/usr/lib/python3.12/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = tensor([[ 1.8984, -6.1875,  2.6250,  ..., -2.9688,  1.1250, -4.1250],
+        [ 3.4844, -0.3633, -0.8438,  ..., -0.414...],
+        [ 1.2734,  3.1406, -0.6562,  ..., -1.2969,  0.8281,  0.7930]],
+       device='cuda:0', dtype=torch.bfloat16)
+experts = B12XFP4ExpertWeights(plan=MoEWeightPreparationPlan(specs=(MoESpec(quant_mode='w4a8_mx', source_format='fp4_e8m0_k32', ...pack=False)), immutable_input_scales=False, nvfp4_csf=None, w4a16_expanded=None, mxfp4_csf=None, mxfp4_csf_inline=None)
+topk_weights = tensor([[0.5104, 0.2081, 0.1543, 0.1272],
+        [0.5298, 0.2246, 0.1239, 0.1217],
+        [0.4706, 0.2512, 0.1658, 0... 0.2136, 0.2066],
+        [0.3999, 0.2442, 0.2084, 0.1475],
+        [0.3872, 0.2679, 0.1781, 0.1667]], device='cuda:0')
+topk_ids = tensor([[14, 12,  4, 10],
+        [13, 14,  9, 10],
+        [ 2,  0,  3,  8],
+        [ 7,  8, 14, 15],
+        [ 7,  ... 3],
+        [ 6,  1, 15,  8],
+        [13, 14,  1, 12],
+        [10,  4,  0, 11]], device='cuda:0', dtype=torch.int32)
+apply_router_weight_on_input = False
+output = tensor([[0., 0., 0.,  ..., 0., 0., 0.],
+        [0., 0., 0.,  ..., 0., 0., 0.],
+        [0., 0., 0.,  ..., 0., 0., 0.]...        [0., 0., 0.,  ..., 0., 0., 0.],
+        [0., 0., 0.,  ..., 0., 0., 0.]], device='cuda:0', dtype=torch.bfloat16)
+input_scales_static = True, fast_math = None, quant_mode = 'w4a8_mx'
+swiglu_limit = None, swiglu_alpha = None, swiglu_beta = None
+deterministic_output = None
+
+    @contextmanager
+    def make_tp_moe_fp4_binding(
+        *,
+        a: torch.Tensor,
+        experts: object,
+        topk_weights: torch.Tensor,
+        topk_ids: torch.Tensor,
+        apply_router_weight_on_input: bool = False,
+        output: torch.Tensor | None = None,
+        input_scales_static: bool = False,
+        fast_math: bool | None = None,
+        quant_mode: str | None = None,
+        swiglu_limit: float | None = None,
+        swiglu_alpha: float | None = None,
+        swiglu_beta: float | None = None,
+        deterministic_output: bool | None = None,
+    ) -&gt; Iterator[object]:
+        """Prepare one exact-M execution and yield its real caller-owned binding."""
+        from b12x.moe import fused_moe
+        from b12x.preparation import FrozenMapping, PreparationSession, PreparedCall
+        from b12x.preparation.types import require_prepared
+    
+        if not isinstance(experts, fused_moe.PreparedExperts):
+&gt;           raise TypeError("experts must be canonical fused_moe.PreparedExperts")
+E           TypeError: experts must be canonical fused_moe.PreparedExperts
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:174: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_w4a8_mx_dynamic_glm_shard_geometry" time="0.018"><failure message="TypeError: experts must be canonical fused_moe.PreparedExperts">def test_w4a8_mx_dynamic_glm_shard_geometry() -&gt; None:
+        """GLM per-rank shard geometry: E=16, K=4096, n=256 (FC1 N=512, FC2
+        N=4096 with K=256) through unified dynamic, gated vs the oracle."""
+        _skip_if_unavailable()
+        from b12x.moe.fused_moe._impl import clear_tp_moe_caches
+        from b12x.moe._shared.kernels.reference import moe_reference_w4a8_mx
+        from b12x.testing.reference.helpers import run_tp_moe_fp4
+    
+        clear_tp_moe_caches()
+        n = 256
+        weights = _weights(n=n, seed=77)
+        m = 256
+        x, topk_ids, topk_weights = _routed_inputs(m, 44)
+        ref = moe_reference_w4a8_mx(
+            x.float(),
+            weights["w13_fp4"],
+            weights["w13_mx"],
+            None,
+            weights["alphas"],
+            weights["w2_fp4"],
+            weights["w2_mx"],
+            None,
+            weights["alphas"],
+            topk_ids,
+            topk_weights,
+            _E,
+            _K,
+            n,
+            activation="silu",
+        )
+        prepared = _prepare(weights, n=n)
+&gt;       out = run_tp_moe_fp4(
+            a=x,
+            experts=prepared,
+            topk_weights=topk_weights,
+            topk_ids=topk_ids,
+            input_scales_static=True,
+            quant_mode="w4a8_mx",
+        )
+
+tests/experimental/b12x/moe/test_w4a8_mx_tp_moe.py:963: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:267: in run_tp_moe_fp4
+    with make_tp_moe_fp4_binding(**kwargs) as binding:
+/usr/lib/python3.12/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = tensor([[ 0.9727, -0.0544, -2.9219,  ...,  1.0703, -0.2676, -3.3281],
+        [ 1.1875, -0.5977,  3.2188,  ...,  1.828...],
+        [-1.1016, -0.6016, -0.7930,  ..., -1.4609,  0.9180, -0.3008]],
+       device='cuda:0', dtype=torch.bfloat16)
+experts = B12XFP4ExpertWeights(plan=MoEWeightPreparationPlan(specs=(MoESpec(quant_mode='w4a8_mx', source_format='fp4_e8m0_k32', ...pack=False)), immutable_input_scales=False, nvfp4_csf=None, w4a16_expanded=None, mxfp4_csf=None, mxfp4_csf_inline=None)
+topk_weights = tensor([[0.4300, 0.2256, 0.2161, 0.1283],
+        [0.4514, 0.2445, 0.1766, 0.1275],
+        [0.3827, 0.2386, 0.2375, 0... 0.2155, 0.0593],
+        [0.3863, 0.2444, 0.2032, 0.1661],
+        [0.4068, 0.2191, 0.2042, 0.1700]], device='cuda:0')
+topk_ids = tensor([[11, 15,  0,  9],
+        [ 6, 10,  3,  1],
+        [10,  9,  0, 12],
+        ...,
+        [15,  5,  3, 11],
+        [ 4,  7, 11, 15],
+        [ 8,  1,  3, 13]], device='cuda:0', dtype=torch.int32)
+apply_router_weight_on_input = False, output = None, input_scales_static = True
+fast_math = None, quant_mode = 'w4a8_mx', swiglu_limit = None
+swiglu_alpha = None, swiglu_beta = None, deterministic_output = None
+
+    @contextmanager
+    def make_tp_moe_fp4_binding(
+        *,
+        a: torch.Tensor,
+        experts: object,
+        topk_weights: torch.Tensor,
+        topk_ids: torch.Tensor,
+        apply_router_weight_on_input: bool = False,
+        output: torch.Tensor | None = None,
+        input_scales_static: bool = False,
+        fast_math: bool | None = None,
+        quant_mode: str | None = None,
+        swiglu_limit: float | None = None,
+        swiglu_alpha: float | None = None,
+        swiglu_beta: float | None = None,
+        deterministic_output: bool | None = None,
+    ) -&gt; Iterator[object]:
+        """Prepare one exact-M execution and yield its real caller-owned binding."""
+        from b12x.moe import fused_moe
+        from b12x.preparation import FrozenMapping, PreparationSession, PreparedCall
+        from b12x.preparation.types import require_prepared
+    
+        if not isinstance(experts, fused_moe.PreparedExperts):
+&gt;           raise TypeError("experts must be canonical fused_moe.PreparedExperts")
+E           TypeError: experts must be canonical fused_moe.PreparedExperts
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/testing/reference/helpers.py:174: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_repacked_decode_grid_reaches_launch_and_replays_without_allocation[1-None-16]" time="2.368" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_repacked_decode_grid_reaches_launch_and_replays_without_allocation[1-None-32]" time="2.258" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_repacked_decode_grid_reaches_launch_and_replays_without_allocation[1-1-16]" time="1.867" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_repacked_decode_grid_reaches_launch_and_replays_without_allocation[1-1-32]" time="2.265" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_repacked_decode_grid_reaches_launch_and_replays_without_allocation[1-64-16]" time="1.815" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_repacked_decode_grid_reaches_launch_and_replays_without_allocation[1-64-32]" time="2.257" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_repacked_decode_grid_reaches_launch_and_replays_without_allocation[1-128-16]" time="1.834" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_repacked_decode_grid_reaches_launch_and_replays_without_allocation[1-128-32]" time="2.272" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_repacked_decode_grid_reaches_launch_and_replays_without_allocation[8-None-16]" time="2.118" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_repacked_decode_grid_reaches_launch_and_replays_without_allocation[8-None-32]" time="2.285" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_repacked_decode_grid_reaches_launch_and_replays_without_allocation[8-1-16]" time="2.174" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_repacked_decode_grid_reaches_launch_and_replays_without_allocation[8-1-32]" time="2.366" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_repacked_decode_grid_reaches_launch_and_replays_without_allocation[8-64-16]" time="2.119" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_repacked_decode_grid_reaches_launch_and_replays_without_allocation[8-64-32]" time="2.315" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_repacked_decode_grid_reaches_launch_and_replays_without_allocation[8-128-16]" time="2.136" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_repacked_decode_grid_reaches_launch_and_replays_without_allocation[8-128-32]" time="2.301" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_compact_n64_capacity_plan_reuses_one_callable_for_live_counts[micro-capacity-None]" time="1.134" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_compact_n64_capacity_plan_reuses_one_callable_for_live_counts[micro-capacity-1]" time="0.185" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_compact_n64_capacity_plan_reuses_one_callable_for_live_counts[micro-capacity-24]" time="0.172" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_compact_n64_capacity_plan_reuses_one_callable_for_live_counts[micro-capacity-48]" time="0.172" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_compact_n64_capacity_plan_reuses_one_callable_for_live_counts[dynamic-capacity-None]" time="2.422" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_compact_n64_capacity_plan_reuses_one_callable_for_live_counts[dynamic-capacity-1]" time="2.359" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_compact_n64_capacity_plan_reuses_one_callable_for_live_counts[dynamic-capacity-24]" time="2.368" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_compact_n64_capacity_plan_reuses_one_callable_for_live_counts[dynamic-capacity-48]" time="2.358" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_compact_n64_capacity_plan_reuses_one_callable_for_live_counts[dynamic-triton-None]" time="2.315" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_compact_n64_capacity_plan_reuses_one_callable_for_live_counts[dynamic-triton-1]" time="2.352" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_compact_n64_capacity_plan_reuses_one_callable_for_live_counts[dynamic-triton-24]" time="2.345" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_compact_n64_capacity_plan_reuses_one_callable_for_live_counts[dynamic-triton-48]" time="2.316" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_compact_n64_micro_zero_and_tiny_blocks_use_common_mxfp8_scales" time="0.528" /><testcase classname="tests.experimental.b12x.moe.test_w4a8_mx_tp_moe" name="test_compact_n64_grouped_prefill_honors_swiglu_limit" time="2.351" /></testsuite></testsuites>

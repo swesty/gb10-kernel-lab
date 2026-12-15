@@ -1,0 +1,19 @@
+0.7.7 on NVIDIA RTX PRO 6000 Blackwell Workstation Edition, metric cold_us; ratio = picked / fastest
+
+nvfp4: 30 cases (shape x M)
+  current auto (measured)                          geomean 1.109  worst 1.59 (gu M=1)  n=30
+  cudnn, cutlass (current SM121 list)              geomean 1.626  worst 3.00 (gu M=1)  n=30
+  b12x, cutlass, cudnn (#9457 / SM120 list)        geomean 1.108  worst 1.59 (gu M=1)  n=30
+  b12x if M<=1024 else cudnn                       geomean 1.123  worst 1.59 (gu M=1)  n=30
+  cute-dsl if M<=8, b12x if M<=1024, else cudnn    geomean 1.027  worst 1.18 (down M=4096)  n=30
+  oracle (fastest)                                 geomean 1.000  worst 1.00 (qkvz M=4096)  n=30
+
+mxfp8: 24 cases (shape x M)
+  current auto (measured)                          geomean 1.041  worst 1.26 (gu M=4096)  n=24
+  b12x, cutlass, cudnn (current list)              geomean 1.039  worst 1.26 (gu M=4096)  n=24
+  cudnn first                                      geomean 1.704  worst 3.53 (gu M=1)  n=24
+  b12x if M<=128 else cudnn                        geomean 1.018  worst 1.50 (gu M=1024)  n=24
+  b12x if M<=512 else cudnn                        geomean 1.018  worst 1.50 (gu M=1024)  n=24
+  b12x if M<=1024 else cudnn                       geomean 1.012  worst 1.22 (out M=1024)  n=24
+  oracle (fastest)                                 geomean 1.000  worst 1.00 (qkvz M=4096)  n=24
+

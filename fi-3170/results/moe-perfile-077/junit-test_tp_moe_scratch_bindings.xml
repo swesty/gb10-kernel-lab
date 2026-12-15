@@ -1,0 +1,948 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="29" skipped="0" tests="50" time="1.055" timestamp="2026-12-14T22:18:30.472032+00:00" hostname="8a331a14f37b"><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_prefill_route_reduction_does_not_change_other_codec_epilogues[iq2_xs]" time="0.004" /><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_prefill_route_reduction_does_not_change_other_codec_epilogues[iq2_xxs]" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_prefill_route_reduction_does_not_change_other_codec_epilogues[q8_0]" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_prefill_route_reduction_does_not_change_other_codec_epilogues[trellis_t256]" time="0.000" /><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_w4a16_prefill_reduction_freezes_caller_scratch_contract" time="0.027" /><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_dynamic_deterministic_output_is_opt_in" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_moe_force_envs_do_not_override_explicit_quant_mode" time="0.001"><failure message="TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xff8c1b09b530&gt;
+
+    def test_moe_force_envs_do_not_override_explicit_quant_mode(
+        monkeypatch: pytest.MonkeyPatch,
+    ) -&gt; None:
+        _clear_moe_force_env(monkeypatch)
+        monkeypatch.setenv("B12X_MOE_FORCE_A8", "1")
+        monkeypatch.setenv("B12X_FORCE_MOE_A8", "1")
+        monkeypatch.setenv("B12X_MOE_FORCE_A16", "1")
+    
+        assert tp_moe_impl.default_moe_quant_mode() == "nvfp4"
+        assert tp_moe_impl._normalize_quant_mode(None) == "nvfp4"
+        assert tp_moe_impl._normalize_quant_mode("nvfp4") == "nvfp4"
+        assert tp_moe_impl._normalize_quant_mode("w4a16") == "w4a16"
+        assert (
+            tp_moe_impl._normalize_quant_mode_for_source(
+                "w4a16",
+                "fp4_e8m0_k32",
+            )
+            == "w4a16"
+        )
+&gt;       caps = _caps(
+            weight_plan=_weight_plan(
+                "w4a16",
+                source_format="fp4_e8m0_k32",
+            )
+        )
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:182: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+overrides = {}
+
+    def _caps(**overrides) -&gt; TPMoEScratchCaps:
+        weight_plan = overrides.pop("weight_plan", None) or _weight_plan()
+        values = dict(
+            device="cpu",
+            max_tokens=4,
+            num_topk=2,
+            weight_plan=weight_plan,
+            quant_mode=next(iter(weight_plan.quant_modes)),
+        )
+        values.update(overrides)
+&gt;       return TPMoEScratchCaps(**values)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:58: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_explicit_w4a8_mx_binds_prepared_metadata" time="0.001"><failure message="TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'">def test_explicit_w4a8_mx_binds_prepared_metadata() -&gt; None:
+        weight_plan = _weight_plan(
+            "w4a8_mx",
+            source_format="fp4_e8m0_k32",
+            k=256,
+            n=128,
+        )
+        plan = plan_tp_moe_scratch(
+&gt;           _caps(
+                weight_plan=weight_plan,
+                route_num_experts=0,
+                swiglu_limit=7.0,
+            )
+        )
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:200: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+overrides = {'route_num_experts': 0, 'swiglu_limit': 7.0}
+
+    def _caps(**overrides) -&gt; TPMoEScratchCaps:
+        weight_plan = overrides.pop("weight_plan", None) or _weight_plan()
+        values = dict(
+            device="cpu",
+            max_tokens=4,
+            num_topk=2,
+            weight_plan=weight_plan,
+            quant_mode=next(iter(weight_plan.quant_modes)),
+        )
+        values.update(overrides)
+&gt;       return TPMoEScratchCaps(**values)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:58: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_explicit_w4a8_mx_prepares_native_e8m0_source_in_place" time="0.011" /><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_tp_moe_scratch_plan_exposes_one_opaque_scratch_spec" time="0.001"><failure message="TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'">def test_tp_moe_scratch_plan_exposes_one_opaque_scratch_spec() -&gt; None:
+&gt;       plan = plan_tp_moe_scratch(_caps())
+                                   ^^^^^^^
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:466: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+overrides = {}
+
+    def _caps(**overrides) -&gt; TPMoEScratchCaps:
+        weight_plan = overrides.pop("weight_plan", None) or _weight_plan()
+        values = dict(
+            device="cpu",
+            max_tokens=4,
+            num_topk=2,
+            weight_plan=weight_plan,
+            quant_mode=next(iter(weight_plan.quant_modes)),
+        )
+        values.update(overrides)
+&gt;       return TPMoEScratchCaps(**values)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:58: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_tp_moe_scratch_plan_can_skip_route_scratch" time="0.001"><failure message="TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'">def test_tp_moe_scratch_plan_can_skip_route_scratch() -&gt; None:
+&gt;       caps = _caps(route_num_experts=0)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:480: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+overrides = {'route_num_experts': 0}
+
+    def _caps(**overrides) -&gt; TPMoEScratchCaps:
+        weight_plan = overrides.pop("weight_plan", None) or _weight_plan()
+        values = dict(
+            device="cpu",
+            max_tokens=4,
+            num_topk=2,
+            weight_plan=weight_plan,
+            quant_mode=next(iter(weight_plan.quant_modes)),
+        )
+        values.update(overrides)
+&gt;       return TPMoEScratchCaps(**values)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:58: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_w4a8_mx_tp6_prefill_scratch_uses_repacked_n128_extent" time="0.001"><failure message="TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xff8c1adebd40&gt;
+
+    def test_w4a8_mx_tp6_prefill_scratch_uses_repacked_n128_extent(
+        monkeypatch: pytest.MonkeyPatch,
+    ) -&gt; None:
+        """GLM TP6 plans logical N=352 but launches its repacked N=384 extent."""
+    
+        monkeypatch.setattr(tp_moe_impl, "get_num_sm", lambda _device: 188)
+        monkeypatch.setattr(tp_moe_impl, "_current_compute_capability", lambda: (12, 0))
+        weight_plan = _weight_plan(
+            "w4a8_mx",
+            source_format="fp4_e8m0_k32",
+            experts=256,
+            k=6144,
+            n=352,
+        )
+&gt;       execution = tp_moe_impl.plan_tp_moe_execution(
+            num_tokens=4096,
+            num_topk=8,
+            device="cpu",
+            weight_plan=weight_plan,
+            quant_mode="w4a8_mx",
+        )
+E       TypeError: plan_tp_moe_execution() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:502: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_nvfp4_mid_atom_gate_boundary_caps_dynamic_tile_m" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_w4a16_scratch_plan_uses_route_pack_capacity_buckets" time="0.001"><failure message="TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xff8c1ae144a0&gt;
+
+    def test_w4a16_scratch_plan_uses_route_pack_capacity_buckets(
+        monkeypatch: pytest.MonkeyPatch,
+    ) -&gt; None:
+        monkeypatch.setattr(tp_moe_impl, "get_num_sm", lambda _device: 120)
+    
+        weight_plan = _weight_plan(
+            "w4a16",
+            experts=256,
+            k=4096,
+            n=7168,
+            w4a16_layout=PreparedWeightLayout.MMA_PACKED,
+        )
+        base_caps = dict(
+            device="cpu",
+            weight_plan=weight_plan,
+            quant_mode="w4a16",
+            num_topk=8,
+            route_num_experts=0,
+        )
+        plan_4080 = plan_tp_moe_scratch(
+&gt;           TPMoEScratchCaps(max_tokens=4080, core_token_counts=(4080,), **base_caps)
+        )
+E       TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:610: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_trellis_scratch_plan_preserves_exact_fixed_capacity" time="0.001"><failure message="TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xff8c1ae14bf0&gt;
+
+    def test_trellis_scratch_plan_preserves_exact_fixed_capacity(
+        monkeypatch: pytest.MonkeyPatch,
+    ) -&gt; None:
+        """Trellis must not pay the generic W4A16 compile-bucket memory cost."""
+        monkeypatch.setattr(tp_moe_impl, "get_num_sm", lambda _device: 188)
+        weight_plan = plan_b12x_fp4_moe_weights(
+            quant_modes="w4a16",
+            source_format="exl3",
+            trellis_codebook="mcg",
+            activation="silu",
+            params_dtype=torch.bfloat16,
+            num_experts=256,
+            hidden_size=6144,
+            intermediate_size=512,
+            trellis_bits=3,
+            trellis_tile_config=(64, 256, 64, 256),
+        )
+        plan = plan_tp_moe_scratch(
+&gt;           TPMoEScratchCaps(
+                max_tokens=3072,
+                core_token_counts=(3072,),
+                num_topk=8,
+                route_num_experts=0,
+                device="cpu",
+                weight_plan=weight_plan,
+                quant_mode="w4a16",
+                w4a16_block_size_m=64,
+            )
+        )
+E       TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:649: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_trellis_scratch_plan_resolves_default_route_block" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_trellis_route_block_respects_fixed_tile_shared_memory[101376-48]" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_trellis_route_block_respects_fixed_tile_shared_memory[65536-16]" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_trellis_route_block_respects_fixed_tile_shared_memory[131072-64]" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_trellis_launch_planner_compiles_fixed_launch_matrix" time="0.001"><failure message="TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'">@pytest.mark.skipif(not torch.cuda.is_available(), reason="requires CUDA")
+    def test_trellis_launch_planner_compiles_fixed_launch_matrix() -&gt; None:
+        """The real planner must cover every fixed decode and route-pack variant."""
+        weight_plan = plan_b12x_fp4_moe_weights(
+            quant_modes="w4a16",
+            source_format="exl3",
+            trellis_codebook="mcg",
+            activation="silu",
+            params_dtype=torch.bfloat16,
+            num_experts=8,
+            hidden_size=128,
+            intermediate_size=128,
+            trellis_bits=3,
+            trellis_tile_config=(64, 128, 64, 128),
+        )
+        plan = plan_tp_moe_scratch(
+&gt;           TPMoEScratchCaps(
+                max_tokens=4,
+                core_token_counts=(4,),
+                num_topk=2,
+                route_num_experts=8,
+                device="cuda",
+                weight_plan=weight_plan,
+                quant_mode="w4a16",
+                w4a16_block_size_m=8,
+            )
+        )
+E       TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:775: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_trellis_scratch_plan_prewarms_without_forcing_runtime_dispatch" time="0.001"><failure message="TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xff8c1ae15df0&gt;
+
+    def test_trellis_scratch_plan_prewarms_without_forcing_runtime_dispatch(
+        monkeypatch: pytest.MonkeyPatch,
+    ) -&gt; None:
+        fused_launches = tuple((tokens, object()) for tokens in range(1, 5))
+        sums = tuple(
+            (ids_dtype, mapped, object())
+            for ids_dtype in (torch.int32, torch.int64)
+            for mapped in (False, True)
+        )
+        monkeypatch.setattr(tp_moe_impl, "get_num_sm", lambda _device: 188)
+        monkeypatch.setattr(
+            tp_moe_impl,
+            "_plan_full_rotation_w4a16_launches",
+            lambda **_kwargs: (fused_launches, sums),
+        )
+        weight_plan = plan_b12x_fp4_moe_weights(
+            quant_modes="w4a16",
+            source_format="exl3",
+            trellis_codebook="mcg",
+            activation="silu",
+            params_dtype=torch.bfloat16,
+            num_experts=8,
+            hidden_size=128,
+            intermediate_size=128,
+            trellis_bits=3,
+            trellis_tile_config=(64, 128, 64, 128),
+        )
+        plan = plan_tp_moe_scratch(
+&gt;           TPMoEScratchCaps(
+                max_tokens=4,
+                core_token_counts=(4,),
+                num_topk=2,
+                route_num_experts=0,
+                device="cpu",
+                weight_plan=weight_plan,
+                quant_mode="w4a16",
+                w4a16_block_size_m=8,
+            )
+        )
+E       TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:832: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_w4a16_decode_scratch_covers_direct_topk_geometry[1]" time="0.001"><failure message="TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xff8c1ae16db0&gt;
+tokens = 1
+
+    @pytest.mark.parametrize("tokens", (1, 2))
+    def test_w4a16_decode_scratch_covers_direct_topk_geometry(
+        monkeypatch: pytest.MonkeyPatch,
+        tokens: int,
+    ) -&gt; None:
+        from b12x.moe._shared.kernels.w4a16.host import (
+            max_packed_route_slots,
+            packed_gemm_scratch_elements,
+            select_route_block_size_m,
+        )
+    
+        monkeypatch.setattr(tp_moe_impl, "get_num_sm", lambda _device: 120)
+        topk = 8
+        hidden_size = 7168
+        intermediate_size = 256
+        weight_plan = _weight_plan(
+            "w4a16",
+            experts=1,
+            k=hidden_size,
+            n=intermediate_size,
+            w4a16_layout=PreparedWeightLayout.MMA_PACKED,
+        )
+        plan = plan_tp_moe_scratch(
+&gt;           _caps(
+                weight_plan=weight_plan,
+                max_tokens=tokens,
+                num_topk=topk,
+                core_token_counts=(tokens,),
+                route_num_experts=0,
+            )
+        )
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:891: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+overrides = {'max_tokens': 1, 'num_topk': 8, 'core_token_counts': (1,), 'route_num_experts': 0}
+
+    def _caps(**overrides) -&gt; TPMoEScratchCaps:
+        weight_plan = overrides.pop("weight_plan", None) or _weight_plan()
+        values = dict(
+            device="cpu",
+            max_tokens=4,
+            num_topk=2,
+            weight_plan=weight_plan,
+            quant_mode=next(iter(weight_plan.quant_modes)),
+        )
+        values.update(overrides)
+&gt;       return TPMoEScratchCaps(**values)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:58: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_w4a16_decode_scratch_covers_direct_topk_geometry[2]" time="0.001"><failure message="TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xff8c1ae17b30&gt;
+tokens = 2
+
+    @pytest.mark.parametrize("tokens", (1, 2))
+    def test_w4a16_decode_scratch_covers_direct_topk_geometry(
+        monkeypatch: pytest.MonkeyPatch,
+        tokens: int,
+    ) -&gt; None:
+        from b12x.moe._shared.kernels.w4a16.host import (
+            max_packed_route_slots,
+            packed_gemm_scratch_elements,
+            select_route_block_size_m,
+        )
+    
+        monkeypatch.setattr(tp_moe_impl, "get_num_sm", lambda _device: 120)
+        topk = 8
+        hidden_size = 7168
+        intermediate_size = 256
+        weight_plan = _weight_plan(
+            "w4a16",
+            experts=1,
+            k=hidden_size,
+            n=intermediate_size,
+            w4a16_layout=PreparedWeightLayout.MMA_PACKED,
+        )
+        plan = plan_tp_moe_scratch(
+&gt;           _caps(
+                weight_plan=weight_plan,
+                max_tokens=tokens,
+                num_topk=topk,
+                core_token_counts=(tokens,),
+                route_num_experts=0,
+            )
+        )
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:891: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+overrides = {'max_tokens': 2, 'num_topk': 8, 'core_token_counts': (2,), 'route_num_experts': 0}
+
+    def _caps(**overrides) -&gt; TPMoEScratchCaps:
+        weight_plan = overrides.pop("weight_plan", None) or _weight_plan()
+        values = dict(
+            device="cpu",
+            max_tokens=4,
+            num_topk=2,
+            weight_plan=weight_plan,
+            quant_mode=next(iter(weight_plan.quant_modes)),
+        )
+        values.update(overrides)
+&gt;       return TPMoEScratchCaps(**values)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:58: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_w4a16_topk6_bucket_binds_with_planned_scratch" time="0.001"><failure message="TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xff8c1aa5d8e0&gt;
+
+    def test_w4a16_topk6_bucket_binds_with_planned_scratch(
+        monkeypatch: pytest.MonkeyPatch,
+    ) -&gt; None:
+        monkeypatch.setattr(tp_moe_impl, "get_num_sm", lambda _device: 120)
+        weight_plan = _weight_plan(
+            "w4a16",
+            w4a16_layout=PreparedWeightLayout.MMA_PACKED,
+        )
+        plan = plan_tp_moe_scratch(
+&gt;           _caps(
+                weight_plan=weight_plan,
+                max_tokens=15,
+                num_topk=6,
+                core_token_counts=(15,),
+                route_num_experts=0,
+            )
+        )
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:936: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+overrides = {'max_tokens': 15, 'num_topk': 6, 'core_token_counts': (15,), 'route_num_experts': 0}
+
+    def _caps(**overrides) -&gt; TPMoEScratchCaps:
+        weight_plan = overrides.pop("weight_plan", None) or _weight_plan()
+        values = dict(
+            device="cpu",
+            max_tokens=4,
+            num_topk=2,
+            weight_plan=weight_plan,
+            quant_mode=next(iter(weight_plan.quant_modes)),
+        )
+        values.update(overrides)
+&gt;       return TPMoEScratchCaps(**values)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:58: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_w4a16_materialize_can_prewarm_activation_amax_variant" time="0.001"><failure message="TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xff8c1ae17200&gt;
+
+    def test_w4a16_materialize_can_prewarm_activation_amax_variant(
+        monkeypatch: pytest.MonkeyPatch,
+    ) -&gt; None:
+        captured = {}
+        fused = object()
+    
+        def _fake_w4a16_prewarm(
+            workspace, *, token_counts, collect_activation_amax=False, **_kwargs
+        ) -&gt; None:
+            captured["collect_activation_amax"] = bool(collect_activation_amax)
+            workspace.planned_fused_moe_launches = {
+                (
+                    "packed",
+                    "e4m3_k16",
+                    int(token_count),
+                    bool(collect_activation_amax),
+                ): fused
+                for token_count in token_counts
+            }
+            workspace.planned_topk_sum_launches = {
+                int(token_count): object() for token_count in token_counts
+            }
+            workspace.planned_collect_activation_amax = bool(collect_activation_amax)
+    
+        monkeypatch.setattr(tp_moe_impl, "get_num_sm", lambda _device: 120)
+        monkeypatch.setattr(
+            tp_moe_impl,
+            "_prewarm_w4a16_planned_launches",
+            _fake_w4a16_prewarm,
+        )
+        pool = tp_moe_impl.allocate_tp_moe_workspace_pool(frozen=True)
+        weight_plan = _weight_plan(
+            "w4a16",
+            w4a16_layout=PreparedWeightLayout.MMA_PACKED,
+        )
+    
+        tp_moe_impl.materialize_tp_moe_arena_workspaces(
+            pool,
+&gt;           caps=_caps(
+                max_tokens=4,
+                weight_plan=weight_plan,
+                core_token_counts=(4,),
+                route_num_experts=0,
+                collect_activation_amax=True,
+            ),
+        )
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:995: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+overrides = {'max_tokens': 4, 'core_token_counts': (4,), 'route_num_experts': 0, 'collect_activation_amax': True}
+
+    def _caps(**overrides) -&gt; TPMoEScratchCaps:
+        weight_plan = overrides.pop("weight_plan", None) or _weight_plan()
+        values = dict(
+            device="cpu",
+            max_tokens=4,
+            num_topk=2,
+            weight_plan=weight_plan,
+            quant_mode=next(iter(weight_plan.quant_modes)),
+        )
+        values.update(overrides)
+&gt;       return TPMoEScratchCaps(**values)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:58: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_w4a16_scratch_binding_carries_activation_amax_to_kernel" time="0.001"><failure message="TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xff8c1ae155e0&gt;
+
+    def test_w4a16_scratch_binding_carries_activation_amax_to_kernel(
+        monkeypatch: pytest.MonkeyPatch,
+    ) -&gt; None:
+        weight_plan = _weight_plan(
+            "w4a16",
+            w4a16_layout=PreparedWeightLayout.MMA_PACKED,
+        )
+&gt;       plan = plan_tp_moe_scratch(_caps(weight_plan=weight_plan, route_num_experts=0))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:1026: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+overrides = {'route_num_experts': 0}
+
+    def _caps(**overrides) -&gt; TPMoEScratchCaps:
+        weight_plan = overrides.pop("weight_plan", None) or _weight_plan()
+        values = dict(
+            device="cpu",
+            max_tokens=4,
+            num_topk=2,
+            weight_plan=weight_plan,
+            quant_mode=next(iter(weight_plan.quant_modes)),
+        )
+        values.update(overrides)
+&gt;       return TPMoEScratchCaps(**values)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:58: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_activation_amax_is_w4a16_only" time="0.001"><failure message="TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'">def test_activation_amax_is_w4a16_only() -&gt; None:
+&gt;       plan = plan_tp_moe_scratch(_caps())
+                                   ^^^^^^^
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:1068: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+overrides = {}
+
+    def _caps(**overrides) -&gt; TPMoEScratchCaps:
+        weight_plan = overrides.pop("weight_plan", None) or _weight_plan()
+        values = dict(
+            device="cpu",
+            max_tokens=4,
+            num_topk=2,
+            weight_plan=weight_plan,
+            quant_mode=next(iter(weight_plan.quant_modes)),
+        )
+        values.update(overrides)
+&gt;       return TPMoEScratchCaps(**values)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:58: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_tp_moe_scratch_plan_binding_maps_caller_owned_scratch" time="0.001"><failure message="TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'">def test_tp_moe_scratch_plan_binding_maps_caller_owned_scratch() -&gt; None:
+&gt;       plan = plan_tp_moe_scratch(_caps())
+                                   ^^^^^^^
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:1084: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+overrides = {}
+
+    def _caps(**overrides) -&gt; TPMoEScratchCaps:
+        weight_plan = overrides.pop("weight_plan", None) or _weight_plan()
+        values = dict(
+            device="cpu",
+            max_tokens=4,
+            num_topk=2,
+            weight_plan=weight_plan,
+            quant_mode=next(iter(weight_plan.quant_modes)),
+        )
+        values.update(overrides)
+&gt;       return TPMoEScratchCaps(**values)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:58: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_non_w4a16_plan_rejects_expert_maps" time="0.001"><failure message="TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'">def test_non_w4a16_plan_rejects_expert_maps() -&gt; None:
+&gt;       plan = plan_tp_moe_scratch(_caps())
+                                   ^^^^^^^
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:1104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+overrides = {}
+
+    def _caps(**overrides) -&gt; TPMoEScratchCaps:
+        weight_plan = overrides.pop("weight_plan", None) or _weight_plan()
+        values = dict(
+            device="cpu",
+            max_tokens=4,
+            num_topk=2,
+            weight_plan=weight_plan,
+            quant_mode=next(iter(weight_plan.quant_modes)),
+        )
+        values.update(overrides)
+&gt;       return TPMoEScratchCaps(**values)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:58: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_packed_w4a16_plan_binds_global_route_map" time="0.001"><failure message="TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'">def test_packed_w4a16_plan_binds_global_route_map() -&gt; None:
+        weight_plan = _weight_plan(
+            "w4a16",
+            w4a16_layout=PreparedWeightLayout.MMA_PACKED,
+        )
+        plan = plan_tp_moe_scratch(
+&gt;           _caps(
+                weight_plan=weight_plan,
+                route_num_experts=12,
+            )
+        )
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:1123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+overrides = {'route_num_experts': 12}
+
+    def _caps(**overrides) -&gt; TPMoEScratchCaps:
+        weight_plan = overrides.pop("weight_plan", None) or _weight_plan()
+        values = dict(
+            device="cpu",
+            max_tokens=4,
+            num_topk=2,
+            weight_plan=weight_plan,
+            quant_mode=next(iter(weight_plan.quant_modes)),
+        )
+        values.update(overrides)
+&gt;       return TPMoEScratchCaps(**values)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:58: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_tp_moe_scratch_plan_binds_caller_owned_scratch" time="0.001"><failure message="TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'">def test_tp_moe_scratch_plan_binds_caller_owned_scratch() -&gt; None:
+&gt;       plan = plan_tp_moe_scratch(_caps())
+                                   ^^^^^^^
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:1145: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+overrides = {}
+
+    def _caps(**overrides) -&gt; TPMoEScratchCaps:
+        weight_plan = overrides.pop("weight_plan", None) or _weight_plan()
+        values = dict(
+            device="cpu",
+            max_tokens=4,
+            num_topk=2,
+            weight_plan=weight_plan,
+            quant_mode=next(iter(weight_plan.quant_modes)),
+        )
+        values.update(overrides)
+&gt;       return TPMoEScratchCaps(**values)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:58: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_tp_moe_fp4_binding_rehydrates_micro_workspace_view" time="0.001"><failure message="TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xff8c1aa5c9e0&gt;
+
+    def test_tp_moe_fp4_binding_rehydrates_micro_workspace_view(
+        monkeypatch: pytest.MonkeyPatch,
+    ) -&gt; None:
+&gt;       plan = plan_tp_moe_scratch(_caps())
+                                   ^^^^^^^
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:1167: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+overrides = {}
+
+    def _caps(**overrides) -&gt; TPMoEScratchCaps:
+        weight_plan = overrides.pop("weight_plan", None) or _weight_plan()
+        values = dict(
+            device="cpu",
+            max_tokens=4,
+            num_topk=2,
+            weight_plan=weight_plan,
+            quant_mode=next(iter(weight_plan.quant_modes)),
+        )
+        values.update(overrides)
+&gt;       return TPMoEScratchCaps(**values)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:58: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_dynamic_scale_binding_maps_views_and_refresh_observes_live_values[vector]" time="0.001"><failure message="TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xff8c1aa5ffe0&gt;
+layout = 'vector'
+
+    @pytest.mark.parametrize("layout", ["vector", "scalar", "strided", "float64"])
+    def test_dynamic_scale_binding_maps_views_and_refresh_observes_live_values(
+        monkeypatch: pytest.MonkeyPatch,
+        layout: str,
+    ) -&gt; None:
+&gt;       plan = plan_tp_moe_scratch(_caps(max_tokens=400, route_num_experts=0))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:1199: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+overrides = {'max_tokens': 400, 'route_num_experts': 0}
+
+    def _caps(**overrides) -&gt; TPMoEScratchCaps:
+        weight_plan = overrides.pop("weight_plan", None) or _weight_plan()
+        values = dict(
+            device="cpu",
+            max_tokens=4,
+            num_topk=2,
+            weight_plan=weight_plan,
+            quant_mode=next(iter(weight_plan.quant_modes)),
+        )
+        values.update(overrides)
+&gt;       return TPMoEScratchCaps(**values)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:58: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_dynamic_scale_binding_maps_views_and_refresh_observes_live_values[scalar]" time="0.001"><failure message="TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xff8c1aa5c500&gt;
+layout = 'scalar'
+
+    @pytest.mark.parametrize("layout", ["vector", "scalar", "strided", "float64"])
+    def test_dynamic_scale_binding_maps_views_and_refresh_observes_live_values(
+        monkeypatch: pytest.MonkeyPatch,
+        layout: str,
+    ) -&gt; None:
+&gt;       plan = plan_tp_moe_scratch(_caps(max_tokens=400, route_num_experts=0))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:1199: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+overrides = {'max_tokens': 400, 'route_num_experts': 0}
+
+    def _caps(**overrides) -&gt; TPMoEScratchCaps:
+        weight_plan = overrides.pop("weight_plan", None) or _weight_plan()
+        values = dict(
+            device="cpu",
+            max_tokens=4,
+            num_topk=2,
+            weight_plan=weight_plan,
+            quant_mode=next(iter(weight_plan.quant_modes)),
+        )
+        values.update(overrides)
+&gt;       return TPMoEScratchCaps(**values)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:58: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_dynamic_scale_binding_maps_views_and_refresh_observes_live_values[strided]" time="0.001"><failure message="TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xff8c1aa5d6a0&gt;
+layout = 'strided'
+
+    @pytest.mark.parametrize("layout", ["vector", "scalar", "strided", "float64"])
+    def test_dynamic_scale_binding_maps_views_and_refresh_observes_live_values(
+        monkeypatch: pytest.MonkeyPatch,
+        layout: str,
+    ) -&gt; None:
+&gt;       plan = plan_tp_moe_scratch(_caps(max_tokens=400, route_num_experts=0))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:1199: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+overrides = {'max_tokens': 400, 'route_num_experts': 0}
+
+    def _caps(**overrides) -&gt; TPMoEScratchCaps:
+        weight_plan = overrides.pop("weight_plan", None) or _weight_plan()
+        values = dict(
+            device="cpu",
+            max_tokens=4,
+            num_topk=2,
+            weight_plan=weight_plan,
+            quant_mode=next(iter(weight_plan.quant_modes)),
+        )
+        values.update(overrides)
+&gt;       return TPMoEScratchCaps(**values)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:58: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_dynamic_scale_binding_maps_views_and_refresh_observes_live_values[float64]" time="0.001"><failure message="TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xff8c1aa5e3f0&gt;
+layout = 'float64'
+
+    @pytest.mark.parametrize("layout", ["vector", "scalar", "strided", "float64"])
+    def test_dynamic_scale_binding_maps_views_and_refresh_observes_live_values(
+        monkeypatch: pytest.MonkeyPatch,
+        layout: str,
+    ) -&gt; None:
+&gt;       plan = plan_tp_moe_scratch(_caps(max_tokens=400, route_num_experts=0))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:1199: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+overrides = {'max_tokens': 400, 'route_num_experts': 0}
+
+    def _caps(**overrides) -&gt; TPMoEScratchCaps:
+        weight_plan = overrides.pop("weight_plan", None) or _weight_plan()
+        values = dict(
+            device="cpu",
+            max_tokens=4,
+            num_topk=2,
+            weight_plan=weight_plan,
+            quant_mode=next(iter(weight_plan.quant_modes)),
+        )
+        values.update(overrides)
+&gt;       return TPMoEScratchCaps(**values)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:58: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_tp_moe_fp4_binding_rehydrates_dynamic_workspace_view" time="0.001"><failure message="TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xff8c1aa5f920&gt;
+
+    def test_tp_moe_fp4_binding_rehydrates_dynamic_workspace_view(
+        monkeypatch: pytest.MonkeyPatch,
+    ) -&gt; None:
+&gt;       caps = _caps(max_tokens=400, route_num_experts=0)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:1257: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+overrides = {'max_tokens': 400, 'route_num_experts': 0}
+
+    def _caps(**overrides) -&gt; TPMoEScratchCaps:
+        weight_plan = overrides.pop("weight_plan", None) or _weight_plan()
+        values = dict(
+            device="cpu",
+            max_tokens=4,
+            num_topk=2,
+            weight_plan=weight_plan,
+            quant_mode=next(iter(weight_plan.quant_modes)),
+        )
+        values.update(overrides)
+&gt;       return TPMoEScratchCaps(**values)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:58: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_tp_moe_scratch_plan_bind_does_not_materialize_workspace_pool" time="0.001"><failure message="TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xff8c1ed70ce0&gt;
+
+    def test_tp_moe_scratch_plan_bind_does_not_materialize_workspace_pool(
+        monkeypatch: pytest.MonkeyPatch,
+    ) -&gt; None:
+        def _fail_materialize(*_args, **_kwargs) -&gt; None:
+            raise AssertionError("bind must not materialize or prewarm workspaces")
+    
+        monkeypatch.setattr(
+            tp_moe_impl,
+            "materialize_tp_moe_arena_workspaces",
+            _fail_materialize,
+        )
+        monkeypatch.setattr(
+            tp_moe_impl,
+            "_prewarm_w4a16_planned_launches",
+            _fail_materialize,
+        )
+        monkeypatch.setattr(
+            tp_moe_impl,
+            "_materialize_workspace_from_core_arena",
+            _fail_materialize,
+        )
+        monkeypatch.setattr(tp_moe_impl, "get_num_sm", lambda _device: 120)
+        weight_plan = _weight_plan(
+            "w4a16",
+            w4a16_layout=PreparedWeightLayout.MMA_PACKED,
+        )
+&gt;       plan = plan_tp_moe_scratch(_caps(weight_plan=weight_plan, route_num_experts=0))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:1313: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+overrides = {'route_num_experts': 0}
+
+    def _caps(**overrides) -&gt; TPMoEScratchCaps:
+        weight_plan = overrides.pop("weight_plan", None) or _weight_plan()
+        values = dict(
+            device="cpu",
+            max_tokens=4,
+            num_topk=2,
+            weight_plan=weight_plan,
+            quant_mode=next(iter(weight_plan.quant_modes)),
+        )
+        values.update(overrides)
+&gt;       return TPMoEScratchCaps(**values)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:58: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_tp_moe_plan_bind_fp4_returns_common_binding_type" time="0.001"><failure message="TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'">def test_tp_moe_plan_bind_fp4_returns_common_binding_type() -&gt; None:
+&gt;       plan = plan_tp_moe_scratch(_caps())
+                                   ^^^^^^^
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:1331: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+overrides = {}
+
+    def _caps(**overrides) -&gt; TPMoEScratchCaps:
+        weight_plan = overrides.pop("weight_plan", None) or _weight_plan()
+        values = dict(
+            device="cpu",
+            max_tokens=4,
+            num_topk=2,
+            weight_plan=weight_plan,
+            quant_mode=next(iter(weight_plan.quant_modes)),
+        )
+        values.update(overrides)
+&gt;       return TPMoEScratchCaps(**values)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:58: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_tp_moe_route_builder_returns_common_binding_type" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_tp_moe_sparse_fp4_builder_returns_common_binding_type" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_tp_moe_fp4_binding_run_uses_function_binding_argument" time="0.001"><failure message="TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0xff8c1ed49cd0&gt;
+
+    def test_tp_moe_fp4_binding_run_uses_function_binding_argument(monkeypatch) -&gt; None:
+&gt;       plan = plan_tp_moe_scratch(_caps())
+                                   ^^^^^^^
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:1389: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+overrides = {}
+
+    def _caps(**overrides) -&gt; TPMoEScratchCaps:
+        weight_plan = overrides.pop("weight_plan", None) or _weight_plan()
+        values = dict(
+            device="cpu",
+            max_tokens=4,
+            num_topk=2,
+            weight_plan=weight_plan,
+            quant_mode=next(iter(weight_plan.quant_modes)),
+        )
+        values.update(overrides)
+&gt;       return TPMoEScratchCaps(**values)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:58: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_tp_moe_route_binding_run_uses_function_binding_argument" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_tp_moe_sparse_fp4_binding_run_uses_function_binding_argument" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_tp_moe_fp4_binding_owns_runtime_tensors" time="0.001"><failure message="TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'">def test_tp_moe_fp4_binding_owns_runtime_tensors() -&gt; None:
+&gt;       plan = plan_tp_moe_scratch(_caps())
+                                   ^^^^^^^
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:1458: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+overrides = {}
+
+    def _caps(**overrides) -&gt; TPMoEScratchCaps:
+        weight_plan = overrides.pop("weight_plan", None) or _weight_plan()
+        values = dict(
+            device="cpu",
+            max_tokens=4,
+            num_topk=2,
+            weight_plan=weight_plan,
+            quant_mode=next(iter(weight_plan.quant_modes)),
+        )
+        values.update(overrides)
+&gt;       return TPMoEScratchCaps(**values)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: TPMoEScratchCaps.__init__() missing 1 required keyword-only argument: 'decode_config'
+
+tests/experimental/b12x/moe/test_tp_moe_scratch_bindings.py:58: TypeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_tp_moe_route_binding_owns_runtime_tensors" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_tp_moe_sparse_fp4_binding_owns_runtime_tensors" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_tp_moe_fp4_entrypoint_requires_tensors_or_binding" time="0.000" /><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_tp_moe_route_entrypoint_requires_inputs_or_binding" time="0.000" /><testcase classname="tests.experimental.b12x.moe.test_tp_moe_scratch_bindings" name="test_tp_moe_sparse_fp4_entrypoint_requires_inputs_or_binding" time="0.000" /></testsuite></testsuites>

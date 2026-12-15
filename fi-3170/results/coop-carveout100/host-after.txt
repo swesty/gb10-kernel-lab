@@ -1,0 +1,6 @@
+utc: 2026-12-15 00:01:36
+name, compute_cap, driver_version, utilization.gpu [%], clocks.current.sm [MHz], temperature.gpu
+NVIDIA GB10, 12.1, 580.178.04, 0 %, 2411 MHz, 38
+MemAvailable:   124171744 kB
+exit: 0
+(no Xid lines since 2026-12-14 23:59:39)

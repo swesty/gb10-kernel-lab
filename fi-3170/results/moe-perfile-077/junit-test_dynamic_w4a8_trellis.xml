@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="11" time="23.300" timestamp="2026-12-14T22:04:53.025079+00:00" hostname="8a331a14f37b"><testcase classname="tests.experimental.b12x.moe.test_dynamic_w4a8_trellis" name="test_dynamic_trellis_matches_scaffold[1-situ]" time="3.975" /><testcase classname="tests.experimental.b12x.moe.test_dynamic_w4a8_trellis" name="test_dynamic_trellis_matches_scaffold[3-situ]" time="0.029" /><testcase classname="tests.experimental.b12x.moe.test_dynamic_w4a8_trellis" name="test_dynamic_w4a8_m1_direct_ignores_inactive_routes" time="0.840" /><testcase classname="tests.experimental.b12x.moe.test_dynamic_w4a8_trellis" name="test_dynamic_w4a8_shared_input_ignores_inactive_routes" time="0.915" /><testcase classname="tests.experimental.b12x.moe.test_dynamic_w4a8_trellis" name="test_dynamic_trellis_split_materialized_matches_scaffold[33]" time="2.848"><failure message="cutlass.base_dsl.common.DSLCudaRuntimeError: &#10;#x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) &#10; &#10;&#10;#x1B[0m&#10;  #x1B[94m= note:#x1B[0m error code 720&#10;  #x1B[94m= note:#x1B[0m &#10;- #x1B[1mError name: cudaErrorCooperativeLaunchTooLarge&#10;- Error code: 720&#10;- CUDA_TOOLKIT_PATH: not set&#10;- Target SM ARCH: unknown (unspecified)#x1B[0m&#10;&#10;#x1B[94m📊 GPU Information:#x1B[0m&#10;#x1B[1m- CUDA devices available: 1 (current: &lt;CUdevice 0&gt;)&#10;- Architecture: #x1B[94mBlackwell#x1B[0m (#x1B[92msm_121a#x1B[0m)&#10;[+2 more lines; full report in element text]">m = 33
+
+    @pytest.mark.skipif(not torch.cuda.is_available(), reason="requires CUDA")
+    @pytest.mark.parametrize("m", [33, 64])
+    def test_dynamic_trellis_split_materialized_matches_scaffold(m: int) -&gt; None:
+&gt;       got, want = _run_trellis_dynamic(
+            activation="situ",
+            E=8,
+            m=m,
+            K=512,
+            n=256,
+            top_k=4,
+            seed=20260812,
+            tile_m=64,
+            split_materialized=True,
+            mac=64,
+        )
+
+tests/experimental/b12x/moe/test_dynamic_w4a8_trellis.py:464: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/experimental/b12x/moe/test_dynamic_w4a8_trellis.py:327: in _run_trellis_dynamic
+    compiled(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/_lib/compile_plan.py:291: in __call__
+    return self._executable(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/cutlass_dsl/cuda_jit_executor.py:165: in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1795: in __call__
+    return self.run_compiled_program(exe_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1812: in run_compiled_program
+    return self._default_executor.run_compiled_program(exe_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1410: in run_compiled_program
+    raise e
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;cutlass.base_dsl.jit_executor.JitExecutor object at 0xf2875192cf50&gt;
+exe_args = [266662997421984, 266664887740576, 266664883110944, 266664883116832, 266664883121952, 266664883112864, ...]
+
+    def run_compiled_program(self, exe_args: list[Any]) -&gt; int | None:
+        try:
+            packed_args = self._get_invoke_packed_args_func(self, exe_args)
+            self.capi_func(packed_args)
+            if not self._has_cuda_result:
+                return None
+            error_code = self._tls.cuda_result.value
+            if error_code == 0:
+                return error_code
+&gt;           raise cuda_helpers.create_cuda_runtime_error(
+                error_code, cuda_helpers.cudart.cudaError_t
+            )
+E           cutlass.base_dsl.common.DSLCudaRuntimeError: 
+E           #x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) 
+E            
+E           
+E           #x1B[0m
+E             #x1B[94m= note:#x1B[0m error code 720
+E             #x1B[94m= note:#x1B[0m 
+E           - #x1B[1mError name: cudaErrorCooperativeLaunchTooLarge
+E           - Error code: 720
+E           - CUDA_TOOLKIT_PATH: not set
+E           - Target SM ARCH: unknown (unspecified)#x1B[0m
+E           
+E           #x1B[94m📊 GPU Information:#x1B[0m
+E           #x1B[1m- CUDA devices available: 1 (current: &lt;CUdevice 0&gt;)
+E           - Architecture: #x1B[94mBlackwell#x1B[0m (#x1B[92msm_121a#x1B[0m)
+E           - Compatible SM archs: #x1B[92msm_121a#x1B[0m
+E           - Total Memory: #x1B[94m121.69 GB#x1B[0m
+
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1406: DSLCudaRuntimeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_dynamic_w4a8_trellis" name="test_dynamic_trellis_split_materialized_matches_scaffold[64]" time="0.029"><failure message="cutlass.base_dsl.common.DSLCudaRuntimeError: &#10;#x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) &#10; &#10;&#10;#x1B[0m&#10;  #x1B[94m= note:#x1B[0m error code 720&#10;  #x1B[94m= note:#x1B[0m &#10;- #x1B[1mError name: cudaErrorCooperativeLaunchTooLarge&#10;- Error code: 720&#10;- CUDA_TOOLKIT_PATH: not set&#10;- Target SM ARCH: unknown (unspecified)#x1B[0m&#10;&#10;#x1B[94m📊 GPU Information:#x1B[0m&#10;#x1B[1m- CUDA devices available: 1 (current: &lt;CUdevice 0&gt;)&#10;- Architecture: #x1B[94mBlackwell#x1B[0m (#x1B[92msm_121a#x1B[0m)&#10;[+2 more lines; full report in element text]">m = 64
+
+    @pytest.mark.skipif(not torch.cuda.is_available(), reason="requires CUDA")
+    @pytest.mark.parametrize("m", [33, 64])
+    def test_dynamic_trellis_split_materialized_matches_scaffold(m: int) -&gt; None:
+&gt;       got, want = _run_trellis_dynamic(
+            activation="situ",
+            E=8,
+            m=m,
+            K=512,
+            n=256,
+            top_k=4,
+            seed=20260812,
+            tile_m=64,
+            split_materialized=True,
+            mac=64,
+        )
+
+tests/experimental/b12x/moe/test_dynamic_w4a8_trellis.py:464: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/experimental/b12x/moe/test_dynamic_w4a8_trellis.py:327: in _run_trellis_dynamic
+    compiled(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/_lib/compile_plan.py:291: in __call__
+    return self._executable(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/cutlass_dsl/cuda_jit_executor.py:165: in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1794: in __call__
+    return executor.run_compiled_program(exe_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1410: in run_compiled_program
+    raise e
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;cutlass.base_dsl.jit_executor.JitExecutor object at 0xf2875192cf50&gt;
+exe_args = [266662997567008, 266662997567392, 266662997567520, 266662997567648, 266662997567904, 266662997568416, ...]
+
+    def run_compiled_program(self, exe_args: list[Any]) -&gt; int | None:
+        try:
+            packed_args = self._get_invoke_packed_args_func(self, exe_args)
+            self.capi_func(packed_args)
+            if not self._has_cuda_result:
+                return None
+            error_code = self._tls.cuda_result.value
+            if error_code == 0:
+                return error_code
+&gt;           raise cuda_helpers.create_cuda_runtime_error(
+                error_code, cuda_helpers.cudart.cudaError_t
+            )
+E           cutlass.base_dsl.common.DSLCudaRuntimeError: 
+E           #x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) 
+E            
+E           
+E           #x1B[0m
+E             #x1B[94m= note:#x1B[0m error code 720
+E             #x1B[94m= note:#x1B[0m 
+E           - #x1B[1mError name: cudaErrorCooperativeLaunchTooLarge
+E           - Error code: 720
+E           - CUDA_TOOLKIT_PATH: not set
+E           - Target SM ARCH: unknown (unspecified)#x1B[0m
+E           
+E           #x1B[94m📊 GPU Information:#x1B[0m
+E           #x1B[1m- CUDA devices available: 1 (current: &lt;CUdevice 0&gt;)
+E           - Architecture: #x1B[94mBlackwell#x1B[0m (#x1B[92msm_121a#x1B[0m)
+E           - Compatible SM archs: #x1B[92msm_121a#x1B[0m
+E           - Total Memory: #x1B[94m121.69 GB#x1B[0m
+
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1406: DSLCudaRuntimeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_dynamic_w4a8_trellis" name="test_dynamic_trellis_intermediate_hadamard_split_matches_scaffold[33]" time="3.902"><failure message="cutlass.base_dsl.common.DSLCudaRuntimeError: &#10;#x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) &#10; &#10;&#10;#x1B[0m&#10;  #x1B[94m= note:#x1B[0m error code 720&#10;  #x1B[94m= note:#x1B[0m &#10;- #x1B[1mError name: cudaErrorCooperativeLaunchTooLarge&#10;- Error code: 720&#10;- CUDA_TOOLKIT_PATH: not set&#10;- Target SM ARCH: unknown (unspecified)#x1B[0m&#10;&#10;#x1B[94m📊 GPU Information:#x1B[0m&#10;#x1B[1m- CUDA devices available: 1 (current: &lt;CUdevice 0&gt;)&#10;- Architecture: #x1B[94mBlackwell#x1B[0m (#x1B[92msm_121a#x1B[0m)&#10;[+2 more lines; full report in element text]">m = 33
+
+    @pytest.mark.skipif(not torch.cuda.is_available(), reason="requires CUDA")
+    @pytest.mark.parametrize("m", [33])
+    def test_dynamic_trellis_intermediate_hadamard_split_matches_scaffold(m: int) -&gt; None:
+&gt;       got, want = _run_trellis_dynamic(
+            activation="situ",
+            E=8,
+            m=m,
+            K=512,
+            n=256,
+            top_k=4,
+            seed=20260814,
+            tile_m=64,
+            split_materialized=True,
+            intermediate_hadamard=True,
+            mac=64,
+        )
+
+tests/experimental/b12x/moe/test_dynamic_w4a8_trellis.py:488: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/experimental/b12x/moe/test_dynamic_w4a8_trellis.py:327: in _run_trellis_dynamic
+    compiled(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/_lib/compile_plan.py:291: in __call__
+    return self._executable(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/cutlass_dsl/cuda_jit_executor.py:165: in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1795: in __call__
+    return self.run_compiled_program(exe_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1812: in run_compiled_program
+    return self._default_executor.run_compiled_program(exe_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1410: in run_compiled_program
+    raise e
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;cutlass.base_dsl.jit_executor.JitExecutor object at 0xf28751798350&gt;
+exe_args = [266664853171744, 266664947811616, 266664947817504, 266664947815968, 266664947825568, 266663000308640, ...]
+
+    def run_compiled_program(self, exe_args: list[Any]) -&gt; int | None:
+        try:
+            packed_args = self._get_invoke_packed_args_func(self, exe_args)
+            self.capi_func(packed_args)
+            if not self._has_cuda_result:
+                return None
+            error_code = self._tls.cuda_result.value
+            if error_code == 0:
+                return error_code
+&gt;           raise cuda_helpers.create_cuda_runtime_error(
+                error_code, cuda_helpers.cudart.cudaError_t
+            )
+E           cutlass.base_dsl.common.DSLCudaRuntimeError: 
+E           #x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) 
+E            
+E           
+E           #x1B[0m
+E             #x1B[94m= note:#x1B[0m error code 720
+E             #x1B[94m= note:#x1B[0m 
+E           - #x1B[1mError name: cudaErrorCooperativeLaunchTooLarge
+E           - Error code: 720
+E           - CUDA_TOOLKIT_PATH: not set
+E           - Target SM ARCH: unknown (unspecified)#x1B[0m
+E           
+E           #x1B[94m📊 GPU Information:#x1B[0m
+E           #x1B[1m- CUDA devices available: 1 (current: &lt;CUdevice 0&gt;)
+E           - Architecture: #x1B[94mBlackwell#x1B[0m (#x1B[92msm_121a#x1B[0m)
+E           - Compatible SM archs: #x1B[92msm_121a#x1B[0m
+E           - Total Memory: #x1B[94m121.69 GB#x1B[0m
+
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1406: DSLCudaRuntimeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_dynamic_w4a8_trellis" name="test_dynamic_trellis_intermediate_hadamard_matches_scaffold[1]" time="3.307" /><testcase classname="tests.experimental.b12x.moe.test_dynamic_w4a8_trellis" name="test_dynamic_trellis_intermediate_hadamard_matches_scaffold[3]" time="0.019" /><testcase classname="tests.experimental.b12x.moe.test_dynamic_w4a8_trellis" name="test_dynamic_trellis_direct_table_matches_value_table[False]" time="2.756" /><testcase classname="tests.experimental.b12x.moe.test_dynamic_w4a8_trellis" name="test_dynamic_trellis_direct_table_matches_value_table[True]" time="3.947" /></testsuite></testsuites>

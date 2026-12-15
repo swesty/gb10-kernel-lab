@@ -1,0 +1,4 @@
+utc: 2026-12-15 01:46:57
+name, compute_cap, driver_version, utilization.gpu [%], clocks.current.sm [MHz], temperature.gpu
+NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 12.0, 595.104.02, 0 %, 2895 MHz, 31
+MemAvailable:   169094324 kB

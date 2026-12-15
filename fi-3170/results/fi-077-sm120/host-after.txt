@@ -1,0 +1,10 @@
+utc: 2026-12-14 23:40:23
+lane: 
+name, compute_cap, driver_version, utilization.gpu [%], clocks.current.sm [MHz], clocks.max.sm [MHz], temperature.gpu, power.draw [W]
+NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 12.0, 595.104.02, 0 %, 2617 MHz, 3090 MHz, 30, 78.93 W
+MemAvailable:   165030032 kB
+dcgm-exporter Up 2 weeks
+node-exporter Up 2 weeks
+llamactl Up 10 days (healthy)
+exit: 0
+(no Xid lines since 2026-12-14 23:34:46)

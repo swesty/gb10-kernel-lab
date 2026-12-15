@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="47" time="50.733" timestamp="2026-12-14T22:20:51.886932+00:00" hostname="8a331a14f37b"><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_mixed_kernel_cache_key_is_tier_partition_agnostic" time="0.002" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_mixed_kernel_uses_runtime_expert_bounds" time="0.002" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_three_tier_kernel_uses_projection_specific_k3_k4_k5_bounds" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_mixed_runtime_rejects_invalid_raw_tier_storage" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_projection_tight_storage_requires_exact_gate_and_up_counts" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_mixed_kernel_tracks_shared_moe_body_contract[W4A16MixedTrellisKernel-kernel]" time="0.002" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_mixed_kernel_tracks_shared_moe_body_contract[W4A16MixedTrellis3Kernel-kernel3]" time="0.002" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_mixed_runtime_tracks_topk_sum_contract" time="0.003" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_bound_mixed_runtime_does_not_revalidate_fixed_artifacts[run_bound_mixed_trellis]" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_bound_mixed_runtime_does_not_revalidate_fixed_artifacts[run_bound_mixed_trellis3]" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_mixed_dispatch_calls_shared_tile_primitive" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_mixed_k3_k4_matches_serial_and_captures[mcg-route_ids_dtype0]" time="3.230" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_mixed_k3_k4_matches_serial_and_captures[mcg-route_ids_dtype1]" time="2.430" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_mixed_k3_k4_matches_serial_and_captures[lut_e4m3-route_ids_dtype0]" time="2.342" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_mixed_k3_k4_matches_serial_and_captures[lut_e4m3-route_ids_dtype1]" time="2.266" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_mixed_k3_k4_k5_matches_serial_and_captures[small-single-k-fc2]" time="3.499" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_mixed_k3_k4_k5_matches_serial_and_captures[small-multi-k-fc2]" time="3.561" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_mixed_k3_k4_k5_matches_serial_and_captures[qwen38-flash-next-decode]" time="4.598" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_mixed_k3_k4_k5_partition_reuses_one_compiled_object" time="1.386" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_compile_mixed_trellis3_rejects_unqualified_formats[lut_e4m3-bits0-only the MCG codebook]" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_compile_mixed_trellis3_rejects_unqualified_formats[mcg-bits1-one K3, one K4, and one K5 tier]" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_compile_mixed_trellis3_rejects_unqualified_formats[mcg-bits2-one K3, one K4, and one K5 tier]" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_projection_padded_launch_uses_exact_route_namespace" time="0.049" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_projection_padded_k345_runner_matches_serial_and_captures" time="0.748" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_mixed_k3_k4_shared_h_matches_expanded_and_captures" time="2.350" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_mixed_runtime_partition_reuses_one_compiled_object_abba[206-50_then_160-96]" time="2.756" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_mixed_runtime_partition_reuses_one_compiled_object_abba[160-96_then_206-50]" time="1.147" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_mixed_runtime_partition_reuses_one_compiled_object_abba[total-96_then_total-128]" time="1.315" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_build_tiered_maps_rejects_invalid_partitions" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_build_tiered_maps_repeats_projection_independent_descriptor_row" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_projection_tiered_maps_pad_each_row_to_slot_stride" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_projection_route_namespace_must_match_the_map" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_descriptor_projection_count_check_fails_closed" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_projection_tiered_maps_support_an_empty_tier" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_projection_tiered_maps_reject_wrong_slot_arity[slots0]" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_projection_tiered_maps_reject_wrong_slot_arity[slots1]" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_projection_tiered_maps_reject_invalid_slots[slots0]" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_projection_tiered_maps_reject_invalid_slots[slots1]" time="0.000" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_projection_tiered_maps_encode_gate_up_and_down_independently" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_capture_binding_requires_host_prepared_projection_counts" time="0.001" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_one_grid_large_blocks_avoid_serial_prefill_drift[32]" time="3.904" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_one_grid_large_blocks_avoid_serial_prefill_drift[64]" time="3.498" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_glm52_large_m_mixed_k3_k4_matches_serial" time="3.137" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_full_rotation_prefill_capacity_reuses_native_launchers[route_ids_dtype0-False-False]" time="7.191" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_full_rotation_prefill_capacity_reuses_native_launchers[route_ids_dtype1-True-False]" time="0.400" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_full_rotation_prefill_capacity_reuses_native_launchers[route_ids_dtype2-False-True]" time="0.005"><failure message="ValueError: EXL3 transformed extent cannot cross the FC1 side-table boundary">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-4/test_full_rotation_prefill_cap2')
+route_ids_dtype = torch.int64, broadcast = False, intermediate_hadamard = True
+
+    @pytest.mark.skipif(not _sm12x_available(), reason="requires an SM120/SM121 GPU")
+    @pytest.mark.parametrize(
+        "route_ids_dtype,broadcast,intermediate_hadamard",
+        [
+            (torch.int32, False, False),
+            (torch.int64, True, False),
+            (torch.int64, False, True),
+            (torch.int32, True, True),
+        ],
+    )
+    def test_full_rotation_prefill_capacity_reuses_native_launchers(
+        tmp_path, route_ids_dtype, broadcast, intermediate_hadamard
+    ):
+        from b12x._lib.runtime_control import kernel_resolution_guard
+        from b12x.moe.fused_moe import _impl as impl
+        from b12x.moe._shared.kernels.w4a16.exl3 import read_exl3_layer
+        from b12x.moe._shared.kernels.w4a16.exl3_synth import (
+            Exl3SynthConfig,
+            write_exl3_checkpoint,
+        )
+    
+        device = torch.device("cuda", torch.cuda.current_device())
+        hidden, intermediate, experts, capacity, topk = (
+            512 if intermediate_hadamard else 256,
+            256,
+            3,
+            128,
+            2,
+        )
+        codebook = "lut_e4m3" if intermediate_hadamard else "mcg"
+        manifest = write_exl3_checkpoint(
+            tmp_path,
+            Exl3SynthConfig(
+                codebook=codebook,
+                num_experts=experts,
+                hidden_size=hidden,
+                intermediate_size=intermediate,
+                moe_layer_indices=(0,),
+                bits=3,
+                per_expert_input_rotations=not broadcast,
+                intermediate_hadamard=intermediate_hadamard,
+                pre_block=512 if intermediate_hadamard else None,
+                post_block=128 if intermediate_hadamard else None,
+                extent_alignment_slots=4,
+                seed=5,
+            ),
+        )
+        layer = read_exl3_layer(
+            tmp_path, manifest, 0, first_slot=0, slot_count=intermediate // 32
+        )
+        weight_plan = impl.plan_b12x_fp4_moe_weights(
+            quant_modes="w4a16",
+            source_format="exl3",
+            trellis_codebook=codebook,
+            activation="silu",
+            params_dtype=torch.float16,
+            num_experts=experts,
+            hidden_size=hidden,
+            intermediate_size=intermediate,
+            trellis_bits=3,
+            trellis_tile_config=(64, 256, 64, 256),
+            intermediate_hadamard=intermediate_hadamard,
+        )
+&gt;       weights = impl.prepare_b12x_fp4_moe_weights(
+            plan=weight_plan,
+            params_dtype=torch.float16,
+            exl3_layer=layer,
+            exl3_device=device,
+        )
+
+tests/experimental/b12x/moe/test_w4a16_mixed_trellis.py:1774: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_impl.py:6825: in prepare_b12x_fp4_moe_weights
+    value = prepare_exl3_moe_weights(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/exl3.py:79: in prepare_exl3_moe_weights
+    source, weights = trellis_from_exl3(layer)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+layer = Exl3Layer(manifest=Exl3Manifest(codebook='lut_e4m3', codebook_seed=None, geometry=Exl3Geometry(num_experts=3, hidden_s...9355]],
+       dtype=torch.float16), rates_fc1=None, rates_fc2=None, sign_pattern=tensor([6, 2, 7], dtype=torch.uint8))
+
+    def trellis_from_exl3(layer: Exl3Layer) -&gt; tuple[TrellisSource, TrellisWeights]:
+        """Validate a CPU extent and expose codeword views plus FP16 scale tables.
+    
+        The payload is not moved to CUDA here. ``prepare_weights(device=...)``
+        controls destination ownership and bounded staging. No codeword or scale
+        is numerically converted.
+        """
+    
+        if not isinstance(layer, Exl3Layer):
+            raise TypeError("layer must be an Exl3Layer")
+        manifest = layer.manifest
+        manifest.validate_extent(layer.first_slot, layer.slot_count)
+        if manifest.rates.structure != "uniform":
+            raise NotImplementedError("the trellis adapter requires uniform EXL3 rates")
+        bits = manifest.rates.bits
+        assert bits is not None
+        geometry = manifest.geometry
+        experts, hidden = geometry.num_experts, geometry.hidden_size
+        local = layer.local_intermediate_size
+        payload = experts * 3 * (hidden // 16) * 64 * bits
+        codes = layer.codes
+        if (
+            codes.device.type != "cpu"
+            or codes.dtype != torch.uint8
+            or codes.ndim != 2
+            or codes.shape[0] != layer.slot_count
+            or codes.shape[1] &lt; payload
+            or codes.stride(1) != 1
+        ):
+            raise ValueError(
+                "EXL3 codes must be CPU uint8 slot rows containing every expert"
+            )
+        if bool(torch.any(codes[:, payload:] != 0)):
+            raise ValueError("EXL3 codes row padding must be zero")
+        if layer.rotations.shape != (layer.slot_count, experts, 3, 32):
+            raise ValueError("EXL3 rotations must have shape [slots,experts,3,32]")
+        for name in ("rotations", "gate_suh", "up_suh", "down_svh"):
+            tensor = getattr(layer, name)
+            if tensor.dtype != torch.float16 or tensor.device.type != "cpu":
+                raise ValueError(f"EXL3 {name} must be an FP16 CPU tensor")
+        per_expert = manifest.hadamard.per_expert_input_rotations
+        side_shape = (experts, hidden) if per_expert else (hidden,)
+        if any(
+            getattr(layer, name).shape != side_shape
+            for name in ("gate_suh", "up_suh", "down_svh")
+        ):
+            raise ValueError(f"EXL3 hidden-axis tables must have shape {side_shape}")
+        gate, up = layer.gate_suh, layer.up_suh
+        expert_transform: dict[str, object] = {"kind": "none"}
+        if manifest.hadamard.intermediate_hadamard:
+            half = geometry.num_slots // 2
+            if layer.first_slot &lt; half &lt; layer.first_slot + layer.slot_count:
+&gt;               raise ValueError(
+                    "EXL3 transformed extent cannot cross the FC1 side-table boundary"
+                )
+E               ValueError: EXL3 transformed extent cannot cross the FC1 side-table boundary
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/checkpoints/exl3.py:279: ValueError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a16_mixed_trellis" name="test_full_rotation_prefill_capacity_reuses_native_launchers[route_ids_dtype3-True-True]" time="0.005"><failure message="ValueError: EXL3 transformed extent cannot cross the FC1 side-table boundary">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-4/test_full_rotation_prefill_cap3')
+route_ids_dtype = torch.int32, broadcast = True, intermediate_hadamard = True
+
+    @pytest.mark.skipif(not _sm12x_available(), reason="requires an SM120/SM121 GPU")
+    @pytest.mark.parametrize(
+        "route_ids_dtype,broadcast,intermediate_hadamard",
+        [
+            (torch.int32, False, False),
+            (torch.int64, True, False),
+            (torch.int64, False, True),
+            (torch.int32, True, True),
+        ],
+    )
+    def test_full_rotation_prefill_capacity_reuses_native_launchers(
+        tmp_path, route_ids_dtype, broadcast, intermediate_hadamard
+    ):
+        from b12x._lib.runtime_control import kernel_resolution_guard
+        from b12x.moe.fused_moe import _impl as impl
+        from b12x.moe._shared.kernels.w4a16.exl3 import read_exl3_layer
+        from b12x.moe._shared.kernels.w4a16.exl3_synth import (
+            Exl3SynthConfig,
+            write_exl3_checkpoint,
+        )
+    
+        device = torch.device("cuda", torch.cuda.current_device())
+        hidden, intermediate, experts, capacity, topk = (
+            512 if intermediate_hadamard else 256,
+            256,
+            3,
+            128,
+            2,
+        )
+        codebook = "lut_e4m3" if intermediate_hadamard else "mcg"
+        manifest = write_exl3_checkpoint(
+            tmp_path,
+            Exl3SynthConfig(
+                codebook=codebook,
+                num_experts=experts,
+                hidden_size=hidden,
+                intermediate_size=intermediate,
+                moe_layer_indices=(0,),
+                bits=3,
+                per_expert_input_rotations=not broadcast,
+                intermediate_hadamard=intermediate_hadamard,
+                pre_block=512 if intermediate_hadamard else None,
+                post_block=128 if intermediate_hadamard else None,
+                extent_alignment_slots=4,
+                seed=5,
+            ),
+        )
+        layer = read_exl3_layer(
+            tmp_path, manifest, 0, first_slot=0, slot_count=intermediate // 32
+        )
+        weight_plan = impl.plan_b12x_fp4_moe_weights(
+            quant_modes="w4a16",
+            source_format="exl3",
+            trellis_codebook=codebook,
+            activation="silu",
+            params_dtype=torch.float16,
+            num_experts=experts,
+            hidden_size=hidden,
+            intermediate_size=intermediate,
+            trellis_bits=3,
+            trellis_tile_config=(64, 256, 64, 256),
+            intermediate_hadamard=intermediate_hadamard,
+        )
+&gt;       weights = impl.prepare_b12x_fp4_moe_weights(
+            plan=weight_plan,
+            params_dtype=torch.float16,
+            exl3_layer=layer,
+            exl3_device=device,
+        )
+
+tests/experimental/b12x/moe/test_w4a16_mixed_trellis.py:1774: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_impl.py:6825: in prepare_b12x_fp4_moe_weights
+    value = prepare_exl3_moe_weights(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/exl3.py:79: in prepare_exl3_moe_weights
+    source, weights = trellis_from_exl3(layer)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+layer = Exl3Layer(manifest=Exl3Manifest(codebook='lut_e4m3', codebook_seed=None, geometry=Exl3Geometry(num_experts=3, hidden_s....4961],
+       dtype=torch.float16), rates_fc1=None, rates_fc2=None, sign_pattern=tensor([6, 2, 7], dtype=torch.uint8))
+
+    def trellis_from_exl3(layer: Exl3Layer) -&gt; tuple[TrellisSource, TrellisWeights]:
+        """Validate a CPU extent and expose codeword views plus FP16 scale tables.
+    
+        The payload is not moved to CUDA here. ``prepare_weights(device=...)``
+        controls destination ownership and bounded staging. No codeword or scale
+        is numerically converted.
+        """
+    
+        if not isinstance(layer, Exl3Layer):
+            raise TypeError("layer must be an Exl3Layer")
+        manifest = layer.manifest
+        manifest.validate_extent(layer.first_slot, layer.slot_count)
+        if manifest.rates.structure != "uniform":
+            raise NotImplementedError("the trellis adapter requires uniform EXL3 rates")
+        bits = manifest.rates.bits
+        assert bits is not None
+        geometry = manifest.geometry
+        experts, hidden = geometry.num_experts, geometry.hidden_size
+        local = layer.local_intermediate_size
+        payload = experts * 3 * (hidden // 16) * 64 * bits
+        codes = layer.codes
+        if (
+            codes.device.type != "cpu"
+            or codes.dtype != torch.uint8
+            or codes.ndim != 2
+            or codes.shape[0] != layer.slot_count
+            or codes.shape[1] &lt; payload
+            or codes.stride(1) != 1
+        ):
+            raise ValueError(
+                "EXL3 codes must be CPU uint8 slot rows containing every expert"
+            )
+        if bool(torch.any(codes[:, payload:] != 0)):
+            raise ValueError("EXL3 codes row padding must be zero")
+        if layer.rotations.shape != (layer.slot_count, experts, 3, 32):
+            raise ValueError("EXL3 rotations must have shape [slots,experts,3,32]")
+        for name in ("rotations", "gate_suh", "up_suh", "down_svh"):
+            tensor = getattr(layer, name)
+            if tensor.dtype != torch.float16 or tensor.device.type != "cpu":
+                raise ValueError(f"EXL3 {name} must be an FP16 CPU tensor")
+        per_expert = manifest.hadamard.per_expert_input_rotations
+        side_shape = (experts, hidden) if per_expert else (hidden,)
+        if any(
+            getattr(layer, name).shape != side_shape
+            for name in ("gate_suh", "up_suh", "down_svh")
+        ):
+            raise ValueError(f"EXL3 hidden-axis tables must have shape {side_shape}")
+        gate, up = layer.gate_suh, layer.up_suh
+        expert_transform: dict[str, object] = {"kind": "none"}
+        if manifest.hadamard.intermediate_hadamard:
+            half = geometry.num_slots // 2
+            if layer.first_slot &lt; half &lt; layer.first_slot + layer.slot_count:
+&gt;               raise ValueError(
+                    "EXL3 transformed extent cannot cross the FC1 side-table boundary"
+                )
+E               ValueError: EXL3 transformed extent cannot cross the FC1 side-table boundary
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/checkpoints/exl3.py:279: ValueError</failure></testcase></testsuite></testsuites>

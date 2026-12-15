@@ -1,0 +1,28 @@
+== /out/dump/cutlass___call___b12x_libquantcsf_routing_ActiveExperts_object_at__Ptrgmem_Ptrgmem_1_1_CUstream0x0.sm_121a.cubin
+
+Resource usage:
+ Common:
+  GLOBAL:0
+ Function kernel_cutlass_kernel_b12x_libquantcsf_routing_ActiveExperts_object_at__tensorptri64_gmem_o_1_tensorptri32_gmem_o_1___0:
+  REG:20 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:936 TEXTURE:0 SURFACE:0 SAMPLER:0
+== /out/dump/cutlass___call___b12x_libquantnvfp4_csf_Pair_object_at__Ptrgmem_Ptrgmem_Ptrgmem_Ptrgmem_Ptrgmem_Ptrgmem_Ptrgmem_Ptrgmem_Ptrgmem_Ptrgmem_Ptrgmem_1_1_1_1_0_Ptrgmem_Ptrgmem_0_CUstream.sm_121a.cubin
+
+Resource usage:
+ Common:
+  GLOBAL:0
+ Function kernel_cutlass_kernel_b12x_libquantnvfp4_csf_Pair_object_at__ptri8_gmem_align16_ptri8_gmem_align16_ptri8_gmem_align16_ptri8_gmem_align16_tensorptri64_gmem_o_1____tensorptri32_gmem_o_1_ten_0:
+  REG:36 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:988 TEXTURE:0 SURFACE:0 SAMPLER:0
+== /out/dump/cutlass___call___b12xmoe_sharedkernelsw4a16kernelW4A16FusedMoeKernel_object_at__Ptrgmem_Ptrgmem_Ptrgmem_Ptrgmem_Ptrgmem___FakeTensorBFloat165121_FakeTensorBFloat162561_FakeTensorBF.sm_121a.cubin
+
+Resource usage:
+ Common:
+  GLOBAL:0
+ Function kernel_cutlass_kernel_b12xmoe_sharedkernelsw4a16kernelW4A16FusedMoeKernel_object_at__tensorptrbf16gmemalign16oi641_tensorptrbf16gmemalign16oi641_tensorptrbf16gmemalign16oi641_tensorptri32_0:
+  REG:132 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1116 TEXTURE:0 SURFACE:0 SAMPLER:0
+== /out/dump/cutlass___call___b12xmoe_sharedkernelsw4a16kernelW4A16TopKSumKernel_object_at__Ptrgmem_Ptrgmem_Ptrgmem_Ptrgmem_Ptrgmem_Ptrgmem___1_CUstream0x0.sm_121a.cubin
+
+Resource usage:
+ Common:
+  GLOBAL:0
+ Function kernel_cutlass_kernel_b12xmoe_sharedkernelsw4a16kernelW4A16TopKSumKernel_object_at__tensorptrbf16gmemalign16o1_tensorptrbf16gmemalign16o1_tensorptrf32gmemo1_tensorptri32gmemo1_tensorptri3_0:
+  REG:18 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:972 TEXTURE:0 SURFACE:0 SAMPLER:0

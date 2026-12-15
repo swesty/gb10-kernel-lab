@@ -1,0 +1,416 @@
+flashinfer v0.7.7 @ 7ac8e6a8; tests: tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+.....                                                                    [100%]
+=============================== warnings summary ===============================
+tests/conftest.py:32
+  /tmp/src/tests/conftest.py:32: DSLDeprecationWarning: tcgen05.OperandMajorMode is deprecated, use cute.nvgpu.OperandMajorMode instead
+    from cutlass.cute.nvgpu.tcgen05 import OperandMajorMode
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_gather_grouped_gemm_act_fusion.py:4156
+  /usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_gather_grouped_gemm_act_fusion.py:4156: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell/moe_w4a16_kernel.py:2893
+  /usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell/moe_w4a16_kernel.py:2893: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:29
+  /usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:29: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    a_layout: utils.LayoutEnum,
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:31
+  /usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:31: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    b_layout: utils.LayoutEnum,
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:34
+  /usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:34: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:968
+  /usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:968: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    a_layout: utils.LayoutEnum,
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:970
+  /usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:970: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    b_layout: utils.LayoutEnum,
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_kernel_builder.py:410
+  /usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_kernel_builder.py:410: DSLDeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator.capacity_in_bytes is deprecated; use cutlass.memory.SmemAllocator.capacity_in_bytes instead. It will be removed in a future release.
+    capacity = cutlass.utils.SmemAllocator.capacity_in_bytes() - cls.MBAR_RESERVE
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_epilogue.py:332
+  /usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_epilogue.py:332: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    cutlass.utils.LayoutEnum.COL_MAJOR, out_dtype, tile[0]
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_kernel_builder.py:225
+  /usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_kernel_builder.py:225: DSLDeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator.capacity_in_bytes is deprecated; use cutlass.memory.SmemAllocator.capacity_in_bytes instead. It will be removed in a future release.
+    assert self.smem_bytes <= cutlass.utils.SmemAllocator.capacity_in_bytes()
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_kernel_builder.py:259
+  /usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_kernel_builder.py:259: DSLDeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator.capacity_in_bytes is deprecated; use cutlass.memory.SmemAllocator.capacity_in_bytes instead. It will be removed in a future release.
+    > cutlass.utils.SmemAllocator.capacity_in_bytes()
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/kernel_moe_mxfp8_mxfp4_fc2_finalize.py:68
+  /usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/kernel_moe_mxfp8_mxfp4_fc2_finalize.py:68: DSLDeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator.capacity_in_bytes is deprecated; use cutlass.memory.SmemAllocator.capacity_in_bytes instead. It will be removed in a future release.
+    cutlass.utils.SmemAllocator.capacity_in_bytes() - Sm12xGemmConfig.MBAR_RESERVE
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_epilogue.py:376
+  /usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_epilogue.py:376: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    cutlass.utils.LayoutEnum.COL_MAJOR, out_dtype, tile[0]
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:447
+  /usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:447: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    epi_layout: utils.LayoutEnum,
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2690
+  /usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2690: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:120
+  /usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:120: DSLDeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+    _SMEM_CAPACITY_BYTES = cutlass.utils.get_smem_capacity_in_bytes("sm_100")
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/grouped_gemm_masked_rubin.py:218
+  /usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/grouped_gemm_masked_rubin.py:218: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95
+  /usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95: DSLDeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6
+  /usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6: DSLDeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/delta_rule_dsl/delta_rule_sm120.py:9
+  /usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/delta_rule_dsl/delta_rule_sm120.py:9: DSLDeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55
+  /usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55: DSLDeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/cute_dsl/availability.py:136
+  /usr/local/lib/python3.12/dist-packages/flashinfer/cute_dsl/availability.py:136: DSLDeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+    from cutlass.base_dsl.arch import Arch
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:10969: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    a_fake = make_ptr(cutlass_dtype, 16, cute.AddressSpace.gmem, assumed_align=16)
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:10973: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:10984: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    weight_cutlass_dtype, 16, cute.AddressSpace.gmem, assumed_align=16
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:10987: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    weight_cutlass_dtype, 16, cute.AddressSpace.gmem, assumed_align=16
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11011: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    pair_metadata_cutlass_dtype, 16, cute.AddressSpace.gmem, assumed_align=16
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11014: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    pair_metadata_cutlass_dtype, 16, cute.AddressSpace.gmem, assumed_align=16
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11017: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cutlass.Float32, 16, cute.AddressSpace.gmem, assumed_align=16
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11020: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cutlass.Float32, 16, cute.AddressSpace.gmem, assumed_align=16
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11042: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    topk_fake = make_ptr(cutlass.Float32, 4, cute.AddressSpace.gmem, assumed_align=4)
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11069: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cutlass.Float16, 16, cute.AddressSpace.gmem, assumed_align=16
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11072: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cutlass.Float16, 16, cute.AddressSpace.gmem, assumed_align=16
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11075: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cutlass.Float16, 16, cute.AddressSpace.gmem, assumed_align=16
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11078: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cutlass.Int32, 4, cute.AddressSpace.gmem, assumed_align=4
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11081: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cutlass.Uint8, 16, cute.AddressSpace.gmem, assumed_align=16
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11907: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11913: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11919: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11925: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11931: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11942: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11948: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11954: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11960: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11971: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11980: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11986: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11992: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11998: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:12004: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:12010: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11331: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    fc2_fake = make_ptr(cutlass_dtype, 16, cute.AddressSpace.gmem, assumed_align=16)
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11333: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    output_fake = make_ptr(output_dtype, 16, cute.AddressSpace.gmem, assumed_align=16)
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11335: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cutlass.Float32, 4, cute.AddressSpace.gmem, assumed_align=4
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11341: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11345: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cutlass.Int32, 4, cute.AddressSpace.gmem, assumed_align=4
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11347: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    svh_fake = make_ptr(cutlass.Float16, 16, cute.AddressSpace.gmem, assumed_align=16)
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:12483: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:12491: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:12497: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:12503: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:12509: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:12515: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:7718: DSLDeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator is deprecated; use cutlass.memory.SmemAllocator instead. It will be removed in a future release.
+    smem = cutlass.utils.SmemAllocator()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 212 warnings in 6.21s

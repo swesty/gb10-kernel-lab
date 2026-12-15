@@ -1,0 +1,2597 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="9" skipped="0" tests="66" time="21.638" timestamp="2026-12-14T22:15:59.776757+00:00" hostname="8a331a14f37b"><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[64-a4-1-False]" time="0.967" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[64-a4-1-True]" time="0.134" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[64-a4-17-False]" time="0.170" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[64-a4-17-True]" time="0.168" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[64-a4-33-False]" time="0.202" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[64-a4-33-True]" time="0.202" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[64-a16-1-False]" time="0.194" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[64-a16-1-True]" time="0.163" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[64-a16-17-False]" time="0.277"><failure message="RuntimeError: nvfp4-scale-storage-1 failed to prepare with configuration MoeDecodeConfig(backend='w4a16', route_planner='internal', max_active_clusters=None, dynamic_tile_m=None, dynamic_route_mode=None, w4a16_route_mode='packed', nvfp4_share_input=False, nvfp4_materialize_intermediate=False, nvfp4_inline_scales=False, w4a16_tile_config=None, w4a16_block_size_m=None, w4a16_pipeline_stages=None) (default): &#10;#x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) &#10; &#10;&#10;#x1B[0m&#10;[+12 more lines; full report in element text]">&gt;       run=lambda: state.run(binding), output=output, owners=(scratch, binding)
+                    ^^^^^^^^^^^^^^^^^^
+    )
+
+tests/experimental/b12x/moe/test_nvfp4_csf.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_preparation.py:1077: in run
+    return binding.run()
+           ^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_impl.py:1278: in run
+    return b12x_moe_fp4(binding=self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_impl.py:13613: in b12x_moe_fp4
+    result = run_w4a16_moe(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:14437: in run_w4a16_moe
+    _w4a16_fused_moe_launch_flat(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11903: in _w4a16_fused_moe_launch_flat
+    fused.compiled(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/_lib/compile_plan.py:291: in __call__
+    return self._executable(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/cutlass_dsl/cuda_jit_executor.py:165: in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1795: in __call__
+    return self.run_compiled_program(exe_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1812: in run_compiled_program
+    return self._default_executor.run_compiled_program(exe_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1410: in run_compiled_program
+    raise e
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;cutlass.base_dsl.jit_executor.JitExecutor object at 0xf3be7392caa0&gt;
+exe_args = [267999341182368, 267999308269984, 267999308270112, 267999308270240, 267999308270368, c_void_p(267999308270496), ...]
+
+    def run_compiled_program(self, exe_args: list[Any]) -&gt; int | None:
+        try:
+            packed_args = self._get_invoke_packed_args_func(self, exe_args)
+            self.capi_func(packed_args)
+            if not self._has_cuda_result:
+                return None
+            error_code = self._tls.cuda_result.value
+            if error_code == 0:
+                return error_code
+&gt;           raise cuda_helpers.create_cuda_runtime_error(
+                error_code, cuda_helpers.cudart.cudaError_t
+            )
+E           cutlass.base_dsl.common.DSLCudaRuntimeError: 
+E           #x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) 
+E            
+E           
+E           #x1B[0m
+E             #x1B[94m= note:#x1B[0m error code 720
+E             #x1B[94m= note:#x1B[0m 
+E           - #x1B[1mError name: cudaErrorCooperativeLaunchTooLarge
+E           - Error code: 720
+E           - CUDA_TOOLKIT_PATH: not set
+E           - Target SM ARCH: unknown (unspecified)#x1B[0m
+E           
+E           #x1B[94m📊 GPU Information:#x1B[0m
+E           #x1B[1m- CUDA devices available: 1 (current: &lt;CUdevice 0&gt;)
+E           - Architecture: #x1B[94mBlackwell#x1B[0m (#x1B[92msm_121a#x1B[0m)
+E           - Compatible SM archs: #x1B[92msm_121a#x1B[0m
+E           - Total Memory: #x1B[94m121.69 GB#x1B[0m
+
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1406: DSLCudaRuntimeError
+
+The above exception was the direct cause of the following exception:
+
+tokens = 17, activation_mode = 'a16', raw = False, n = 64, inline_scales = None
+autotune = False, deterministic = True, tile_m = 16, after_plan = None
+
+    @pytest.mark.parametrize("raw", [False, True])
+    @pytest.mark.parametrize("tokens", [1, 17, 33])
+    @pytest.mark.parametrize("activation_mode", ["a4", "a16"])
+    @pytest.mark.parametrize("n", [64, 128, 192, 320])
+    def test_native_expert_output_and_shared_scratch_poisoned_replay(
+        tokens,
+        activation_mode,
+        raw,
+        n,
+        inline_scales=None,
+        autotune=False,
+        deterministic=True,
+        tile_m=16,
+        after_plan=None,
+    ):
+        device = require_b12x()
+        e, h, topk = 8, 256, 2
+        domain = _build_domain(E=e, K=h, n=n, m=tokens, top_k=topk, seed=931)
+        weight_plan = moe.plan_weights(
+            source=moe.PackedSource(format="modelopt_nvfp4", w13_layout="w13"),
+            activation=moe.ActivationSpec(
+                mode=activation_mode,
+                nonlinearity="silu",
+                io_dtype=torch.bfloat16,
+                swiglu_limit=10.0,
+            ),
+            geometry=moe.MoEGeometry(num_experts=e, hidden_size=h, intermediate_size=n),
+        )
+        s13 = domain["w13_sfb"].view(torch.float8_e4m3fn).view(e, 2 * n, h // 16)
+        s2 = domain["w2_sfb"].view(torch.float8_e4m3fn).view(e, h, n // 16)
+        one = torch.ones(e, device=device)
+        packed = moe.PackedWeights(
+            w13=domain["w13_packed"],
+            w2=domain["w2_packed"],
+            w13_block_scales=s13,
+            w2_block_scales=s2,
+            w13_global_scales=one,
+            w2_global_scales=one,
+            input_scale=one,
+            intermediate_scale=one,
+            immutable_input_scales=True,
+        )
+        buffers = (torch.empty_like(s13), torch.empty_like(s2))
+        compressed = moe.Nvfp4CsfWeights(
+            packed=replace(
+                packed,
+                w13=packed.w13.clone(),
+                w2=packed.w2.clone(),
+                w13_block_scales=buffers[0],
+                w2_block_scales=buffers[1],
+            ),
+            w13_scales=compress_fixture(s13, 2 * n, h // 16, raw=raw),
+            w2_scales=compress_fixture(s2, h, n // 16, raw=raw),
+        )
+        experts = [
+            moe.prepare_weights(plan=weight_plan, weights=w) for w in (packed, compressed)
+        ]
+        # W4A16 reads compressed scales per pipeline stage up to a token limit;
+        # larger calls expand the routed experts from the same storage first.
+        from b12x.moe.fused_moe._impl import W4A16_CSF_STAGE_MAX_TOKENS
+    
+        stage_scales = activation_mode == "a16" and tokens &lt;= W4A16_CSF_STAGE_MAX_TOKENS
+        if activation_mode == "a16":
+            assert experts[1].plan._impl.w4a16_scale_format == "e4m3_k16_csf"
+            assert experts[1]._impl.w4a16_expanded is not None
+        from b12x.moe.fused_moe._tuning import MoeDecodeConfig
+    
+        override = (
+            None
+            if inline_scales is None
+            else MoeDecodeConfig(
+                backend="dynamic",
+                route_planner="internal",
+                max_active_clusters=None,
+                dynamic_tile_m=tile_m,
+                dynamic_route_mode="grouped",
+                nvfp4_inline_scales=inline_scales,
+            )
+        )
+        plans = [
+            moe.plan_execution(
+                experts=owner,
+                capacity=moe.ExecutionCapacity(max_tokens=tokens, top_k=topk),
+                invocation={"fast_math": False},
+                routing=moe.RoutingSpec(deterministic_output=deterministic),
+                override=override
+                if i == 1
+                else (replace(override, nvfp4_inline_scales=False) if override else None),
+            )
+            for i, owner in enumerate(experts)
+        ]
+        if after_plan is not None:
+            after_plan()
+        source, ids, probabilities = domain["x"], domain["topk_ids"], domain["topk_weights"]
+    
+        def prepare(state):
+            scratch = tuple(
+                torch.empty(s.shape, dtype=s.dtype, device=device)
+                for s in state.scratch.scratch_specs()
+            )
+            output = torch.empty_like(source)
+            binding = state.bind(
+                a=source,
+                topk_ids=ids,
+                topk_weights=probabilities,
+                output=output,
+                scratch=scratch,
+                input_scales_static=True,
+            )
+            return PreparedCall(
+                run=lambda: state.run(binding), output=output, owners=(scratch, binding)
+            )
+    
+        with PreparationSession(
+            device=device, autotune=autotune, compile_workers=0
+        ) as session:
+&gt;           session.prepare(
+                tuple(
+                    p.request(name=f"nvfp4-scale-storage-{i}", prepare_call=prepare)
+                    for i, p in enumerate(plans)
+                )
+            )
+
+tests/experimental/b12x/moe/test_nvfp4_csf.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:538: in prepare
+    state = job.advance(**authorization)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:940: in advance
+    return self._advance(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:1051: in _advance
+    signal = self._steps.send(send_value)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:2184: in _run
+    yield from self._install_obligation(obligation, selections)
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:1976: in _install_obligation
+    state, call, guard, retained = self._instantiate(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;b12x.preparation.session.PreparationJob object at 0xf3be75842840&gt;
+request = PreparationRequest(name='nvfp4-scale-storage-1', plan=Plan(contract=TuningContract(component_id='moe.decode', query_sc...locals&gt;.prepare at 0xf3be98c7a520&gt;, benchmark_call=None, dependencies=(), collective=None, retain_benchmark_call=False)
+selection = Selection(component_id='moe.decode', query=FrozenMapping(_items=(('activation', 'silu'), ('apply_router_weight_on_inpu...False, w4a16_tile_config=None, w4a16_block_size_m=None, w4a16_pipeline_stages=None), source='default', assignment=None)
+factory = &lt;function test_native_expert_output_and_shared_scratch_poisoned_replay.&lt;locals&gt;.prepare at 0xf3be98c7a520&gt;
+expected = set(), synchronize = True, compile_directly = True
+reject_unlaunchable = False
+
+    def _instantiate(
+        self,
+        request,
+        selection,
+        factory,
+        expected,
+        *,
+        synchronize=True,
+        compile_directly=False,
+        reject_unlaunchable=False,
+    ):
+        import torch
+    
+        from ._measurement import no_compilation
+    
+        compilation = nullcontext() if compile_directly else no_compilation()
+        with (
+            _plan_scope(request.plan),
+            self.session._gpu_scope(),
+            compilation,
+            retain_compiled_programs() as retained,
+            observe_programs() as used,
+        ):
+            # Prepared resources outlive the caller's profiling scope and must
+            # remain mutable during later serving warmup and graph replay.
+            try:
+                with torch.inference_mode(False), torch.no_grad():
+                    with self._timing.span("materialize"):
+                        state = request.plan._materialize(
+                            selection, self.session.device
+                        )
+                    with self._timing.span("bind"):
+                        call = factory(state)
+                    guard = _CallGuard(call)
+                    self._temporaries.append(guard.finish)
+                rejected = None
+                try:
+                    with self._timing.span("prime"):
+                        _prime(call)
+                except Exception as error:
+                    if not reject_unlaunchable or not _cooperative_launch_rejected(
+                        error
+                    ):
+                        raise
+                    rejected = error
+                if rejected is not None:
+                    # Drain preceding launches before restoring scratch. Cleanup
+                    # runs outside the handler so its failures remain fatal.
+                    self.session._synchronize()
+                    guard.finish()
+                    self._temporaries.remove(guard.finish)
+                    raise _CandidateLaunchRejected(
+                        "CUDA_ERROR_COOPERATIVE_LAUNCH_TOO_LARGE (720)"
+                    ) from rejected
+                if synchronize:
+                    self.session._synchronize()
+            except _CandidateLaunchRejected:
+                raise
+            except Exception as error:
+                message = (
+                    f"{request.name} failed to prepare with configuration "
+                    f"{selection.config!r} ({selection.source}): {error}"
+                )
+                try:
+                    wrapped = type(error)(message)
+                except Exception:
+                    wrapped = RuntimeError(message)
+&gt;               raise wrapped from error
+E               RuntimeError: nvfp4-scale-storage-1 failed to prepare with configuration MoeDecodeConfig(backend='w4a16', route_planner='internal', max_active_clusters=None, dynamic_tile_m=None, dynamic_route_mode=None, w4a16_route_mode='packed', nvfp4_share_input=False, nvfp4_materialize_intermediate=False, nvfp4_inline_scales=False, w4a16_tile_config=None, w4a16_block_size_m=None, w4a16_pipeline_stages=None) (default): 
+E               #x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) 
+E                
+E               
+E               #x1B[0m
+E                 #x1B[94m= note:#x1B[0m error code 720
+E                 #x1B[94m= note:#x1B[0m 
+E               - #x1B[1mError name: cudaErrorCooperativeLaunchTooLarge
+E               - Error code: 720
+E               - CUDA_TOOLKIT_PATH: not set
+E               - Target SM ARCH: unknown (unspecified)#x1B[0m
+E               
+E               #x1B[94m📊 GPU Information:#x1B[0m
+E               #x1B[1m- CUDA devices available: 1 (current: &lt;CUdevice 0&gt;)
+E               - Architecture: #x1B[94mBlackwell#x1B[0m (#x1B[92msm_121a#x1B[0m)
+E               - Compatible SM archs: #x1B[92msm_121a#x1B[0m
+E               - Total Memory: #x1B[94m121.69 GB#x1B[0m
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:1529: RuntimeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[64-a16-17-True]" time="0.265"><failure message="RuntimeError: nvfp4-scale-storage-1 failed to prepare with configuration MoeDecodeConfig(backend='w4a16', route_planner='internal', max_active_clusters=None, dynamic_tile_m=None, dynamic_route_mode=None, w4a16_route_mode='packed', nvfp4_share_input=False, nvfp4_materialize_intermediate=False, nvfp4_inline_scales=False, w4a16_tile_config=None, w4a16_block_size_m=None, w4a16_pipeline_stages=None) (default): &#10;#x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) &#10; &#10;&#10;#x1B[0m&#10;[+12 more lines; full report in element text]">&gt;       run=lambda: state.run(binding), output=output, owners=(scratch, binding)
+                    ^^^^^^^^^^^^^^^^^^
+    )
+
+tests/experimental/b12x/moe/test_nvfp4_csf.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_preparation.py:1077: in run
+    return binding.run()
+           ^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_impl.py:1278: in run
+    return b12x_moe_fp4(binding=self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_impl.py:13613: in b12x_moe_fp4
+    result = run_w4a16_moe(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:14437: in run_w4a16_moe
+    _w4a16_fused_moe_launch_flat(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11903: in _w4a16_fused_moe_launch_flat
+    fused.compiled(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/_lib/compile_plan.py:291: in __call__
+    return self._executable(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/cutlass_dsl/cuda_jit_executor.py:165: in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1794: in __call__
+    return executor.run_compiled_program(exe_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1410: in run_compiled_program
+    raise e
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;cutlass.base_dsl.jit_executor.JitExecutor object at 0xf3be7392caa0&gt;
+exe_args = [267999304660768, 267999304654496, 267999304657696, 267999304657568, 267999304657440, c_void_p(267999304657056), ...]
+
+    def run_compiled_program(self, exe_args: list[Any]) -&gt; int | None:
+        try:
+            packed_args = self._get_invoke_packed_args_func(self, exe_args)
+            self.capi_func(packed_args)
+            if not self._has_cuda_result:
+                return None
+            error_code = self._tls.cuda_result.value
+            if error_code == 0:
+                return error_code
+&gt;           raise cuda_helpers.create_cuda_runtime_error(
+                error_code, cuda_helpers.cudart.cudaError_t
+            )
+E           cutlass.base_dsl.common.DSLCudaRuntimeError: 
+E           #x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) 
+E            
+E           
+E           #x1B[0m
+E             #x1B[94m= note:#x1B[0m error code 720
+E             #x1B[94m= note:#x1B[0m 
+E           - #x1B[1mError name: cudaErrorCooperativeLaunchTooLarge
+E           - Error code: 720
+E           - CUDA_TOOLKIT_PATH: not set
+E           - Target SM ARCH: unknown (unspecified)#x1B[0m
+E           
+E           #x1B[94m📊 GPU Information:#x1B[0m
+E           #x1B[1m- CUDA devices available: 1 (current: &lt;CUdevice 0&gt;)
+E           - Architecture: #x1B[94mBlackwell#x1B[0m (#x1B[92msm_121a#x1B[0m)
+E           - Compatible SM archs: #x1B[92msm_121a#x1B[0m
+E           - Total Memory: #x1B[94m121.69 GB#x1B[0m
+
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1406: DSLCudaRuntimeError
+
+The above exception was the direct cause of the following exception:
+
+tokens = 17, activation_mode = 'a16', raw = True, n = 64, inline_scales = None
+autotune = False, deterministic = True, tile_m = 16, after_plan = None
+
+    @pytest.mark.parametrize("raw", [False, True])
+    @pytest.mark.parametrize("tokens", [1, 17, 33])
+    @pytest.mark.parametrize("activation_mode", ["a4", "a16"])
+    @pytest.mark.parametrize("n", [64, 128, 192, 320])
+    def test_native_expert_output_and_shared_scratch_poisoned_replay(
+        tokens,
+        activation_mode,
+        raw,
+        n,
+        inline_scales=None,
+        autotune=False,
+        deterministic=True,
+        tile_m=16,
+        after_plan=None,
+    ):
+        device = require_b12x()
+        e, h, topk = 8, 256, 2
+        domain = _build_domain(E=e, K=h, n=n, m=tokens, top_k=topk, seed=931)
+        weight_plan = moe.plan_weights(
+            source=moe.PackedSource(format="modelopt_nvfp4", w13_layout="w13"),
+            activation=moe.ActivationSpec(
+                mode=activation_mode,
+                nonlinearity="silu",
+                io_dtype=torch.bfloat16,
+                swiglu_limit=10.0,
+            ),
+            geometry=moe.MoEGeometry(num_experts=e, hidden_size=h, intermediate_size=n),
+        )
+        s13 = domain["w13_sfb"].view(torch.float8_e4m3fn).view(e, 2 * n, h // 16)
+        s2 = domain["w2_sfb"].view(torch.float8_e4m3fn).view(e, h, n // 16)
+        one = torch.ones(e, device=device)
+        packed = moe.PackedWeights(
+            w13=domain["w13_packed"],
+            w2=domain["w2_packed"],
+            w13_block_scales=s13,
+            w2_block_scales=s2,
+            w13_global_scales=one,
+            w2_global_scales=one,
+            input_scale=one,
+            intermediate_scale=one,
+            immutable_input_scales=True,
+        )
+        buffers = (torch.empty_like(s13), torch.empty_like(s2))
+        compressed = moe.Nvfp4CsfWeights(
+            packed=replace(
+                packed,
+                w13=packed.w13.clone(),
+                w2=packed.w2.clone(),
+                w13_block_scales=buffers[0],
+                w2_block_scales=buffers[1],
+            ),
+            w13_scales=compress_fixture(s13, 2 * n, h // 16, raw=raw),
+            w2_scales=compress_fixture(s2, h, n // 16, raw=raw),
+        )
+        experts = [
+            moe.prepare_weights(plan=weight_plan, weights=w) for w in (packed, compressed)
+        ]
+        # W4A16 reads compressed scales per pipeline stage up to a token limit;
+        # larger calls expand the routed experts from the same storage first.
+        from b12x.moe.fused_moe._impl import W4A16_CSF_STAGE_MAX_TOKENS
+    
+        stage_scales = activation_mode == "a16" and tokens &lt;= W4A16_CSF_STAGE_MAX_TOKENS
+        if activation_mode == "a16":
+            assert experts[1].plan._impl.w4a16_scale_format == "e4m3_k16_csf"
+            assert experts[1]._impl.w4a16_expanded is not None
+        from b12x.moe.fused_moe._tuning import MoeDecodeConfig
+    
+        override = (
+            None
+            if inline_scales is None
+            else MoeDecodeConfig(
+                backend="dynamic",
+                route_planner="internal",
+                max_active_clusters=None,
+                dynamic_tile_m=tile_m,
+                dynamic_route_mode="grouped",
+                nvfp4_inline_scales=inline_scales,
+            )
+        )
+        plans = [
+            moe.plan_execution(
+                experts=owner,
+                capacity=moe.ExecutionCapacity(max_tokens=tokens, top_k=topk),
+                invocation={"fast_math": False},
+                routing=moe.RoutingSpec(deterministic_output=deterministic),
+                override=override
+                if i == 1
+                else (replace(override, nvfp4_inline_scales=False) if override else None),
+            )
+            for i, owner in enumerate(experts)
+        ]
+        if after_plan is not None:
+            after_plan()
+        source, ids, probabilities = domain["x"], domain["topk_ids"], domain["topk_weights"]
+    
+        def prepare(state):
+            scratch = tuple(
+                torch.empty(s.shape, dtype=s.dtype, device=device)
+                for s in state.scratch.scratch_specs()
+            )
+            output = torch.empty_like(source)
+            binding = state.bind(
+                a=source,
+                topk_ids=ids,
+                topk_weights=probabilities,
+                output=output,
+                scratch=scratch,
+                input_scales_static=True,
+            )
+            return PreparedCall(
+                run=lambda: state.run(binding), output=output, owners=(scratch, binding)
+            )
+    
+        with PreparationSession(
+            device=device, autotune=autotune, compile_workers=0
+        ) as session:
+&gt;           session.prepare(
+                tuple(
+                    p.request(name=f"nvfp4-scale-storage-{i}", prepare_call=prepare)
+                    for i, p in enumerate(plans)
+                )
+            )
+
+tests/experimental/b12x/moe/test_nvfp4_csf.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:538: in prepare
+    state = job.advance(**authorization)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:940: in advance
+    return self._advance(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:1051: in _advance
+    signal = self._steps.send(send_value)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:2184: in _run
+    yield from self._install_obligation(obligation, selections)
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:1976: in _install_obligation
+    state, call, guard, retained = self._instantiate(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;b12x.preparation.session.PreparationJob object at 0xf3be73826960&gt;
+request = PreparationRequest(name='nvfp4-scale-storage-1', plan=Plan(contract=TuningContract(component_id='moe.decode', query_sc...locals&gt;.prepare at 0xf3be75799620&gt;, benchmark_call=None, dependencies=(), collective=None, retain_benchmark_call=False)
+selection = Selection(component_id='moe.decode', query=FrozenMapping(_items=(('activation', 'silu'), ('apply_router_weight_on_inpu...False, w4a16_tile_config=None, w4a16_block_size_m=None, w4a16_pipeline_stages=None), source='default', assignment=None)
+factory = &lt;function test_native_expert_output_and_shared_scratch_poisoned_replay.&lt;locals&gt;.prepare at 0xf3be75799620&gt;
+expected = set(), synchronize = True, compile_directly = True
+reject_unlaunchable = False
+
+    def _instantiate(
+        self,
+        request,
+        selection,
+        factory,
+        expected,
+        *,
+        synchronize=True,
+        compile_directly=False,
+        reject_unlaunchable=False,
+    ):
+        import torch
+    
+        from ._measurement import no_compilation
+    
+        compilation = nullcontext() if compile_directly else no_compilation()
+        with (
+            _plan_scope(request.plan),
+            self.session._gpu_scope(),
+            compilation,
+            retain_compiled_programs() as retained,
+            observe_programs() as used,
+        ):
+            # Prepared resources outlive the caller's profiling scope and must
+            # remain mutable during later serving warmup and graph replay.
+            try:
+                with torch.inference_mode(False), torch.no_grad():
+                    with self._timing.span("materialize"):
+                        state = request.plan._materialize(
+                            selection, self.session.device
+                        )
+                    with self._timing.span("bind"):
+                        call = factory(state)
+                    guard = _CallGuard(call)
+                    self._temporaries.append(guard.finish)
+                rejected = None
+                try:
+                    with self._timing.span("prime"):
+                        _prime(call)
+                except Exception as error:
+                    if not reject_unlaunchable or not _cooperative_launch_rejected(
+                        error
+                    ):
+                        raise
+                    rejected = error
+                if rejected is not None:
+                    # Drain preceding launches before restoring scratch. Cleanup
+                    # runs outside the handler so its failures remain fatal.
+                    self.session._synchronize()
+                    guard.finish()
+                    self._temporaries.remove(guard.finish)
+                    raise _CandidateLaunchRejected(
+                        "CUDA_ERROR_COOPERATIVE_LAUNCH_TOO_LARGE (720)"
+                    ) from rejected
+                if synchronize:
+                    self.session._synchronize()
+            except _CandidateLaunchRejected:
+                raise
+            except Exception as error:
+                message = (
+                    f"{request.name} failed to prepare with configuration "
+                    f"{selection.config!r} ({selection.source}): {error}"
+                )
+                try:
+                    wrapped = type(error)(message)
+                except Exception:
+                    wrapped = RuntimeError(message)
+&gt;               raise wrapped from error
+E               RuntimeError: nvfp4-scale-storage-1 failed to prepare with configuration MoeDecodeConfig(backend='w4a16', route_planner='internal', max_active_clusters=None, dynamic_tile_m=None, dynamic_route_mode=None, w4a16_route_mode='packed', nvfp4_share_input=False, nvfp4_materialize_intermediate=False, nvfp4_inline_scales=False, w4a16_tile_config=None, w4a16_block_size_m=None, w4a16_pipeline_stages=None) (default): 
+E               #x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) 
+E                
+E               
+E               #x1B[0m
+E                 #x1B[94m= note:#x1B[0m error code 720
+E                 #x1B[94m= note:#x1B[0m 
+E               - #x1B[1mError name: cudaErrorCooperativeLaunchTooLarge
+E               - Error code: 720
+E               - CUDA_TOOLKIT_PATH: not set
+E               - Target SM ARCH: unknown (unspecified)#x1B[0m
+E               
+E               #x1B[94m📊 GPU Information:#x1B[0m
+E               #x1B[1m- CUDA devices available: 1 (current: &lt;CUdevice 0&gt;)
+E               - Architecture: #x1B[94mBlackwell#x1B[0m (#x1B[92msm_121a#x1B[0m)
+E               - Compatible SM archs: #x1B[92msm_121a#x1B[0m
+E               - Total Memory: #x1B[94m121.69 GB#x1B[0m
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:1529: RuntimeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[64-a16-33-False]" time="0.219" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[64-a16-33-True]" time="0.219" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[128-a4-1-False]" time="0.139" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[128-a4-1-True]" time="0.137" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[128-a4-17-False]" time="0.170" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[128-a4-17-True]" time="0.172" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[128-a4-33-False]" time="0.206" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[128-a4-33-True]" time="0.207" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[128-a16-1-False]" time="0.166" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[128-a16-1-True]" time="0.167" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[128-a16-17-False]" time="0.284"><failure message="RuntimeError: nvfp4-scale-storage-1 failed to prepare with configuration MoeDecodeConfig(backend='w4a16', route_planner='internal', max_active_clusters=None, dynamic_tile_m=None, dynamic_route_mode=None, w4a16_route_mode='packed', nvfp4_share_input=False, nvfp4_materialize_intermediate=False, nvfp4_inline_scales=False, w4a16_tile_config=None, w4a16_block_size_m=None, w4a16_pipeline_stages=None) (default): &#10;#x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) &#10; &#10;&#10;#x1B[0m&#10;[+12 more lines; full report in element text]">&gt;       run=lambda: state.run(binding), output=output, owners=(scratch, binding)
+                    ^^^^^^^^^^^^^^^^^^
+    )
+
+tests/experimental/b12x/moe/test_nvfp4_csf.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_preparation.py:1077: in run
+    return binding.run()
+           ^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_impl.py:1278: in run
+    return b12x_moe_fp4(binding=self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_impl.py:13613: in b12x_moe_fp4
+    result = run_w4a16_moe(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:14437: in run_w4a16_moe
+    _w4a16_fused_moe_launch_flat(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11903: in _w4a16_fused_moe_launch_flat
+    fused.compiled(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/_lib/compile_plan.py:291: in __call__
+    return self._executable(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/cutlass_dsl/cuda_jit_executor.py:165: in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1795: in __call__
+    return self.run_compiled_program(exe_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1812: in run_compiled_program
+    return self._default_executor.run_compiled_program(exe_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1410: in run_compiled_program
+    raise e
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;cutlass.base_dsl.jit_executor.JitExecutor object at 0xf3be733ba8a0&gt;
+exe_args = [267999302646560, 267999302715296, 267999302715424, 267999302715552, 267999302715680, c_void_p(267999302715808), ...]
+
+    def run_compiled_program(self, exe_args: list[Any]) -&gt; int | None:
+        try:
+            packed_args = self._get_invoke_packed_args_func(self, exe_args)
+            self.capi_func(packed_args)
+            if not self._has_cuda_result:
+                return None
+            error_code = self._tls.cuda_result.value
+            if error_code == 0:
+                return error_code
+&gt;           raise cuda_helpers.create_cuda_runtime_error(
+                error_code, cuda_helpers.cudart.cudaError_t
+            )
+E           cutlass.base_dsl.common.DSLCudaRuntimeError: 
+E           #x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) 
+E            
+E           
+E           #x1B[0m
+E             #x1B[94m= note:#x1B[0m error code 720
+E             #x1B[94m= note:#x1B[0m 
+E           - #x1B[1mError name: cudaErrorCooperativeLaunchTooLarge
+E           - Error code: 720
+E           - CUDA_TOOLKIT_PATH: not set
+E           - Target SM ARCH: unknown (unspecified)#x1B[0m
+E           
+E           #x1B[94m📊 GPU Information:#x1B[0m
+E           #x1B[1m- CUDA devices available: 1 (current: &lt;CUdevice 0&gt;)
+E           - Architecture: #x1B[94mBlackwell#x1B[0m (#x1B[92msm_121a#x1B[0m)
+E           - Compatible SM archs: #x1B[92msm_121a#x1B[0m
+E           - Total Memory: #x1B[94m121.69 GB#x1B[0m
+
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1406: DSLCudaRuntimeError
+
+The above exception was the direct cause of the following exception:
+
+tokens = 17, activation_mode = 'a16', raw = False, n = 128, inline_scales = None
+autotune = False, deterministic = True, tile_m = 16, after_plan = None
+
+    @pytest.mark.parametrize("raw", [False, True])
+    @pytest.mark.parametrize("tokens", [1, 17, 33])
+    @pytest.mark.parametrize("activation_mode", ["a4", "a16"])
+    @pytest.mark.parametrize("n", [64, 128, 192, 320])
+    def test_native_expert_output_and_shared_scratch_poisoned_replay(
+        tokens,
+        activation_mode,
+        raw,
+        n,
+        inline_scales=None,
+        autotune=False,
+        deterministic=True,
+        tile_m=16,
+        after_plan=None,
+    ):
+        device = require_b12x()
+        e, h, topk = 8, 256, 2
+        domain = _build_domain(E=e, K=h, n=n, m=tokens, top_k=topk, seed=931)
+        weight_plan = moe.plan_weights(
+            source=moe.PackedSource(format="modelopt_nvfp4", w13_layout="w13"),
+            activation=moe.ActivationSpec(
+                mode=activation_mode,
+                nonlinearity="silu",
+                io_dtype=torch.bfloat16,
+                swiglu_limit=10.0,
+            ),
+            geometry=moe.MoEGeometry(num_experts=e, hidden_size=h, intermediate_size=n),
+        )
+        s13 = domain["w13_sfb"].view(torch.float8_e4m3fn).view(e, 2 * n, h // 16)
+        s2 = domain["w2_sfb"].view(torch.float8_e4m3fn).view(e, h, n // 16)
+        one = torch.ones(e, device=device)
+        packed = moe.PackedWeights(
+            w13=domain["w13_packed"],
+            w2=domain["w2_packed"],
+            w13_block_scales=s13,
+            w2_block_scales=s2,
+            w13_global_scales=one,
+            w2_global_scales=one,
+            input_scale=one,
+            intermediate_scale=one,
+            immutable_input_scales=True,
+        )
+        buffers = (torch.empty_like(s13), torch.empty_like(s2))
+        compressed = moe.Nvfp4CsfWeights(
+            packed=replace(
+                packed,
+                w13=packed.w13.clone(),
+                w2=packed.w2.clone(),
+                w13_block_scales=buffers[0],
+                w2_block_scales=buffers[1],
+            ),
+            w13_scales=compress_fixture(s13, 2 * n, h // 16, raw=raw),
+            w2_scales=compress_fixture(s2, h, n // 16, raw=raw),
+        )
+        experts = [
+            moe.prepare_weights(plan=weight_plan, weights=w) for w in (packed, compressed)
+        ]
+        # W4A16 reads compressed scales per pipeline stage up to a token limit;
+        # larger calls expand the routed experts from the same storage first.
+        from b12x.moe.fused_moe._impl import W4A16_CSF_STAGE_MAX_TOKENS
+    
+        stage_scales = activation_mode == "a16" and tokens &lt;= W4A16_CSF_STAGE_MAX_TOKENS
+        if activation_mode == "a16":
+            assert experts[1].plan._impl.w4a16_scale_format == "e4m3_k16_csf"
+            assert experts[1]._impl.w4a16_expanded is not None
+        from b12x.moe.fused_moe._tuning import MoeDecodeConfig
+    
+        override = (
+            None
+            if inline_scales is None
+            else MoeDecodeConfig(
+                backend="dynamic",
+                route_planner="internal",
+                max_active_clusters=None,
+                dynamic_tile_m=tile_m,
+                dynamic_route_mode="grouped",
+                nvfp4_inline_scales=inline_scales,
+            )
+        )
+        plans = [
+            moe.plan_execution(
+                experts=owner,
+                capacity=moe.ExecutionCapacity(max_tokens=tokens, top_k=topk),
+                invocation={"fast_math": False},
+                routing=moe.RoutingSpec(deterministic_output=deterministic),
+                override=override
+                if i == 1
+                else (replace(override, nvfp4_inline_scales=False) if override else None),
+            )
+            for i, owner in enumerate(experts)
+        ]
+        if after_plan is not None:
+            after_plan()
+        source, ids, probabilities = domain["x"], domain["topk_ids"], domain["topk_weights"]
+    
+        def prepare(state):
+            scratch = tuple(
+                torch.empty(s.shape, dtype=s.dtype, device=device)
+                for s in state.scratch.scratch_specs()
+            )
+            output = torch.empty_like(source)
+            binding = state.bind(
+                a=source,
+                topk_ids=ids,
+                topk_weights=probabilities,
+                output=output,
+                scratch=scratch,
+                input_scales_static=True,
+            )
+            return PreparedCall(
+                run=lambda: state.run(binding), output=output, owners=(scratch, binding)
+            )
+    
+        with PreparationSession(
+            device=device, autotune=autotune, compile_workers=0
+        ) as session:
+&gt;           session.prepare(
+                tuple(
+                    p.request(name=f"nvfp4-scale-storage-{i}", prepare_call=prepare)
+                    for i, p in enumerate(plans)
+                )
+            )
+
+tests/experimental/b12x/moe/test_nvfp4_csf.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:538: in prepare
+    state = job.advance(**authorization)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:940: in advance
+    return self._advance(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:1051: in _advance
+    signal = self._steps.send(send_value)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:2184: in _run
+    yield from self._install_obligation(obligation, selections)
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:1976: in _install_obligation
+    state, call, guard, retained = self._instantiate(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;b12x.preparation.session.PreparationJob object at 0xf3be73403da0&gt;
+request = PreparationRequest(name='nvfp4-scale-storage-1', plan=Plan(contract=TuningContract(component_id='moe.decode', query_sc...locals&gt;.prepare at 0xf3be7579a2a0&gt;, benchmark_call=None, dependencies=(), collective=None, retain_benchmark_call=False)
+selection = Selection(component_id='moe.decode', query=FrozenMapping(_items=(('activation', 'silu'), ('apply_router_weight_on_inpu...False, w4a16_tile_config=None, w4a16_block_size_m=None, w4a16_pipeline_stages=None), source='default', assignment=None)
+factory = &lt;function test_native_expert_output_and_shared_scratch_poisoned_replay.&lt;locals&gt;.prepare at 0xf3be7579a2a0&gt;
+expected = set(), synchronize = True, compile_directly = True
+reject_unlaunchable = False
+
+    def _instantiate(
+        self,
+        request,
+        selection,
+        factory,
+        expected,
+        *,
+        synchronize=True,
+        compile_directly=False,
+        reject_unlaunchable=False,
+    ):
+        import torch
+    
+        from ._measurement import no_compilation
+    
+        compilation = nullcontext() if compile_directly else no_compilation()
+        with (
+            _plan_scope(request.plan),
+            self.session._gpu_scope(),
+            compilation,
+            retain_compiled_programs() as retained,
+            observe_programs() as used,
+        ):
+            # Prepared resources outlive the caller's profiling scope and must
+            # remain mutable during later serving warmup and graph replay.
+            try:
+                with torch.inference_mode(False), torch.no_grad():
+                    with self._timing.span("materialize"):
+                        state = request.plan._materialize(
+                            selection, self.session.device
+                        )
+                    with self._timing.span("bind"):
+                        call = factory(state)
+                    guard = _CallGuard(call)
+                    self._temporaries.append(guard.finish)
+                rejected = None
+                try:
+                    with self._timing.span("prime"):
+                        _prime(call)
+                except Exception as error:
+                    if not reject_unlaunchable or not _cooperative_launch_rejected(
+                        error
+                    ):
+                        raise
+                    rejected = error
+                if rejected is not None:
+                    # Drain preceding launches before restoring scratch. Cleanup
+                    # runs outside the handler so its failures remain fatal.
+                    self.session._synchronize()
+                    guard.finish()
+                    self._temporaries.remove(guard.finish)
+                    raise _CandidateLaunchRejected(
+                        "CUDA_ERROR_COOPERATIVE_LAUNCH_TOO_LARGE (720)"
+                    ) from rejected
+                if synchronize:
+                    self.session._synchronize()
+            except _CandidateLaunchRejected:
+                raise
+            except Exception as error:
+                message = (
+                    f"{request.name} failed to prepare with configuration "
+                    f"{selection.config!r} ({selection.source}): {error}"
+                )
+                try:
+                    wrapped = type(error)(message)
+                except Exception:
+                    wrapped = RuntimeError(message)
+&gt;               raise wrapped from error
+E               RuntimeError: nvfp4-scale-storage-1 failed to prepare with configuration MoeDecodeConfig(backend='w4a16', route_planner='internal', max_active_clusters=None, dynamic_tile_m=None, dynamic_route_mode=None, w4a16_route_mode='packed', nvfp4_share_input=False, nvfp4_materialize_intermediate=False, nvfp4_inline_scales=False, w4a16_tile_config=None, w4a16_block_size_m=None, w4a16_pipeline_stages=None) (default): 
+E               #x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) 
+E                
+E               
+E               #x1B[0m
+E                 #x1B[94m= note:#x1B[0m error code 720
+E                 #x1B[94m= note:#x1B[0m 
+E               - #x1B[1mError name: cudaErrorCooperativeLaunchTooLarge
+E               - Error code: 720
+E               - CUDA_TOOLKIT_PATH: not set
+E               - Target SM ARCH: unknown (unspecified)#x1B[0m
+E               
+E               #x1B[94m📊 GPU Information:#x1B[0m
+E               #x1B[1m- CUDA devices available: 1 (current: &lt;CUdevice 0&gt;)
+E               - Architecture: #x1B[94mBlackwell#x1B[0m (#x1B[92msm_121a#x1B[0m)
+E               - Compatible SM archs: #x1B[92msm_121a#x1B[0m
+E               - Total Memory: #x1B[94m121.69 GB#x1B[0m
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:1529: RuntimeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[128-a16-17-True]" time="0.282"><failure message="RuntimeError: nvfp4-scale-storage-1 failed to prepare with configuration MoeDecodeConfig(backend='w4a16', route_planner='internal', max_active_clusters=None, dynamic_tile_m=None, dynamic_route_mode=None, w4a16_route_mode='packed', nvfp4_share_input=False, nvfp4_materialize_intermediate=False, nvfp4_inline_scales=False, w4a16_tile_config=None, w4a16_block_size_m=None, w4a16_pipeline_stages=None) (default): &#10;#x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) &#10; &#10;&#10;#x1B[0m&#10;[+12 more lines; full report in element text]">&gt;       run=lambda: state.run(binding), output=output, owners=(scratch, binding)
+                    ^^^^^^^^^^^^^^^^^^
+    )
+
+tests/experimental/b12x/moe/test_nvfp4_csf.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_preparation.py:1077: in run
+    return binding.run()
+           ^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_impl.py:1278: in run
+    return b12x_moe_fp4(binding=self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_impl.py:13613: in b12x_moe_fp4
+    result = run_w4a16_moe(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:14437: in run_w4a16_moe
+    _w4a16_fused_moe_launch_flat(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11903: in _w4a16_fused_moe_launch_flat
+    fused.compiled(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/_lib/compile_plan.py:291: in __call__
+    return self._executable(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/cutlass_dsl/cuda_jit_executor.py:165: in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1794: in __call__
+    return executor.run_compiled_program(exe_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1410: in run_compiled_program
+    raise e
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;cutlass.base_dsl.jit_executor.JitExecutor object at 0xf3be733ba8a0&gt;
+exe_args = [267999294008864, 267999294001824, 267999294004256, 267999294002976, 267999294003232, c_void_p(267999294003104), ...]
+
+    def run_compiled_program(self, exe_args: list[Any]) -&gt; int | None:
+        try:
+            packed_args = self._get_invoke_packed_args_func(self, exe_args)
+            self.capi_func(packed_args)
+            if not self._has_cuda_result:
+                return None
+            error_code = self._tls.cuda_result.value
+            if error_code == 0:
+                return error_code
+&gt;           raise cuda_helpers.create_cuda_runtime_error(
+                error_code, cuda_helpers.cudart.cudaError_t
+            )
+E           cutlass.base_dsl.common.DSLCudaRuntimeError: 
+E           #x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) 
+E            
+E           
+E           #x1B[0m
+E             #x1B[94m= note:#x1B[0m error code 720
+E             #x1B[94m= note:#x1B[0m 
+E           - #x1B[1mError name: cudaErrorCooperativeLaunchTooLarge
+E           - Error code: 720
+E           - CUDA_TOOLKIT_PATH: not set
+E           - Target SM ARCH: unknown (unspecified)#x1B[0m
+E           
+E           #x1B[94m📊 GPU Information:#x1B[0m
+E           #x1B[1m- CUDA devices available: 1 (current: &lt;CUdevice 0&gt;)
+E           - Architecture: #x1B[94mBlackwell#x1B[0m (#x1B[92msm_121a#x1B[0m)
+E           - Compatible SM archs: #x1B[92msm_121a#x1B[0m
+E           - Total Memory: #x1B[94m121.69 GB#x1B[0m
+
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1406: DSLCudaRuntimeError
+
+The above exception was the direct cause of the following exception:
+
+tokens = 17, activation_mode = 'a16', raw = True, n = 128, inline_scales = None
+autotune = False, deterministic = True, tile_m = 16, after_plan = None
+
+    @pytest.mark.parametrize("raw", [False, True])
+    @pytest.mark.parametrize("tokens", [1, 17, 33])
+    @pytest.mark.parametrize("activation_mode", ["a4", "a16"])
+    @pytest.mark.parametrize("n", [64, 128, 192, 320])
+    def test_native_expert_output_and_shared_scratch_poisoned_replay(
+        tokens,
+        activation_mode,
+        raw,
+        n,
+        inline_scales=None,
+        autotune=False,
+        deterministic=True,
+        tile_m=16,
+        after_plan=None,
+    ):
+        device = require_b12x()
+        e, h, topk = 8, 256, 2
+        domain = _build_domain(E=e, K=h, n=n, m=tokens, top_k=topk, seed=931)
+        weight_plan = moe.plan_weights(
+            source=moe.PackedSource(format="modelopt_nvfp4", w13_layout="w13"),
+            activation=moe.ActivationSpec(
+                mode=activation_mode,
+                nonlinearity="silu",
+                io_dtype=torch.bfloat16,
+                swiglu_limit=10.0,
+            ),
+            geometry=moe.MoEGeometry(num_experts=e, hidden_size=h, intermediate_size=n),
+        )
+        s13 = domain["w13_sfb"].view(torch.float8_e4m3fn).view(e, 2 * n, h // 16)
+        s2 = domain["w2_sfb"].view(torch.float8_e4m3fn).view(e, h, n // 16)
+        one = torch.ones(e, device=device)
+        packed = moe.PackedWeights(
+            w13=domain["w13_packed"],
+            w2=domain["w2_packed"],
+            w13_block_scales=s13,
+            w2_block_scales=s2,
+            w13_global_scales=one,
+            w2_global_scales=one,
+            input_scale=one,
+            intermediate_scale=one,
+            immutable_input_scales=True,
+        )
+        buffers = (torch.empty_like(s13), torch.empty_like(s2))
+        compressed = moe.Nvfp4CsfWeights(
+            packed=replace(
+                packed,
+                w13=packed.w13.clone(),
+                w2=packed.w2.clone(),
+                w13_block_scales=buffers[0],
+                w2_block_scales=buffers[1],
+            ),
+            w13_scales=compress_fixture(s13, 2 * n, h // 16, raw=raw),
+            w2_scales=compress_fixture(s2, h, n // 16, raw=raw),
+        )
+        experts = [
+            moe.prepare_weights(plan=weight_plan, weights=w) for w in (packed, compressed)
+        ]
+        # W4A16 reads compressed scales per pipeline stage up to a token limit;
+        # larger calls expand the routed experts from the same storage first.
+        from b12x.moe.fused_moe._impl import W4A16_CSF_STAGE_MAX_TOKENS
+    
+        stage_scales = activation_mode == "a16" and tokens &lt;= W4A16_CSF_STAGE_MAX_TOKENS
+        if activation_mode == "a16":
+            assert experts[1].plan._impl.w4a16_scale_format == "e4m3_k16_csf"
+            assert experts[1]._impl.w4a16_expanded is not None
+        from b12x.moe.fused_moe._tuning import MoeDecodeConfig
+    
+        override = (
+            None
+            if inline_scales is None
+            else MoeDecodeConfig(
+                backend="dynamic",
+                route_planner="internal",
+                max_active_clusters=None,
+                dynamic_tile_m=tile_m,
+                dynamic_route_mode="grouped",
+                nvfp4_inline_scales=inline_scales,
+            )
+        )
+        plans = [
+            moe.plan_execution(
+                experts=owner,
+                capacity=moe.ExecutionCapacity(max_tokens=tokens, top_k=topk),
+                invocation={"fast_math": False},
+                routing=moe.RoutingSpec(deterministic_output=deterministic),
+                override=override
+                if i == 1
+                else (replace(override, nvfp4_inline_scales=False) if override else None),
+            )
+            for i, owner in enumerate(experts)
+        ]
+        if after_plan is not None:
+            after_plan()
+        source, ids, probabilities = domain["x"], domain["topk_ids"], domain["topk_weights"]
+    
+        def prepare(state):
+            scratch = tuple(
+                torch.empty(s.shape, dtype=s.dtype, device=device)
+                for s in state.scratch.scratch_specs()
+            )
+            output = torch.empty_like(source)
+            binding = state.bind(
+                a=source,
+                topk_ids=ids,
+                topk_weights=probabilities,
+                output=output,
+                scratch=scratch,
+                input_scales_static=True,
+            )
+            return PreparedCall(
+                run=lambda: state.run(binding), output=output, owners=(scratch, binding)
+            )
+    
+        with PreparationSession(
+            device=device, autotune=autotune, compile_workers=0
+        ) as session:
+&gt;           session.prepare(
+                tuple(
+                    p.request(name=f"nvfp4-scale-storage-{i}", prepare_call=prepare)
+                    for i, p in enumerate(plans)
+                )
+            )
+
+tests/experimental/b12x/moe/test_nvfp4_csf.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:538: in prepare
+    state = job.advance(**authorization)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:940: in advance
+    return self._advance(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:1051: in _advance
+    signal = self._steps.send(send_value)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:2184: in _run
+    yield from self._install_obligation(obligation, selections)
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:1976: in _install_obligation
+    state, call, guard, retained = self._instantiate(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;b12x.preparation.session.PreparationJob object at 0xf3be7334f6b0&gt;
+request = PreparationRequest(name='nvfp4-scale-storage-1', plan=Plan(contract=TuningContract(component_id='moe.decode', query_sc...locals&gt;.prepare at 0xf3be7579a3e0&gt;, benchmark_call=None, dependencies=(), collective=None, retain_benchmark_call=False)
+selection = Selection(component_id='moe.decode', query=FrozenMapping(_items=(('activation', 'silu'), ('apply_router_weight_on_inpu...False, w4a16_tile_config=None, w4a16_block_size_m=None, w4a16_pipeline_stages=None), source='default', assignment=None)
+factory = &lt;function test_native_expert_output_and_shared_scratch_poisoned_replay.&lt;locals&gt;.prepare at 0xf3be7579a3e0&gt;
+expected = set(), synchronize = True, compile_directly = True
+reject_unlaunchable = False
+
+    def _instantiate(
+        self,
+        request,
+        selection,
+        factory,
+        expected,
+        *,
+        synchronize=True,
+        compile_directly=False,
+        reject_unlaunchable=False,
+    ):
+        import torch
+    
+        from ._measurement import no_compilation
+    
+        compilation = nullcontext() if compile_directly else no_compilation()
+        with (
+            _plan_scope(request.plan),
+            self.session._gpu_scope(),
+            compilation,
+            retain_compiled_programs() as retained,
+            observe_programs() as used,
+        ):
+            # Prepared resources outlive the caller's profiling scope and must
+            # remain mutable during later serving warmup and graph replay.
+            try:
+                with torch.inference_mode(False), torch.no_grad():
+                    with self._timing.span("materialize"):
+                        state = request.plan._materialize(
+                            selection, self.session.device
+                        )
+                    with self._timing.span("bind"):
+                        call = factory(state)
+                    guard = _CallGuard(call)
+                    self._temporaries.append(guard.finish)
+                rejected = None
+                try:
+                    with self._timing.span("prime"):
+                        _prime(call)
+                except Exception as error:
+                    if not reject_unlaunchable or not _cooperative_launch_rejected(
+                        error
+                    ):
+                        raise
+                    rejected = error
+                if rejected is not None:
+                    # Drain preceding launches before restoring scratch. Cleanup
+                    # runs outside the handler so its failures remain fatal.
+                    self.session._synchronize()
+                    guard.finish()
+                    self._temporaries.remove(guard.finish)
+                    raise _CandidateLaunchRejected(
+                        "CUDA_ERROR_COOPERATIVE_LAUNCH_TOO_LARGE (720)"
+                    ) from rejected
+                if synchronize:
+                    self.session._synchronize()
+            except _CandidateLaunchRejected:
+                raise
+            except Exception as error:
+                message = (
+                    f"{request.name} failed to prepare with configuration "
+                    f"{selection.config!r} ({selection.source}): {error}"
+                )
+                try:
+                    wrapped = type(error)(message)
+                except Exception:
+                    wrapped = RuntimeError(message)
+&gt;               raise wrapped from error
+E               RuntimeError: nvfp4-scale-storage-1 failed to prepare with configuration MoeDecodeConfig(backend='w4a16', route_planner='internal', max_active_clusters=None, dynamic_tile_m=None, dynamic_route_mode=None, w4a16_route_mode='packed', nvfp4_share_input=False, nvfp4_materialize_intermediate=False, nvfp4_inline_scales=False, w4a16_tile_config=None, w4a16_block_size_m=None, w4a16_pipeline_stages=None) (default): 
+E               #x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) 
+E                
+E               
+E               #x1B[0m
+E                 #x1B[94m= note:#x1B[0m error code 720
+E                 #x1B[94m= note:#x1B[0m 
+E               - #x1B[1mError name: cudaErrorCooperativeLaunchTooLarge
+E               - Error code: 720
+E               - CUDA_TOOLKIT_PATH: not set
+E               - Target SM ARCH: unknown (unspecified)#x1B[0m
+E               
+E               #x1B[94m📊 GPU Information:#x1B[0m
+E               #x1B[1m- CUDA devices available: 1 (current: &lt;CUdevice 0&gt;)
+E               - Architecture: #x1B[94mBlackwell#x1B[0m (#x1B[92msm_121a#x1B[0m)
+E               - Compatible SM archs: #x1B[92msm_121a#x1B[0m
+E               - Total Memory: #x1B[94m121.69 GB#x1B[0m
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:1529: RuntimeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[128-a16-33-False]" time="0.223" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[128-a16-33-True]" time="0.224" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[192-a4-1-False]" time="0.143" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[192-a4-1-True]" time="0.148" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[192-a4-17-False]" time="0.176" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[192-a4-17-True]" time="0.176" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[192-a4-33-False]" time="0.211" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[192-a4-33-True]" time="0.211" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[192-a16-1-False]" time="0.170" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[192-a16-1-True]" time="0.169" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[192-a16-17-False]" time="0.288"><failure message="RuntimeError: nvfp4-scale-storage-1 failed to prepare with configuration MoeDecodeConfig(backend='w4a16', route_planner='internal', max_active_clusters=None, dynamic_tile_m=None, dynamic_route_mode=None, w4a16_route_mode='packed', nvfp4_share_input=False, nvfp4_materialize_intermediate=False, nvfp4_inline_scales=False, w4a16_tile_config=None, w4a16_block_size_m=None, w4a16_pipeline_stages=None) (default): &#10;#x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) &#10; &#10;&#10;#x1B[0m&#10;[+12 more lines; full report in element text]">&gt;       run=lambda: state.run(binding), output=output, owners=(scratch, binding)
+                    ^^^^^^^^^^^^^^^^^^
+    )
+
+tests/experimental/b12x/moe/test_nvfp4_csf.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_preparation.py:1077: in run
+    return binding.run()
+           ^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_impl.py:1278: in run
+    return b12x_moe_fp4(binding=self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_impl.py:13613: in b12x_moe_fp4
+    result = run_w4a16_moe(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:14437: in run_w4a16_moe
+    _w4a16_fused_moe_launch_flat(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11903: in _w4a16_fused_moe_launch_flat
+    fused.compiled(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/_lib/compile_plan.py:291: in __call__
+    return self._executable(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/cutlass_dsl/cuda_jit_executor.py:165: in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1795: in __call__
+    return self.run_compiled_program(exe_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1812: in run_compiled_program
+    return self._default_executor.run_compiled_program(exe_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1410: in run_compiled_program
+    raise e
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;cutlass.base_dsl.jit_executor.JitExecutor object at 0xf3be7073ad80&gt;
+exe_args = [267999346154656, 267999256437408, 267999256437536, 267999256437664, 267999256437792, c_void_p(267999256437920), ...]
+
+    def run_compiled_program(self, exe_args: list[Any]) -&gt; int | None:
+        try:
+            packed_args = self._get_invoke_packed_args_func(self, exe_args)
+            self.capi_func(packed_args)
+            if not self._has_cuda_result:
+                return None
+            error_code = self._tls.cuda_result.value
+            if error_code == 0:
+                return error_code
+&gt;           raise cuda_helpers.create_cuda_runtime_error(
+                error_code, cuda_helpers.cudart.cudaError_t
+            )
+E           cutlass.base_dsl.common.DSLCudaRuntimeError: 
+E           #x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) 
+E            
+E           
+E           #x1B[0m
+E             #x1B[94m= note:#x1B[0m error code 720
+E             #x1B[94m= note:#x1B[0m 
+E           - #x1B[1mError name: cudaErrorCooperativeLaunchTooLarge
+E           - Error code: 720
+E           - CUDA_TOOLKIT_PATH: not set
+E           - Target SM ARCH: unknown (unspecified)#x1B[0m
+E           
+E           #x1B[94m📊 GPU Information:#x1B[0m
+E           #x1B[1m- CUDA devices available: 1 (current: &lt;CUdevice 0&gt;)
+E           - Architecture: #x1B[94mBlackwell#x1B[0m (#x1B[92msm_121a#x1B[0m)
+E           - Compatible SM archs: #x1B[92msm_121a#x1B[0m
+E           - Total Memory: #x1B[94m121.69 GB#x1B[0m
+
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1406: DSLCudaRuntimeError
+
+The above exception was the direct cause of the following exception:
+
+tokens = 17, activation_mode = 'a16', raw = False, n = 192, inline_scales = None
+autotune = False, deterministic = True, tile_m = 16, after_plan = None
+
+    @pytest.mark.parametrize("raw", [False, True])
+    @pytest.mark.parametrize("tokens", [1, 17, 33])
+    @pytest.mark.parametrize("activation_mode", ["a4", "a16"])
+    @pytest.mark.parametrize("n", [64, 128, 192, 320])
+    def test_native_expert_output_and_shared_scratch_poisoned_replay(
+        tokens,
+        activation_mode,
+        raw,
+        n,
+        inline_scales=None,
+        autotune=False,
+        deterministic=True,
+        tile_m=16,
+        after_plan=None,
+    ):
+        device = require_b12x()
+        e, h, topk = 8, 256, 2
+        domain = _build_domain(E=e, K=h, n=n, m=tokens, top_k=topk, seed=931)
+        weight_plan = moe.plan_weights(
+            source=moe.PackedSource(format="modelopt_nvfp4", w13_layout="w13"),
+            activation=moe.ActivationSpec(
+                mode=activation_mode,
+                nonlinearity="silu",
+                io_dtype=torch.bfloat16,
+                swiglu_limit=10.0,
+            ),
+            geometry=moe.MoEGeometry(num_experts=e, hidden_size=h, intermediate_size=n),
+        )
+        s13 = domain["w13_sfb"].view(torch.float8_e4m3fn).view(e, 2 * n, h // 16)
+        s2 = domain["w2_sfb"].view(torch.float8_e4m3fn).view(e, h, n // 16)
+        one = torch.ones(e, device=device)
+        packed = moe.PackedWeights(
+            w13=domain["w13_packed"],
+            w2=domain["w2_packed"],
+            w13_block_scales=s13,
+            w2_block_scales=s2,
+            w13_global_scales=one,
+            w2_global_scales=one,
+            input_scale=one,
+            intermediate_scale=one,
+            immutable_input_scales=True,
+        )
+        buffers = (torch.empty_like(s13), torch.empty_like(s2))
+        compressed = moe.Nvfp4CsfWeights(
+            packed=replace(
+                packed,
+                w13=packed.w13.clone(),
+                w2=packed.w2.clone(),
+                w13_block_scales=buffers[0],
+                w2_block_scales=buffers[1],
+            ),
+            w13_scales=compress_fixture(s13, 2 * n, h // 16, raw=raw),
+            w2_scales=compress_fixture(s2, h, n // 16, raw=raw),
+        )
+        experts = [
+            moe.prepare_weights(plan=weight_plan, weights=w) for w in (packed, compressed)
+        ]
+        # W4A16 reads compressed scales per pipeline stage up to a token limit;
+        # larger calls expand the routed experts from the same storage first.
+        from b12x.moe.fused_moe._impl import W4A16_CSF_STAGE_MAX_TOKENS
+    
+        stage_scales = activation_mode == "a16" and tokens &lt;= W4A16_CSF_STAGE_MAX_TOKENS
+        if activation_mode == "a16":
+            assert experts[1].plan._impl.w4a16_scale_format == "e4m3_k16_csf"
+            assert experts[1]._impl.w4a16_expanded is not None
+        from b12x.moe.fused_moe._tuning import MoeDecodeConfig
+    
+        override = (
+            None
+            if inline_scales is None
+            else MoeDecodeConfig(
+                backend="dynamic",
+                route_planner="internal",
+                max_active_clusters=None,
+                dynamic_tile_m=tile_m,
+                dynamic_route_mode="grouped",
+                nvfp4_inline_scales=inline_scales,
+            )
+        )
+        plans = [
+            moe.plan_execution(
+                experts=owner,
+                capacity=moe.ExecutionCapacity(max_tokens=tokens, top_k=topk),
+                invocation={"fast_math": False},
+                routing=moe.RoutingSpec(deterministic_output=deterministic),
+                override=override
+                if i == 1
+                else (replace(override, nvfp4_inline_scales=False) if override else None),
+            )
+            for i, owner in enumerate(experts)
+        ]
+        if after_plan is not None:
+            after_plan()
+        source, ids, probabilities = domain["x"], domain["topk_ids"], domain["topk_weights"]
+    
+        def prepare(state):
+            scratch = tuple(
+                torch.empty(s.shape, dtype=s.dtype, device=device)
+                for s in state.scratch.scratch_specs()
+            )
+            output = torch.empty_like(source)
+            binding = state.bind(
+                a=source,
+                topk_ids=ids,
+                topk_weights=probabilities,
+                output=output,
+                scratch=scratch,
+                input_scales_static=True,
+            )
+            return PreparedCall(
+                run=lambda: state.run(binding), output=output, owners=(scratch, binding)
+            )
+    
+        with PreparationSession(
+            device=device, autotune=autotune, compile_workers=0
+        ) as session:
+&gt;           session.prepare(
+                tuple(
+                    p.request(name=f"nvfp4-scale-storage-{i}", prepare_call=prepare)
+                    for i, p in enumerate(plans)
+                )
+            )
+
+tests/experimental/b12x/moe/test_nvfp4_csf.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:538: in prepare
+    state = job.advance(**authorization)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:940: in advance
+    return self._advance(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:1051: in _advance
+    signal = self._steps.send(send_value)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:2184: in _run
+    yield from self._install_obligation(obligation, selections)
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:1976: in _install_obligation
+    state, call, guard, retained = self._instantiate(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;b12x.preparation.session.PreparationJob object at 0xf3be70799010&gt;
+request = PreparationRequest(name='nvfp4-scale-storage-1', plan=Plan(contract=TuningContract(component_id='moe.decode', query_sc...locals&gt;.prepare at 0xf3be7579ade0&gt;, benchmark_call=None, dependencies=(), collective=None, retain_benchmark_call=False)
+selection = Selection(component_id='moe.decode', query=FrozenMapping(_items=(('activation', 'silu'), ('apply_router_weight_on_inpu...False, w4a16_tile_config=None, w4a16_block_size_m=None, w4a16_pipeline_stages=None), source='default', assignment=None)
+factory = &lt;function test_native_expert_output_and_shared_scratch_poisoned_replay.&lt;locals&gt;.prepare at 0xf3be7579ade0&gt;
+expected = set(), synchronize = True, compile_directly = True
+reject_unlaunchable = False
+
+    def _instantiate(
+        self,
+        request,
+        selection,
+        factory,
+        expected,
+        *,
+        synchronize=True,
+        compile_directly=False,
+        reject_unlaunchable=False,
+    ):
+        import torch
+    
+        from ._measurement import no_compilation
+    
+        compilation = nullcontext() if compile_directly else no_compilation()
+        with (
+            _plan_scope(request.plan),
+            self.session._gpu_scope(),
+            compilation,
+            retain_compiled_programs() as retained,
+            observe_programs() as used,
+        ):
+            # Prepared resources outlive the caller's profiling scope and must
+            # remain mutable during later serving warmup and graph replay.
+            try:
+                with torch.inference_mode(False), torch.no_grad():
+                    with self._timing.span("materialize"):
+                        state = request.plan._materialize(
+                            selection, self.session.device
+                        )
+                    with self._timing.span("bind"):
+                        call = factory(state)
+                    guard = _CallGuard(call)
+                    self._temporaries.append(guard.finish)
+                rejected = None
+                try:
+                    with self._timing.span("prime"):
+                        _prime(call)
+                except Exception as error:
+                    if not reject_unlaunchable or not _cooperative_launch_rejected(
+                        error
+                    ):
+                        raise
+                    rejected = error
+                if rejected is not None:
+                    # Drain preceding launches before restoring scratch. Cleanup
+                    # runs outside the handler so its failures remain fatal.
+                    self.session._synchronize()
+                    guard.finish()
+                    self._temporaries.remove(guard.finish)
+                    raise _CandidateLaunchRejected(
+                        "CUDA_ERROR_COOPERATIVE_LAUNCH_TOO_LARGE (720)"
+                    ) from rejected
+                if synchronize:
+                    self.session._synchronize()
+            except _CandidateLaunchRejected:
+                raise
+            except Exception as error:
+                message = (
+                    f"{request.name} failed to prepare with configuration "
+                    f"{selection.config!r} ({selection.source}): {error}"
+                )
+                try:
+                    wrapped = type(error)(message)
+                except Exception:
+                    wrapped = RuntimeError(message)
+&gt;               raise wrapped from error
+E               RuntimeError: nvfp4-scale-storage-1 failed to prepare with configuration MoeDecodeConfig(backend='w4a16', route_planner='internal', max_active_clusters=None, dynamic_tile_m=None, dynamic_route_mode=None, w4a16_route_mode='packed', nvfp4_share_input=False, nvfp4_materialize_intermediate=False, nvfp4_inline_scales=False, w4a16_tile_config=None, w4a16_block_size_m=None, w4a16_pipeline_stages=None) (default): 
+E               #x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) 
+E                
+E               
+E               #x1B[0m
+E                 #x1B[94m= note:#x1B[0m error code 720
+E                 #x1B[94m= note:#x1B[0m 
+E               - #x1B[1mError name: cudaErrorCooperativeLaunchTooLarge
+E               - Error code: 720
+E               - CUDA_TOOLKIT_PATH: not set
+E               - Target SM ARCH: unknown (unspecified)#x1B[0m
+E               
+E               #x1B[94m📊 GPU Information:#x1B[0m
+E               #x1B[1m- CUDA devices available: 1 (current: &lt;CUdevice 0&gt;)
+E               - Architecture: #x1B[94mBlackwell#x1B[0m (#x1B[92msm_121a#x1B[0m)
+E               - Compatible SM archs: #x1B[92msm_121a#x1B[0m
+E               - Total Memory: #x1B[94m121.69 GB#x1B[0m
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:1529: RuntimeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[192-a16-17-True]" time="0.276"><failure message="RuntimeError: nvfp4-scale-storage-1 failed to prepare with configuration MoeDecodeConfig(backend='w4a16', route_planner='internal', max_active_clusters=None, dynamic_tile_m=None, dynamic_route_mode=None, w4a16_route_mode='packed', nvfp4_share_input=False, nvfp4_materialize_intermediate=False, nvfp4_inline_scales=False, w4a16_tile_config=None, w4a16_block_size_m=None, w4a16_pipeline_stages=None) (default): &#10;#x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) &#10; &#10;&#10;#x1B[0m&#10;[+12 more lines; full report in element text]">&gt;       run=lambda: state.run(binding), output=output, owners=(scratch, binding)
+                    ^^^^^^^^^^^^^^^^^^
+    )
+
+tests/experimental/b12x/moe/test_nvfp4_csf.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_preparation.py:1077: in run
+    return binding.run()
+           ^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_impl.py:1278: in run
+    return b12x_moe_fp4(binding=self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_impl.py:13613: in b12x_moe_fp4
+    result = run_w4a16_moe(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:14437: in run_w4a16_moe
+    _w4a16_fused_moe_launch_flat(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11903: in _w4a16_fused_moe_launch_flat
+    fused.compiled(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/_lib/compile_plan.py:291: in __call__
+    return self._executable(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/cutlass_dsl/cuda_jit_executor.py:165: in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1794: in __call__
+    return executor.run_compiled_program(exe_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1410: in run_compiled_program
+    raise e
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;cutlass.base_dsl.jit_executor.JitExecutor object at 0xf3be7073ad80&gt;
+exe_args = [267999265901088, 267999265908768, 267999265912992, 267999265912864, 267999265912736, c_void_p(267999265912608), ...]
+
+    def run_compiled_program(self, exe_args: list[Any]) -&gt; int | None:
+        try:
+            packed_args = self._get_invoke_packed_args_func(self, exe_args)
+            self.capi_func(packed_args)
+            if not self._has_cuda_result:
+                return None
+            error_code = self._tls.cuda_result.value
+            if error_code == 0:
+                return error_code
+&gt;           raise cuda_helpers.create_cuda_runtime_error(
+                error_code, cuda_helpers.cudart.cudaError_t
+            )
+E           cutlass.base_dsl.common.DSLCudaRuntimeError: 
+E           #x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) 
+E            
+E           
+E           #x1B[0m
+E             #x1B[94m= note:#x1B[0m error code 720
+E             #x1B[94m= note:#x1B[0m 
+E           - #x1B[1mError name: cudaErrorCooperativeLaunchTooLarge
+E           - Error code: 720
+E           - CUDA_TOOLKIT_PATH: not set
+E           - Target SM ARCH: unknown (unspecified)#x1B[0m
+E           
+E           #x1B[94m📊 GPU Information:#x1B[0m
+E           #x1B[1m- CUDA devices available: 1 (current: &lt;CUdevice 0&gt;)
+E           - Architecture: #x1B[94mBlackwell#x1B[0m (#x1B[92msm_121a#x1B[0m)
+E           - Compatible SM archs: #x1B[92msm_121a#x1B[0m
+E           - Total Memory: #x1B[94m121.69 GB#x1B[0m
+
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1406: DSLCudaRuntimeError
+
+The above exception was the direct cause of the following exception:
+
+tokens = 17, activation_mode = 'a16', raw = True, n = 192, inline_scales = None
+autotune = False, deterministic = True, tile_m = 16, after_plan = None
+
+    @pytest.mark.parametrize("raw", [False, True])
+    @pytest.mark.parametrize("tokens", [1, 17, 33])
+    @pytest.mark.parametrize("activation_mode", ["a4", "a16"])
+    @pytest.mark.parametrize("n", [64, 128, 192, 320])
+    def test_native_expert_output_and_shared_scratch_poisoned_replay(
+        tokens,
+        activation_mode,
+        raw,
+        n,
+        inline_scales=None,
+        autotune=False,
+        deterministic=True,
+        tile_m=16,
+        after_plan=None,
+    ):
+        device = require_b12x()
+        e, h, topk = 8, 256, 2
+        domain = _build_domain(E=e, K=h, n=n, m=tokens, top_k=topk, seed=931)
+        weight_plan = moe.plan_weights(
+            source=moe.PackedSource(format="modelopt_nvfp4", w13_layout="w13"),
+            activation=moe.ActivationSpec(
+                mode=activation_mode,
+                nonlinearity="silu",
+                io_dtype=torch.bfloat16,
+                swiglu_limit=10.0,
+            ),
+            geometry=moe.MoEGeometry(num_experts=e, hidden_size=h, intermediate_size=n),
+        )
+        s13 = domain["w13_sfb"].view(torch.float8_e4m3fn).view(e, 2 * n, h // 16)
+        s2 = domain["w2_sfb"].view(torch.float8_e4m3fn).view(e, h, n // 16)
+        one = torch.ones(e, device=device)
+        packed = moe.PackedWeights(
+            w13=domain["w13_packed"],
+            w2=domain["w2_packed"],
+            w13_block_scales=s13,
+            w2_block_scales=s2,
+            w13_global_scales=one,
+            w2_global_scales=one,
+            input_scale=one,
+            intermediate_scale=one,
+            immutable_input_scales=True,
+        )
+        buffers = (torch.empty_like(s13), torch.empty_like(s2))
+        compressed = moe.Nvfp4CsfWeights(
+            packed=replace(
+                packed,
+                w13=packed.w13.clone(),
+                w2=packed.w2.clone(),
+                w13_block_scales=buffers[0],
+                w2_block_scales=buffers[1],
+            ),
+            w13_scales=compress_fixture(s13, 2 * n, h // 16, raw=raw),
+            w2_scales=compress_fixture(s2, h, n // 16, raw=raw),
+        )
+        experts = [
+            moe.prepare_weights(plan=weight_plan, weights=w) for w in (packed, compressed)
+        ]
+        # W4A16 reads compressed scales per pipeline stage up to a token limit;
+        # larger calls expand the routed experts from the same storage first.
+        from b12x.moe.fused_moe._impl import W4A16_CSF_STAGE_MAX_TOKENS
+    
+        stage_scales = activation_mode == "a16" and tokens &lt;= W4A16_CSF_STAGE_MAX_TOKENS
+        if activation_mode == "a16":
+            assert experts[1].plan._impl.w4a16_scale_format == "e4m3_k16_csf"
+            assert experts[1]._impl.w4a16_expanded is not None
+        from b12x.moe.fused_moe._tuning import MoeDecodeConfig
+    
+        override = (
+            None
+            if inline_scales is None
+            else MoeDecodeConfig(
+                backend="dynamic",
+                route_planner="internal",
+                max_active_clusters=None,
+                dynamic_tile_m=tile_m,
+                dynamic_route_mode="grouped",
+                nvfp4_inline_scales=inline_scales,
+            )
+        )
+        plans = [
+            moe.plan_execution(
+                experts=owner,
+                capacity=moe.ExecutionCapacity(max_tokens=tokens, top_k=topk),
+                invocation={"fast_math": False},
+                routing=moe.RoutingSpec(deterministic_output=deterministic),
+                override=override
+                if i == 1
+                else (replace(override, nvfp4_inline_scales=False) if override else None),
+            )
+            for i, owner in enumerate(experts)
+        ]
+        if after_plan is not None:
+            after_plan()
+        source, ids, probabilities = domain["x"], domain["topk_ids"], domain["topk_weights"]
+    
+        def prepare(state):
+            scratch = tuple(
+                torch.empty(s.shape, dtype=s.dtype, device=device)
+                for s in state.scratch.scratch_specs()
+            )
+            output = torch.empty_like(source)
+            binding = state.bind(
+                a=source,
+                topk_ids=ids,
+                topk_weights=probabilities,
+                output=output,
+                scratch=scratch,
+                input_scales_static=True,
+            )
+            return PreparedCall(
+                run=lambda: state.run(binding), output=output, owners=(scratch, binding)
+            )
+    
+        with PreparationSession(
+            device=device, autotune=autotune, compile_workers=0
+        ) as session:
+&gt;           session.prepare(
+                tuple(
+                    p.request(name=f"nvfp4-scale-storage-{i}", prepare_call=prepare)
+                    for i, p in enumerate(plans)
+                )
+            )
+
+tests/experimental/b12x/moe/test_nvfp4_csf.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:538: in prepare
+    state = job.advance(**authorization)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:940: in advance
+    return self._advance(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:1051: in _advance
+    signal = self._steps.send(send_value)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:2184: in _run
+    yield from self._install_obligation(obligation, selections)
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:1976: in _install_obligation
+    state, call, guard, retained = self._instantiate(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;b12x.preparation.session.PreparationJob object at 0xf3be7076ffb0&gt;
+request = PreparationRequest(name='nvfp4-scale-storage-1', plan=Plan(contract=TuningContract(component_id='moe.decode', query_sc...locals&gt;.prepare at 0xf3be757ef380&gt;, benchmark_call=None, dependencies=(), collective=None, retain_benchmark_call=False)
+selection = Selection(component_id='moe.decode', query=FrozenMapping(_items=(('activation', 'silu'), ('apply_router_weight_on_inpu...False, w4a16_tile_config=None, w4a16_block_size_m=None, w4a16_pipeline_stages=None), source='default', assignment=None)
+factory = &lt;function test_native_expert_output_and_shared_scratch_poisoned_replay.&lt;locals&gt;.prepare at 0xf3be757ef380&gt;
+expected = set(), synchronize = True, compile_directly = True
+reject_unlaunchable = False
+
+    def _instantiate(
+        self,
+        request,
+        selection,
+        factory,
+        expected,
+        *,
+        synchronize=True,
+        compile_directly=False,
+        reject_unlaunchable=False,
+    ):
+        import torch
+    
+        from ._measurement import no_compilation
+    
+        compilation = nullcontext() if compile_directly else no_compilation()
+        with (
+            _plan_scope(request.plan),
+            self.session._gpu_scope(),
+            compilation,
+            retain_compiled_programs() as retained,
+            observe_programs() as used,
+        ):
+            # Prepared resources outlive the caller's profiling scope and must
+            # remain mutable during later serving warmup and graph replay.
+            try:
+                with torch.inference_mode(False), torch.no_grad():
+                    with self._timing.span("materialize"):
+                        state = request.plan._materialize(
+                            selection, self.session.device
+                        )
+                    with self._timing.span("bind"):
+                        call = factory(state)
+                    guard = _CallGuard(call)
+                    self._temporaries.append(guard.finish)
+                rejected = None
+                try:
+                    with self._timing.span("prime"):
+                        _prime(call)
+                except Exception as error:
+                    if not reject_unlaunchable or not _cooperative_launch_rejected(
+                        error
+                    ):
+                        raise
+                    rejected = error
+                if rejected is not None:
+                    # Drain preceding launches before restoring scratch. Cleanup
+                    # runs outside the handler so its failures remain fatal.
+                    self.session._synchronize()
+                    guard.finish()
+                    self._temporaries.remove(guard.finish)
+                    raise _CandidateLaunchRejected(
+                        "CUDA_ERROR_COOPERATIVE_LAUNCH_TOO_LARGE (720)"
+                    ) from rejected
+                if synchronize:
+                    self.session._synchronize()
+            except _CandidateLaunchRejected:
+                raise
+            except Exception as error:
+                message = (
+                    f"{request.name} failed to prepare with configuration "
+                    f"{selection.config!r} ({selection.source}): {error}"
+                )
+                try:
+                    wrapped = type(error)(message)
+                except Exception:
+                    wrapped = RuntimeError(message)
+&gt;               raise wrapped from error
+E               RuntimeError: nvfp4-scale-storage-1 failed to prepare with configuration MoeDecodeConfig(backend='w4a16', route_planner='internal', max_active_clusters=None, dynamic_tile_m=None, dynamic_route_mode=None, w4a16_route_mode='packed', nvfp4_share_input=False, nvfp4_materialize_intermediate=False, nvfp4_inline_scales=False, w4a16_tile_config=None, w4a16_block_size_m=None, w4a16_pipeline_stages=None) (default): 
+E               #x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) 
+E                
+E               
+E               #x1B[0m
+E                 #x1B[94m= note:#x1B[0m error code 720
+E                 #x1B[94m= note:#x1B[0m 
+E               - #x1B[1mError name: cudaErrorCooperativeLaunchTooLarge
+E               - Error code: 720
+E               - CUDA_TOOLKIT_PATH: not set
+E               - Target SM ARCH: unknown (unspecified)#x1B[0m
+E               
+E               #x1B[94m📊 GPU Information:#x1B[0m
+E               #x1B[1m- CUDA devices available: 1 (current: &lt;CUdevice 0&gt;)
+E               - Architecture: #x1B[94mBlackwell#x1B[0m (#x1B[92msm_121a#x1B[0m)
+E               - Compatible SM archs: #x1B[92msm_121a#x1B[0m
+E               - Total Memory: #x1B[94m121.69 GB#x1B[0m
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:1529: RuntimeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[192-a16-33-False]" time="0.225" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[192-a16-33-True]" time="0.227" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[320-a4-1-False]" time="0.148" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[320-a4-1-True]" time="0.143" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[320-a4-17-False]" time="0.177" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[320-a4-17-True]" time="0.178" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[320-a4-33-False]" time="0.212" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[320-a4-33-True]" time="0.213" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[320-a16-1-False]" time="0.172" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[320-a16-1-True]" time="0.183" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[320-a16-17-False]" time="0.294"><failure message="RuntimeError: nvfp4-scale-storage-1 failed to prepare with configuration MoeDecodeConfig(backend='w4a16', route_planner='internal', max_active_clusters=None, dynamic_tile_m=None, dynamic_route_mode=None, w4a16_route_mode='packed', nvfp4_share_input=False, nvfp4_materialize_intermediate=False, nvfp4_inline_scales=False, w4a16_tile_config=None, w4a16_block_size_m=None, w4a16_pipeline_stages=None) (default): &#10;#x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) &#10; &#10;&#10;#x1B[0m&#10;[+12 more lines; full report in element text]">&gt;       run=lambda: state.run(binding), output=output, owners=(scratch, binding)
+                    ^^^^^^^^^^^^^^^^^^
+    )
+
+tests/experimental/b12x/moe/test_nvfp4_csf.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_preparation.py:1077: in run
+    return binding.run()
+           ^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_impl.py:1278: in run
+    return b12x_moe_fp4(binding=self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_impl.py:13613: in b12x_moe_fp4
+    result = run_w4a16_moe(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:14437: in run_w4a16_moe
+    _w4a16_fused_moe_launch_flat(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11903: in _w4a16_fused_moe_launch_flat
+    fused.compiled(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/_lib/compile_plan.py:291: in __call__
+    return self._executable(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/cutlass_dsl/cuda_jit_executor.py:165: in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1795: in __call__
+    return self.run_compiled_program(exe_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1812: in run_compiled_program
+    return self._default_executor.run_compiled_program(exe_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1410: in run_compiled_program
+    raise e
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;cutlass.base_dsl.jit_executor.JitExecutor object at 0xf3be70e76570&gt;
+exe_args = [267999263174688, 267999263177504, 267999263177632, 267999263177760, 267999263177888, c_void_p(267999263178016), ...]
+
+    def run_compiled_program(self, exe_args: list[Any]) -&gt; int | None:
+        try:
+            packed_args = self._get_invoke_packed_args_func(self, exe_args)
+            self.capi_func(packed_args)
+            if not self._has_cuda_result:
+                return None
+            error_code = self._tls.cuda_result.value
+            if error_code == 0:
+                return error_code
+&gt;           raise cuda_helpers.create_cuda_runtime_error(
+                error_code, cuda_helpers.cudart.cudaError_t
+            )
+E           cutlass.base_dsl.common.DSLCudaRuntimeError: 
+E           #x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) 
+E            
+E           
+E           #x1B[0m
+E             #x1B[94m= note:#x1B[0m error code 720
+E             #x1B[94m= note:#x1B[0m 
+E           - #x1B[1mError name: cudaErrorCooperativeLaunchTooLarge
+E           - Error code: 720
+E           - CUDA_TOOLKIT_PATH: not set
+E           - Target SM ARCH: unknown (unspecified)#x1B[0m
+E           
+E           #x1B[94m📊 GPU Information:#x1B[0m
+E           #x1B[1m- CUDA devices available: 1 (current: &lt;CUdevice 0&gt;)
+E           - Architecture: #x1B[94mBlackwell#x1B[0m (#x1B[92msm_121a#x1B[0m)
+E           - Compatible SM archs: #x1B[92msm_121a#x1B[0m
+E           - Total Memory: #x1B[94m121.69 GB#x1B[0m
+
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1406: DSLCudaRuntimeError
+
+The above exception was the direct cause of the following exception:
+
+tokens = 17, activation_mode = 'a16', raw = False, n = 320, inline_scales = None
+autotune = False, deterministic = True, tile_m = 16, after_plan = None
+
+    @pytest.mark.parametrize("raw", [False, True])
+    @pytest.mark.parametrize("tokens", [1, 17, 33])
+    @pytest.mark.parametrize("activation_mode", ["a4", "a16"])
+    @pytest.mark.parametrize("n", [64, 128, 192, 320])
+    def test_native_expert_output_and_shared_scratch_poisoned_replay(
+        tokens,
+        activation_mode,
+        raw,
+        n,
+        inline_scales=None,
+        autotune=False,
+        deterministic=True,
+        tile_m=16,
+        after_plan=None,
+    ):
+        device = require_b12x()
+        e, h, topk = 8, 256, 2
+        domain = _build_domain(E=e, K=h, n=n, m=tokens, top_k=topk, seed=931)
+        weight_plan = moe.plan_weights(
+            source=moe.PackedSource(format="modelopt_nvfp4", w13_layout="w13"),
+            activation=moe.ActivationSpec(
+                mode=activation_mode,
+                nonlinearity="silu",
+                io_dtype=torch.bfloat16,
+                swiglu_limit=10.0,
+            ),
+            geometry=moe.MoEGeometry(num_experts=e, hidden_size=h, intermediate_size=n),
+        )
+        s13 = domain["w13_sfb"].view(torch.float8_e4m3fn).view(e, 2 * n, h // 16)
+        s2 = domain["w2_sfb"].view(torch.float8_e4m3fn).view(e, h, n // 16)
+        one = torch.ones(e, device=device)
+        packed = moe.PackedWeights(
+            w13=domain["w13_packed"],
+            w2=domain["w2_packed"],
+            w13_block_scales=s13,
+            w2_block_scales=s2,
+            w13_global_scales=one,
+            w2_global_scales=one,
+            input_scale=one,
+            intermediate_scale=one,
+            immutable_input_scales=True,
+        )
+        buffers = (torch.empty_like(s13), torch.empty_like(s2))
+        compressed = moe.Nvfp4CsfWeights(
+            packed=replace(
+                packed,
+                w13=packed.w13.clone(),
+                w2=packed.w2.clone(),
+                w13_block_scales=buffers[0],
+                w2_block_scales=buffers[1],
+            ),
+            w13_scales=compress_fixture(s13, 2 * n, h // 16, raw=raw),
+            w2_scales=compress_fixture(s2, h, n // 16, raw=raw),
+        )
+        experts = [
+            moe.prepare_weights(plan=weight_plan, weights=w) for w in (packed, compressed)
+        ]
+        # W4A16 reads compressed scales per pipeline stage up to a token limit;
+        # larger calls expand the routed experts from the same storage first.
+        from b12x.moe.fused_moe._impl import W4A16_CSF_STAGE_MAX_TOKENS
+    
+        stage_scales = activation_mode == "a16" and tokens &lt;= W4A16_CSF_STAGE_MAX_TOKENS
+        if activation_mode == "a16":
+            assert experts[1].plan._impl.w4a16_scale_format == "e4m3_k16_csf"
+            assert experts[1]._impl.w4a16_expanded is not None
+        from b12x.moe.fused_moe._tuning import MoeDecodeConfig
+    
+        override = (
+            None
+            if inline_scales is None
+            else MoeDecodeConfig(
+                backend="dynamic",
+                route_planner="internal",
+                max_active_clusters=None,
+                dynamic_tile_m=tile_m,
+                dynamic_route_mode="grouped",
+                nvfp4_inline_scales=inline_scales,
+            )
+        )
+        plans = [
+            moe.plan_execution(
+                experts=owner,
+                capacity=moe.ExecutionCapacity(max_tokens=tokens, top_k=topk),
+                invocation={"fast_math": False},
+                routing=moe.RoutingSpec(deterministic_output=deterministic),
+                override=override
+                if i == 1
+                else (replace(override, nvfp4_inline_scales=False) if override else None),
+            )
+            for i, owner in enumerate(experts)
+        ]
+        if after_plan is not None:
+            after_plan()
+        source, ids, probabilities = domain["x"], domain["topk_ids"], domain["topk_weights"]
+    
+        def prepare(state):
+            scratch = tuple(
+                torch.empty(s.shape, dtype=s.dtype, device=device)
+                for s in state.scratch.scratch_specs()
+            )
+            output = torch.empty_like(source)
+            binding = state.bind(
+                a=source,
+                topk_ids=ids,
+                topk_weights=probabilities,
+                output=output,
+                scratch=scratch,
+                input_scales_static=True,
+            )
+            return PreparedCall(
+                run=lambda: state.run(binding), output=output, owners=(scratch, binding)
+            )
+    
+        with PreparationSession(
+            device=device, autotune=autotune, compile_workers=0
+        ) as session:
+&gt;           session.prepare(
+                tuple(
+                    p.request(name=f"nvfp4-scale-storage-{i}", prepare_call=prepare)
+                    for i, p in enumerate(plans)
+                )
+            )
+
+tests/experimental/b12x/moe/test_nvfp4_csf.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:538: in prepare
+    state = job.advance(**authorization)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:940: in advance
+    return self._advance(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:1051: in _advance
+    signal = self._steps.send(send_value)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:2184: in _run
+    yield from self._install_obligation(obligation, selections)
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:1976: in _install_obligation
+    state, call, guard, retained = self._instantiate(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;b12x.preparation.session.PreparationJob object at 0xf3be70557ef0&gt;
+request = PreparationRequest(name='nvfp4-scale-storage-1', plan=Plan(contract=TuningContract(component_id='moe.decode', query_sc...locals&gt;.prepare at 0xf3be757ce5c0&gt;, benchmark_call=None, dependencies=(), collective=None, retain_benchmark_call=False)
+selection = Selection(component_id='moe.decode', query=FrozenMapping(_items=(('activation', 'silu'), ('apply_router_weight_on_inpu...False, w4a16_tile_config=None, w4a16_block_size_m=None, w4a16_pipeline_stages=None), source='default', assignment=None)
+factory = &lt;function test_native_expert_output_and_shared_scratch_poisoned_replay.&lt;locals&gt;.prepare at 0xf3be757ce5c0&gt;
+expected = set(), synchronize = True, compile_directly = True
+reject_unlaunchable = False
+
+    def _instantiate(
+        self,
+        request,
+        selection,
+        factory,
+        expected,
+        *,
+        synchronize=True,
+        compile_directly=False,
+        reject_unlaunchable=False,
+    ):
+        import torch
+    
+        from ._measurement import no_compilation
+    
+        compilation = nullcontext() if compile_directly else no_compilation()
+        with (
+            _plan_scope(request.plan),
+            self.session._gpu_scope(),
+            compilation,
+            retain_compiled_programs() as retained,
+            observe_programs() as used,
+        ):
+            # Prepared resources outlive the caller's profiling scope and must
+            # remain mutable during later serving warmup and graph replay.
+            try:
+                with torch.inference_mode(False), torch.no_grad():
+                    with self._timing.span("materialize"):
+                        state = request.plan._materialize(
+                            selection, self.session.device
+                        )
+                    with self._timing.span("bind"):
+                        call = factory(state)
+                    guard = _CallGuard(call)
+                    self._temporaries.append(guard.finish)
+                rejected = None
+                try:
+                    with self._timing.span("prime"):
+                        _prime(call)
+                except Exception as error:
+                    if not reject_unlaunchable or not _cooperative_launch_rejected(
+                        error
+                    ):
+                        raise
+                    rejected = error
+                if rejected is not None:
+                    # Drain preceding launches before restoring scratch. Cleanup
+                    # runs outside the handler so its failures remain fatal.
+                    self.session._synchronize()
+                    guard.finish()
+                    self._temporaries.remove(guard.finish)
+                    raise _CandidateLaunchRejected(
+                        "CUDA_ERROR_COOPERATIVE_LAUNCH_TOO_LARGE (720)"
+                    ) from rejected
+                if synchronize:
+                    self.session._synchronize()
+            except _CandidateLaunchRejected:
+                raise
+            except Exception as error:
+                message = (
+                    f"{request.name} failed to prepare with configuration "
+                    f"{selection.config!r} ({selection.source}): {error}"
+                )
+                try:
+                    wrapped = type(error)(message)
+                except Exception:
+                    wrapped = RuntimeError(message)
+&gt;               raise wrapped from error
+E               RuntimeError: nvfp4-scale-storage-1 failed to prepare with configuration MoeDecodeConfig(backend='w4a16', route_planner='internal', max_active_clusters=None, dynamic_tile_m=None, dynamic_route_mode=None, w4a16_route_mode='packed', nvfp4_share_input=False, nvfp4_materialize_intermediate=False, nvfp4_inline_scales=False, w4a16_tile_config=None, w4a16_block_size_m=None, w4a16_pipeline_stages=None) (default): 
+E               #x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) 
+E                
+E               
+E               #x1B[0m
+E                 #x1B[94m= note:#x1B[0m error code 720
+E                 #x1B[94m= note:#x1B[0m 
+E               - #x1B[1mError name: cudaErrorCooperativeLaunchTooLarge
+E               - Error code: 720
+E               - CUDA_TOOLKIT_PATH: not set
+E               - Target SM ARCH: unknown (unspecified)#x1B[0m
+E               
+E               #x1B[94m📊 GPU Information:#x1B[0m
+E               #x1B[1m- CUDA devices available: 1 (current: &lt;CUdevice 0&gt;)
+E               - Architecture: #x1B[94mBlackwell#x1B[0m (#x1B[92msm_121a#x1B[0m)
+E               - Compatible SM archs: #x1B[92msm_121a#x1B[0m
+E               - Total Memory: #x1B[94m121.69 GB#x1B[0m
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:1529: RuntimeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[320-a16-17-True]" time="0.285"><failure message="RuntimeError: nvfp4-scale-storage-1 failed to prepare with configuration MoeDecodeConfig(backend='w4a16', route_planner='internal', max_active_clusters=None, dynamic_tile_m=None, dynamic_route_mode=None, w4a16_route_mode='packed', nvfp4_share_input=False, nvfp4_materialize_intermediate=False, nvfp4_inline_scales=False, w4a16_tile_config=None, w4a16_block_size_m=None, w4a16_pipeline_stages=None) (default): &#10;#x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) &#10; &#10;&#10;#x1B[0m&#10;[+12 more lines; full report in element text]">&gt;       run=lambda: state.run(binding), output=output, owners=(scratch, binding)
+                    ^^^^^^^^^^^^^^^^^^
+    )
+
+tests/experimental/b12x/moe/test_nvfp4_csf.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_preparation.py:1077: in run
+    return binding.run()
+           ^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_impl.py:1278: in run
+    return b12x_moe_fp4(binding=self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/fused_moe/_impl.py:13613: in b12x_moe_fp4
+    result = run_w4a16_moe(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:14437: in run_w4a16_moe
+    _w4a16_fused_moe_launch_flat(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11903: in _w4a16_fused_moe_launch_flat
+    fused.compiled(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/_lib/compile_plan.py:291: in __call__
+    return self._executable(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/cutlass_dsl/cuda_jit_executor.py:165: in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1794: in __call__
+    return executor.run_compiled_program(exe_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1410: in run_compiled_program
+    raise e
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;cutlass.base_dsl.jit_executor.JitExecutor object at 0xf3be70e76570&gt;
+exe_args = [267999299891616, 267999244324768, 267999244324640, 267999244324512, 267999244324384, c_void_p(267999244324128), ...]
+
+    def run_compiled_program(self, exe_args: list[Any]) -&gt; int | None:
+        try:
+            packed_args = self._get_invoke_packed_args_func(self, exe_args)
+            self.capi_func(packed_args)
+            if not self._has_cuda_result:
+                return None
+            error_code = self._tls.cuda_result.value
+            if error_code == 0:
+                return error_code
+&gt;           raise cuda_helpers.create_cuda_runtime_error(
+                error_code, cuda_helpers.cudart.cudaError_t
+            )
+E           cutlass.base_dsl.common.DSLCudaRuntimeError: 
+E           #x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) 
+E            
+E           
+E           #x1B[0m
+E             #x1B[94m= note:#x1B[0m error code 720
+E             #x1B[94m= note:#x1B[0m 
+E           - #x1B[1mError name: cudaErrorCooperativeLaunchTooLarge
+E           - Error code: 720
+E           - CUDA_TOOLKIT_PATH: not set
+E           - Target SM ARCH: unknown (unspecified)#x1B[0m
+E           
+E           #x1B[94m📊 GPU Information:#x1B[0m
+E           #x1B[1m- CUDA devices available: 1 (current: &lt;CUdevice 0&gt;)
+E           - Architecture: #x1B[94mBlackwell#x1B[0m (#x1B[92msm_121a#x1B[0m)
+E           - Compatible SM archs: #x1B[92msm_121a#x1B[0m
+E           - Total Memory: #x1B[94m121.69 GB#x1B[0m
+
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1406: DSLCudaRuntimeError
+
+The above exception was the direct cause of the following exception:
+
+tokens = 17, activation_mode = 'a16', raw = True, n = 320, inline_scales = None
+autotune = False, deterministic = True, tile_m = 16, after_plan = None
+
+    @pytest.mark.parametrize("raw", [False, True])
+    @pytest.mark.parametrize("tokens", [1, 17, 33])
+    @pytest.mark.parametrize("activation_mode", ["a4", "a16"])
+    @pytest.mark.parametrize("n", [64, 128, 192, 320])
+    def test_native_expert_output_and_shared_scratch_poisoned_replay(
+        tokens,
+        activation_mode,
+        raw,
+        n,
+        inline_scales=None,
+        autotune=False,
+        deterministic=True,
+        tile_m=16,
+        after_plan=None,
+    ):
+        device = require_b12x()
+        e, h, topk = 8, 256, 2
+        domain = _build_domain(E=e, K=h, n=n, m=tokens, top_k=topk, seed=931)
+        weight_plan = moe.plan_weights(
+            source=moe.PackedSource(format="modelopt_nvfp4", w13_layout="w13"),
+            activation=moe.ActivationSpec(
+                mode=activation_mode,
+                nonlinearity="silu",
+                io_dtype=torch.bfloat16,
+                swiglu_limit=10.0,
+            ),
+            geometry=moe.MoEGeometry(num_experts=e, hidden_size=h, intermediate_size=n),
+        )
+        s13 = domain["w13_sfb"].view(torch.float8_e4m3fn).view(e, 2 * n, h // 16)
+        s2 = domain["w2_sfb"].view(torch.float8_e4m3fn).view(e, h, n // 16)
+        one = torch.ones(e, device=device)
+        packed = moe.PackedWeights(
+            w13=domain["w13_packed"],
+            w2=domain["w2_packed"],
+            w13_block_scales=s13,
+            w2_block_scales=s2,
+            w13_global_scales=one,
+            w2_global_scales=one,
+            input_scale=one,
+            intermediate_scale=one,
+            immutable_input_scales=True,
+        )
+        buffers = (torch.empty_like(s13), torch.empty_like(s2))
+        compressed = moe.Nvfp4CsfWeights(
+            packed=replace(
+                packed,
+                w13=packed.w13.clone(),
+                w2=packed.w2.clone(),
+                w13_block_scales=buffers[0],
+                w2_block_scales=buffers[1],
+            ),
+            w13_scales=compress_fixture(s13, 2 * n, h // 16, raw=raw),
+            w2_scales=compress_fixture(s2, h, n // 16, raw=raw),
+        )
+        experts = [
+            moe.prepare_weights(plan=weight_plan, weights=w) for w in (packed, compressed)
+        ]
+        # W4A16 reads compressed scales per pipeline stage up to a token limit;
+        # larger calls expand the routed experts from the same storage first.
+        from b12x.moe.fused_moe._impl import W4A16_CSF_STAGE_MAX_TOKENS
+    
+        stage_scales = activation_mode == "a16" and tokens &lt;= W4A16_CSF_STAGE_MAX_TOKENS
+        if activation_mode == "a16":
+            assert experts[1].plan._impl.w4a16_scale_format == "e4m3_k16_csf"
+            assert experts[1]._impl.w4a16_expanded is not None
+        from b12x.moe.fused_moe._tuning import MoeDecodeConfig
+    
+        override = (
+            None
+            if inline_scales is None
+            else MoeDecodeConfig(
+                backend="dynamic",
+                route_planner="internal",
+                max_active_clusters=None,
+                dynamic_tile_m=tile_m,
+                dynamic_route_mode="grouped",
+                nvfp4_inline_scales=inline_scales,
+            )
+        )
+        plans = [
+            moe.plan_execution(
+                experts=owner,
+                capacity=moe.ExecutionCapacity(max_tokens=tokens, top_k=topk),
+                invocation={"fast_math": False},
+                routing=moe.RoutingSpec(deterministic_output=deterministic),
+                override=override
+                if i == 1
+                else (replace(override, nvfp4_inline_scales=False) if override else None),
+            )
+            for i, owner in enumerate(experts)
+        ]
+        if after_plan is not None:
+            after_plan()
+        source, ids, probabilities = domain["x"], domain["topk_ids"], domain["topk_weights"]
+    
+        def prepare(state):
+            scratch = tuple(
+                torch.empty(s.shape, dtype=s.dtype, device=device)
+                for s in state.scratch.scratch_specs()
+            )
+            output = torch.empty_like(source)
+            binding = state.bind(
+                a=source,
+                topk_ids=ids,
+                topk_weights=probabilities,
+                output=output,
+                scratch=scratch,
+                input_scales_static=True,
+            )
+            return PreparedCall(
+                run=lambda: state.run(binding), output=output, owners=(scratch, binding)
+            )
+    
+        with PreparationSession(
+            device=device, autotune=autotune, compile_workers=0
+        ) as session:
+&gt;           session.prepare(
+                tuple(
+                    p.request(name=f"nvfp4-scale-storage-{i}", prepare_call=prepare)
+                    for i, p in enumerate(plans)
+                )
+            )
+
+tests/experimental/b12x/moe/test_nvfp4_csf.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:538: in prepare
+    state = job.advance(**authorization)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:940: in advance
+    return self._advance(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:1051: in _advance
+    signal = self._steps.send(send_value)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:2184: in _run
+    yield from self._install_obligation(obligation, selections)
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:1976: in _install_obligation
+    state, call, guard, retained = self._instantiate(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;b12x.preparation.session.PreparationJob object at 0xf3be70f07410&gt;
+request = PreparationRequest(name='nvfp4-scale-storage-1', plan=Plan(contract=TuningContract(component_id='moe.decode', query_sc...locals&gt;.prepare at 0xf3be757ce980&gt;, benchmark_call=None, dependencies=(), collective=None, retain_benchmark_call=False)
+selection = Selection(component_id='moe.decode', query=FrozenMapping(_items=(('activation', 'silu'), ('apply_router_weight_on_inpu...False, w4a16_tile_config=None, w4a16_block_size_m=None, w4a16_pipeline_stages=None), source='default', assignment=None)
+factory = &lt;function test_native_expert_output_and_shared_scratch_poisoned_replay.&lt;locals&gt;.prepare at 0xf3be757ce980&gt;
+expected = set(), synchronize = True, compile_directly = True
+reject_unlaunchable = False
+
+    def _instantiate(
+        self,
+        request,
+        selection,
+        factory,
+        expected,
+        *,
+        synchronize=True,
+        compile_directly=False,
+        reject_unlaunchable=False,
+    ):
+        import torch
+    
+        from ._measurement import no_compilation
+    
+        compilation = nullcontext() if compile_directly else no_compilation()
+        with (
+            _plan_scope(request.plan),
+            self.session._gpu_scope(),
+            compilation,
+            retain_compiled_programs() as retained,
+            observe_programs() as used,
+        ):
+            # Prepared resources outlive the caller's profiling scope and must
+            # remain mutable during later serving warmup and graph replay.
+            try:
+                with torch.inference_mode(False), torch.no_grad():
+                    with self._timing.span("materialize"):
+                        state = request.plan._materialize(
+                            selection, self.session.device
+                        )
+                    with self._timing.span("bind"):
+                        call = factory(state)
+                    guard = _CallGuard(call)
+                    self._temporaries.append(guard.finish)
+                rejected = None
+                try:
+                    with self._timing.span("prime"):
+                        _prime(call)
+                except Exception as error:
+                    if not reject_unlaunchable or not _cooperative_launch_rejected(
+                        error
+                    ):
+                        raise
+                    rejected = error
+                if rejected is not None:
+                    # Drain preceding launches before restoring scratch. Cleanup
+                    # runs outside the handler so its failures remain fatal.
+                    self.session._synchronize()
+                    guard.finish()
+                    self._temporaries.remove(guard.finish)
+                    raise _CandidateLaunchRejected(
+                        "CUDA_ERROR_COOPERATIVE_LAUNCH_TOO_LARGE (720)"
+                    ) from rejected
+                if synchronize:
+                    self.session._synchronize()
+            except _CandidateLaunchRejected:
+                raise
+            except Exception as error:
+                message = (
+                    f"{request.name} failed to prepare with configuration "
+                    f"{selection.config!r} ({selection.source}): {error}"
+                )
+                try:
+                    wrapped = type(error)(message)
+                except Exception:
+                    wrapped = RuntimeError(message)
+&gt;               raise wrapped from error
+E               RuntimeError: nvfp4-scale-storage-1 failed to prepare with configuration MoeDecodeConfig(backend='w4a16', route_planner='internal', max_active_clusters=None, dynamic_tile_m=None, dynamic_route_mode=None, w4a16_route_mode='packed', nvfp4_share_input=False, nvfp4_materialize_intermediate=False, nvfp4_inline_scales=False, w4a16_tile_config=None, w4a16_block_size_m=None, w4a16_pipeline_stages=None) (default): 
+E               #x1B[91m#x1B[1merror:#x1B[0m cudaErrorCooperativeLaunchTooLarge (error code: 720) 
+E                
+E               
+E               #x1B[0m
+E                 #x1B[94m= note:#x1B[0m error code 720
+E                 #x1B[94m= note:#x1B[0m 
+E               - #x1B[1mError name: cudaErrorCooperativeLaunchTooLarge
+E               - Error code: 720
+E               - CUDA_TOOLKIT_PATH: not set
+E               - Target SM ARCH: unknown (unspecified)#x1B[0m
+E               
+E               #x1B[94m📊 GPU Information:#x1B[0m
+E               #x1B[1m- CUDA devices available: 1 (current: &lt;CUdevice 0&gt;)
+E               - Architecture: #x1B[94mBlackwell#x1B[0m (#x1B[92msm_121a#x1B[0m)
+E               - Compatible SM archs: #x1B[92msm_121a#x1B[0m
+E               - Total Memory: #x1B[94m121.69 GB#x1B[0m
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/preparation/session.py:1529: RuntimeError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[320-a16-33-False]" time="0.228" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_native_expert_output_and_shared_scratch_poisoned_replay[320-a16-33-True]" time="0.230" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_scale_decoder_override_preserves_expert_graph_output[1-64-False]" time="0.142" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_scale_decoder_override_preserves_expert_graph_output[1-64-True]" time="0.145" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_scale_decoder_override_preserves_expert_graph_output[17-320-False]" time="0.179" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_scale_decoder_override_preserves_expert_graph_output[17-320-True]" time="0.181" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_split_gate_scale_operands_preserve_native_output_for_consumer_counts[16]" time="0.215" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_split_gate_scale_operands_preserve_native_output_for_consumer_counts[32]" time="0.217" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_split_gate_scale_operands_preserve_native_output_for_consumer_counts[64]" time="0.216" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_split_gate_scale_operands_preserve_native_output_for_consumer_counts[128]" time="0.231" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_indexed_scale_programs_are_declared_for_preparation[False]" time="0.143" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_indexed_scale_programs_are_declared_for_preparation[True]" time="0.145" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_large_a16_calls_expand_compressed_scales_per_call[128]" time="0.797" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_large_a16_calls_expand_compressed_scales_per_call[320]" time="0.804" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_a16_stage_scales_reuse_the_planned_launch_for_live_counts" time="0.302" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_prefetched_scales_replace_the_per_call_expansion[a16-None]" time="3.516"><failure message="AssertionError: Tensor-likes are not equal!&#10;&#10;Mismatched elements: 1 / 409600 (0.0%)&#10;Greatest absolute difference: 6.103515625e-05 at index (1268, 122)&#10;Greatest relative difference: 0.00909423828125 at index (1268, 122)">activation_mode = 'a16', backend = None
+
+    @pytest.mark.parametrize(
+        "activation_mode,backend", [("a16", None), ("a4", None), ("a4", "dynamic")]
+    )
+    def test_prefetched_scales_replace_the_per_call_expansion(activation_mode, backend):
+        """expand_scales() fills the shared scratch for a later scales_expanded call."""
+        from b12x.moe.fused_moe._impl import W4A16_CSF_STAGE_MAX_TOKENS
+    
+        device = require_b12x()
+        e, h, n, topk = 8, 256, 128, 2
+        # A16 expands only above the stage-read limit; A4 expands every call.
+        tokens = W4A16_CSF_STAGE_MAX_TOKENS + 64 if activation_mode == "a16" else 33
+        domain = _build_domain(E=e, K=h, n=n, m=tokens, top_k=topk, seed=937)
+        weight_plan = moe.plan_weights(
+            source=moe.PackedSource(format="modelopt_nvfp4", w13_layout="w13"),
+            activation=moe.ActivationSpec(
+                mode=activation_mode,
+                nonlinearity="silu",
+                io_dtype=torch.bfloat16,
+                swiglu_limit=10.0,
+            ),
+            geometry=moe.MoEGeometry(num_experts=e, hidden_size=h, intermediate_size=n),
+        )
+        s13 = domain["w13_sfb"].view(torch.float8_e4m3fn).view(e, 2 * n, h // 16)
+        s2 = domain["w2_sfb"].view(torch.float8_e4m3fn).view(e, h, n // 16)
+        one = torch.ones(e, device=device)
+        packed = moe.PackedWeights(
+            w13=domain["w13_packed"],
+            w2=domain["w2_packed"],
+            w13_block_scales=s13,
+            w2_block_scales=s2,
+            w13_global_scales=one,
+            w2_global_scales=one,
+            input_scale=one,
+            intermediate_scale=one,
+            immutable_input_scales=True,
+        )
+        buffers = (torch.empty_like(s13), torch.empty_like(s2))
+        compressed = moe.Nvfp4CsfWeights(
+            packed=replace(
+                packed,
+                w13=packed.w13.clone(),
+                w2=packed.w2.clone(),
+                w13_block_scales=buffers[0],
+                w2_block_scales=buffers[1],
+            ),
+            w13_scales=compress_fixture(s13, 2 * n, h // 16),
+            w2_scales=compress_fixture(s2, h, n // 16),
+        )
+        experts = [
+            moe.prepare_weights(plan=weight_plan, weights=w) for w in (packed, compressed)
+        ]
+        assert not moe.expand_scales(experts[0])
+        from b12x.moe.fused_moe._tuning import MoeDecodeConfig
+    
+        override = (
+            None
+            if backend is None
+            else MoeDecodeConfig(
+                backend="dynamic",
+                route_planner="internal",
+                max_active_clusters=None,
+                dynamic_tile_m=16,
+                dynamic_route_mode="grouped",
+                nvfp4_inline_scales=False,
+            )
+        )
+        plans = [
+            moe.plan_execution(
+                experts=owner,
+                capacity=moe.ExecutionCapacity(max_tokens=tokens, top_k=topk),
+                invocation={"fast_math": False},
+                override=override,
+                routing=moe.RoutingSpec(deterministic_output=True),
+            )
+            for owner in experts
+        ]
+        source, ids, probabilities = domain["x"], domain["topk_ids"], domain["topk_weights"]
+        scratches = [
+            tuple(
+                torch.empty(s.shape, dtype=s.dtype, device=device)
+                for s in p.scratch_specs()
+            )
+            for p in plans
+        ]
+    
+        def call(index, **kwargs):
+            output = torch.full_like(source, float("nan"))
+            binding = moe.bind(
+                plans[index],
+                a=source,
+                topk_ids=ids,
+                topk_weights=probabilities,
+                output=output,
+                scratch=scratches[index],
+                input_scales_static=True,
+                **kwargs,
+            )
+            moe.run(binding=binding)
+            torch.cuda.synchronize()
+            return output
+    
+        def prepare(state):
+            scratch = tuple(
+                torch.empty(s.shape, dtype=s.dtype, device=device)
+                for s in state.scratch.scratch_specs()
+            )
+            output = torch.empty_like(source)
+            binding = state.bind(
+                a=source,
+                topk_ids=ids,
+                topk_weights=probabilities,
+                output=output,
+                scratch=scratch,
+                input_scales_static=True,
+            )
+            return PreparedCall(
+                run=lambda: state.run(binding), output=output, owners=(scratch, binding)
+            )
+    
+        with PreparationSession(
+            device=device, autotune=False, compile_workers=0
+        ) as session:
+            session.prepare(
+                tuple(
+                    p.request(name=f"nvfp4-scale-prefetch-{i}", prepare_call=prepare)
+                    for i, p in enumerate(plans)
+                )
+            )
+            reference = call(0)
+            assert torch.isfinite(reference).all() and torch.count_nonzero(reference)
+            poison = lambda: [b.view(torch.uint8).fill_(0x7F) for b in buffers]  # noqa: E731
+            poison()
+            stale = call(1, scales_expanded=True)
+            if activation_mode == "a4" and backend is None:
+                # Small FP4-activation calls run the micro kernel, whose barrier
+                # reset is fused into the expansion: they expand regardless.
+                torch.testing.assert_close(stale, reference, rtol=0, atol=0)
+            else:
+                assert not torch.equal(stale, reference)
+            # ... and a prefetch on a side stream restores the native result.
+            poison()
+            side = torch.cuda.Stream(device)
+            side.wait_stream(torch.cuda.current_stream(device))
+            with torch.cuda.stream(side):
+                assert moe.expand_scales(experts[1])
+            torch.cuda.current_stream(device).wait_stream(side)
+            torch.testing.assert_close(
+                call(1, scales_expanded=True), reference, rtol=0, atol=0
+            )
+            # Without the flag the call still expands its own routed experts.
+            poison()
+&gt;           torch.testing.assert_close(call(1), reference, rtol=0, atol=0)
+E           AssertionError: Tensor-likes are not equal!
+E           
+E           Mismatched elements: 1 / 409600 (0.0%)
+E           Greatest absolute difference: 6.103515625e-05 at index (1268, 122)
+E           Greatest relative difference: 0.00909423828125 at index (1268, 122)
+
+tests/experimental/b12x/moe/test_nvfp4_csf.py:519: AssertionError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_prefetched_scales_replace_the_per_call_expansion[a4-None]" time="0.228" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_prefetched_scales_replace_the_per_call_expansion[a4-dynamic]" time="0.216" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_stage_scale_capacity_control_is_retained[64-1536-300]" time="0.799" /><testcase classname="tests.experimental.b12x.moe.test_nvfp4_csf" name="test_stage_scale_capacity_control_is_retained[1536-0-33]" time="0.251" /></testsuite></testsuites>

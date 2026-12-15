@@ -1,0 +1,467 @@
+flashinfer v0.7.7 @ 7ac8e6a8; tests: tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____ test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112] ______
+
+activation = 'relu2', intermediate_size = 112
+
+    @pytest.mark.skipif(not torch.cuda.is_available(), reason="requires CUDA")
+    @pytest.mark.parametrize(
+        ("activation", "intermediate_size"),
+        [
+            ("silu", 312),
+            ("relu2", 112),
+            # 32-aligned but not 128-aligned: no dividing tile config, so the
+            # same logical-tail path must engage (2048/TP6 = 352, 3072/TP16 = 192).
+            ("silu", 352),
+            ("relu2", 192),
+            ("situ", 192),
+        ],
+    )
+    def test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid(
+        activation: str,
+        intermediate_size: int,
+    ) -> None:
+        """Native E8M0 supports compact FC2 K tails without padding I to 32."""
+        experts, hidden_size = 4, 128
+        rows = intermediate_size * (2 if activation in {"silu", "situ"} else 1)
+        topk, m = 2, 24
+        assert intermediate_size % 8 == 0
+        assert intermediate_size % 128 != 0
+        torch.manual_seed(20260610)
+        w13 = torch.randint(
+            0, 256, (experts, rows, hidden_size // 2), dtype=torch.uint8, device="cuda"
+        )
+        w2 = torch.randint(
+            0,
+            256,
+            (experts, hidden_size, intermediate_size // 2),
+            dtype=torch.uint8,
+            device="cuda",
+        )
+        w13_scale = _pattern_e8m0((experts, rows, hidden_size // 32))
+        w2_scale_cols = (intermediate_size + 31) // 32
+        w2_scale = _pattern_e8m0((experts, hidden_size, w2_scale_cols), offset=1)
+        w13_global_scale = torch.ones(experts, dtype=torch.float32, device="cuda")
+        w2_global_scale = torch.ones(experts, dtype=torch.float32, device="cuda")
+    
+        assert not _small_m_direct_supported(
+            m=m,
+            hidden_size=hidden_size,
+            intermediate_size=intermediate_size,
+            num_experts=experts,
+            topk=topk,
+            activation=activation,
+            apply_router_weight_on_input=False,
+            swiglu_limit=None,
+            swiglu_alpha=None,
+            swiglu_beta=None,
+            element_dtype="bf16",
+            weight_layout="modelopt",
+            w13_layout="w31",
+            scale_format="e8m0_k32",
+        )
+    
+        prepared = prepare_w4a16_e8m0_native_weights(
+            w13,
+            w13_scale,
+            w13_global_scale,
+            w2,
+            w2_scale,
+            w2_global_scale,
+            activation=activation,
+            params_dtype=torch.bfloat16,
+            w13_layout="w31",
+        )
+        assert prepared.weight_layout == "modelopt"
+        assert prepared.scale_format == "e8m0_k32"
+        padded_w13_scale_rows = ((rows + 63) // 64) * 64
+        assert tuple(prepared.w13_scale.shape) == (
+            experts,
+            hidden_size // 32,
+            padded_w13_scale_rows,
+        )
+        assert tuple(prepared.w2_scale.shape) == (experts, w2_scale_cols, hidden_size)
+    
+        buffers = make_w4a16_buffers(
+            prepared, m=m, topk=topk, dtype=torch.bfloat16, device=torch.device("cuda")
+        )
+        x = torch.randn(m, hidden_size, dtype=torch.bfloat16, device="cuda")
+        topk_ids = torch.randint(0, experts, (m, topk), dtype=torch.int32, device="cuda")
+        topk_weights = torch.rand(m, topk, dtype=torch.float32, device="cuda")
+    
+>       actual = run_w4a16_moe(
+            x,
+            prepared,
+            topk_weights,
+            topk_ids,
+            activation=activation,
+            intermediate_cache13=buffers.intermediate_cache13,
+            intermediate_cache2=buffers.intermediate_cache2,
+            output=buffers.output,
+            fc1_c_tmp=buffers.fc1_c_tmp,
+            fc2_c_tmp=buffers.fc2_c_tmp,
+            packed_route_indices=buffers.packed_route_indices,
+            block_expert_ids=buffers.block_expert_ids,
+            packed_route_count=buffers.packed_route_count,
+            expert_offsets=buffers.expert_offsets,
+        )
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py:1938: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/work/fi3170_plugin.py:98: in logged
+    return orig_run(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:14578: in run_w4a16_moe
+    torch.ops.b12x.w4a16_topk_sum_launch(
+/usr/local/lib/python3.12/dist-packages/torch/_ops.py:1279: in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/torch/_library/autograd.py:123: in autograd_impl
+    result = forward_no_grad(*args, Metadata(keyset, keyword_only_args))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/torch/_library/autograd.py:41: in forward_no_grad
+    result = op.redispatch(keyset & _C._after_autograd_keyset, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/torch/_ops.py:882: in redispatch
+    return self._handle.redispatch_boxed(keyset, *args, **kwargs)  # type: ignore[return-value]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/torch/_library/custom_ops.py:826: in adinplaceorview_impl
+    return op.redispatch(keyset & after_ADInplaceOrView_keyset, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/torch/_ops.py:882: in redispatch
+    return self._handle.redispatch_boxed(keyset, *args, **kwargs)  # type: ignore[return-value]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/torch/_library/custom_ops.py:441: in backend_impl
+    result = self._backend_fns[device_type](*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/torch/_compile.py:54: in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py:1446: in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/torch/_library/custom_ops.py:502: in wrapped_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:12539: in _w4a16_topk_sum_launch_op
+    _w4a16_topk_sum_launch_flat(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:12479: in _w4a16_topk_sum_launch_flat
+    sum_kernel.compiled(
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/_lib/compile_plan.py:291: in __call__
+    return self._executable(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/cutlass_dsl/cuda_jit_executor.py:165: in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1795: in __call__
+    return self.run_compiled_program(exe_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1812: in run_compiled_program
+    return self._default_executor.run_compiled_program(exe_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1410: in run_compiled_program
+    raise e
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <cutlass.base_dsl.jit_executor.JitExecutor object at 0xf9fb4d37f260>
+exe_args = [274857691848096, 274857691841568, 274857691841312, 274857691841056, 274857691840800, 274857691873824, ...]
+
+    def run_compiled_program(self, exe_args: list[Any]) -> int | None:
+        try:
+            packed_args = self._get_invoke_packed_args_func(self, exe_args)
+            self.capi_func(packed_args)
+            if not self._has_cuda_result:
+                return None
+            error_code = self._tls.cuda_result.value
+            if error_code == 0:
+                return error_code
+>           raise cuda_helpers.create_cuda_runtime_error(
+                error_code, cuda_helpers.cudart.cudaError_t
+            )
+E           cutlass.base_dsl.common.DSLCudaRuntimeError: 
+E           [91m[1merror:[0m cudaErrorLaunchFailure (error code: 719) 
+E            
+E           
+E           [0m
+E             [94m= note:[0m error code 719
+E             [94m= note:[0m 
+E           - [1mError name: cudaErrorLaunchFailure
+E           - Error code: 719
+E           - CUDA_TOOLKIT_PATH: not set
+E           - Target SM ARCH: unknown (unspecified)[0m
+E           
+E           [94m📊 GPU Information:[0m
+E           [1m- CUDA devices available: 1 (current: <CUdevice 0>)
+E           - Architecture: [94mBlackwell[0m ([92msm_121a[0m)
+E           - Compatible SM archs: [92msm_121a[0m
+E           - Total Memory: [94m121.69 GB[0m
+
+/usr/local/lib/python3.12/dist-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/jit_executor.py:1406: DSLCudaRuntimeError
+=============================== warnings summary ===============================
+tests/conftest.py:32
+  /tmp/src/tests/conftest.py:32: DSLDeprecationWarning: tcgen05.OperandMajorMode is deprecated, use cute.nvgpu.OperandMajorMode instead
+    from cutlass.cute.nvgpu.tcgen05 import OperandMajorMode
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_gather_grouped_gemm_act_fusion.py:4156
+  /usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_gather_grouped_gemm_act_fusion.py:4156: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell/moe_w4a16_kernel.py:2893
+  /usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell/moe_w4a16_kernel.py:2893: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:29
+  /usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:29: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    a_layout: utils.LayoutEnum,
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:31
+  /usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:31: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    b_layout: utils.LayoutEnum,
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:34
+  /usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:34: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:968
+  /usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:968: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    a_layout: utils.LayoutEnum,
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:970
+  /usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:970: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    b_layout: utils.LayoutEnum,
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_kernel_builder.py:410
+  /usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_kernel_builder.py:410: DSLDeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator.capacity_in_bytes is deprecated; use cutlass.memory.SmemAllocator.capacity_in_bytes instead. It will be removed in a future release.
+    capacity = cutlass.utils.SmemAllocator.capacity_in_bytes() - cls.MBAR_RESERVE
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_epilogue.py:332
+  /usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_epilogue.py:332: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    cutlass.utils.LayoutEnum.COL_MAJOR, out_dtype, tile[0]
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_kernel_builder.py:225
+  /usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_kernel_builder.py:225: DSLDeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator.capacity_in_bytes is deprecated; use cutlass.memory.SmemAllocator.capacity_in_bytes instead. It will be removed in a future release.
+    assert self.smem_bytes <= cutlass.utils.SmemAllocator.capacity_in_bytes()
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_kernel_builder.py:259
+  /usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_kernel_builder.py:259: DSLDeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator.capacity_in_bytes is deprecated; use cutlass.memory.SmemAllocator.capacity_in_bytes instead. It will be removed in a future release.
+    > cutlass.utils.SmemAllocator.capacity_in_bytes()
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/kernel_moe_mxfp8_mxfp4_fc2_finalize.py:68
+  /usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/kernel_moe_mxfp8_mxfp4_fc2_finalize.py:68: DSLDeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator.capacity_in_bytes is deprecated; use cutlass.memory.SmemAllocator.capacity_in_bytes instead. It will be removed in a future release.
+    cutlass.utils.SmemAllocator.capacity_in_bytes() - Sm12xGemmConfig.MBAR_RESERVE
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_epilogue.py:376
+  /usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_epilogue.py:376: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    cutlass.utils.LayoutEnum.COL_MAJOR, out_dtype, tile[0]
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:447
+  /usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:447: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    epi_layout: utils.LayoutEnum,
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2690
+  /usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2690: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:120
+  /usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:120: DSLDeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+    _SMEM_CAPACITY_BYTES = cutlass.utils.get_smem_capacity_in_bytes("sm_100")
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/grouped_gemm_masked_rubin.py:218
+  /usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/grouped_gemm_masked_rubin.py:218: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+    c_layout: utils.LayoutEnum,
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95
+  /usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95: DSLDeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6
+  /usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6: DSLDeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/delta_rule_dsl/delta_rule_sm120.py:9
+  /usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/delta_rule_dsl/delta_rule_sm120.py:9: DSLDeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55
+  /usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55: DSLDeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+    from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+
+../../usr/local/lib/python3.12/dist-packages/flashinfer/cute_dsl/availability.py:136
+  /usr/local/lib/python3.12/dist-packages/flashinfer/cute_dsl/availability.py:136: DSLDeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+    from cutlass.base_dsl.arch import Arch
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:10969: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    a_fake = make_ptr(cutlass_dtype, 16, cute.AddressSpace.gmem, assumed_align=16)
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:10973: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:10984: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    weight_cutlass_dtype, 16, cute.AddressSpace.gmem, assumed_align=16
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:10987: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    weight_cutlass_dtype, 16, cute.AddressSpace.gmem, assumed_align=16
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11011: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    pair_metadata_cutlass_dtype, 16, cute.AddressSpace.gmem, assumed_align=16
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11014: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    pair_metadata_cutlass_dtype, 16, cute.AddressSpace.gmem, assumed_align=16
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11017: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cutlass.Float32, 16, cute.AddressSpace.gmem, assumed_align=16
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11020: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cutlass.Float32, 16, cute.AddressSpace.gmem, assumed_align=16
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11042: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    topk_fake = make_ptr(cutlass.Float32, 4, cute.AddressSpace.gmem, assumed_align=4)
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11069: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cutlass.Float16, 16, cute.AddressSpace.gmem, assumed_align=16
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11072: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cutlass.Float16, 16, cute.AddressSpace.gmem, assumed_align=16
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11075: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cutlass.Float16, 16, cute.AddressSpace.gmem, assumed_align=16
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11078: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cutlass.Int32, 4, cute.AddressSpace.gmem, assumed_align=4
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11081: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cutlass.Uint8, 16, cute.AddressSpace.gmem, assumed_align=16
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11907: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11913: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11919: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11925: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11931: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11942: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11948: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11954: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11960: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11971: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11980: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11986: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11992: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11998: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:12004: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:12010: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11331: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    fc2_fake = make_ptr(cutlass_dtype, 16, cute.AddressSpace.gmem, assumed_align=16)
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11333: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    output_fake = make_ptr(output_dtype, 16, cute.AddressSpace.gmem, assumed_align=16)
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11335: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cutlass.Float32, 4, cute.AddressSpace.gmem, assumed_align=4
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11341: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11345: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cutlass.Int32, 4, cute.AddressSpace.gmem, assumed_align=4
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:11347: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    svh_fake = make_ptr(cutlass.Float16, 16, cute.AddressSpace.gmem, assumed_align=16)
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:12483: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:12491: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:12497: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:12503: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:12509: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+  /usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/w4a16/kernel.py:12515: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+    cute.AddressSpace.gmem,
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/experimental/b12x/moe/test_w4a16_e2e.py::test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]
+1 failed, 65 warnings in 5.23s
+pytest-exit 1

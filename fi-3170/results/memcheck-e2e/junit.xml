@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="1" skipped="16" tests="79" time="49.017" timestamp="2026-12-15T01:29:53.495097+00:00" hostname="0ac0cff0ee63"><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-1-None-w13-128]" time="1.339" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-1-None-w13-224]" time="0.335" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-1-None-w31-128]" time="0.329" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-1-None-w31-224]" time="0.333" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-1-0.5-w13-128]" time="0.001"><skipped type="pytest.skip" message="swiglu_limit only applies to gated (silu) activation">/tmp/src/tests/experimental/b12x/moe/test_w4a16_e2e.py:1373: swiglu_limit only applies to gated (silu) activation</skipped></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-1-0.5-w13-224]" time="0.001"><skipped type="pytest.skip" message="swiglu_limit only applies to gated (silu) activation">/tmp/src/tests/experimental/b12x/moe/test_w4a16_e2e.py:1373: swiglu_limit only applies to gated (silu) activation</skipped></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-1-0.5-w31-128]" time="0.001"><skipped type="pytest.skip" message="swiglu_limit only applies to gated (silu) activation">/tmp/src/tests/experimental/b12x/moe/test_w4a16_e2e.py:1373: swiglu_limit only applies to gated (silu) activation</skipped></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-1-0.5-w31-224]" time="0.001"><skipped type="pytest.skip" message="swiglu_limit only applies to gated (silu) activation">/tmp/src/tests/experimental/b12x/moe/test_w4a16_e2e.py:1373: swiglu_limit only applies to gated (silu) activation</skipped></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-2-None-w13-128]" time="0.397" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-2-None-w13-224]" time="0.388" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-2-None-w31-128]" time="0.384" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-2-None-w31-224]" time="0.388" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-2-0.5-w13-128]" time="0.001"><skipped type="pytest.skip" message="swiglu_limit only applies to gated (silu) activation">/tmp/src/tests/experimental/b12x/moe/test_w4a16_e2e.py:1373: swiglu_limit only applies to gated (silu) activation</skipped></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-2-0.5-w13-224]" time="0.001"><skipped type="pytest.skip" message="swiglu_limit only applies to gated (silu) activation">/tmp/src/tests/experimental/b12x/moe/test_w4a16_e2e.py:1373: swiglu_limit only applies to gated (silu) activation</skipped></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-2-0.5-w31-128]" time="0.001"><skipped type="pytest.skip" message="swiglu_limit only applies to gated (silu) activation">/tmp/src/tests/experimental/b12x/moe/test_w4a16_e2e.py:1373: swiglu_limit only applies to gated (silu) activation</skipped></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-2-0.5-w31-224]" time="0.001"><skipped type="pytest.skip" message="swiglu_limit only applies to gated (silu) activation">/tmp/src/tests/experimental/b12x/moe/test_w4a16_e2e.py:1373: swiglu_limit only applies to gated (silu) activation</skipped></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-4-None-w13-128]" time="0.452" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-4-None-w13-224]" time="0.455" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-4-None-w31-128]" time="0.451" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-4-None-w31-224]" time="0.452" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-4-0.5-w13-128]" time="0.001"><skipped type="pytest.skip" message="swiglu_limit only applies to gated (silu) activation">/tmp/src/tests/experimental/b12x/moe/test_w4a16_e2e.py:1373: swiglu_limit only applies to gated (silu) activation</skipped></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-4-0.5-w13-224]" time="0.001"><skipped type="pytest.skip" message="swiglu_limit only applies to gated (silu) activation">/tmp/src/tests/experimental/b12x/moe/test_w4a16_e2e.py:1373: swiglu_limit only applies to gated (silu) activation</skipped></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-4-0.5-w31-128]" time="0.001"><skipped type="pytest.skip" message="swiglu_limit only applies to gated (silu) activation">/tmp/src/tests/experimental/b12x/moe/test_w4a16_e2e.py:1373: swiglu_limit only applies to gated (silu) activation</skipped></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-4-0.5-w31-224]" time="0.001"><skipped type="pytest.skip" message="swiglu_limit only applies to gated (silu) activation">/tmp/src/tests/experimental/b12x/moe/test_w4a16_e2e.py:1373: swiglu_limit only applies to gated (silu) activation</skipped></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-8-None-w13-128]" time="0.586" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-8-None-w13-224]" time="0.582" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-8-None-w31-128]" time="0.581" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-8-None-w31-224]" time="0.584" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-8-0.5-w13-128]" time="0.001"><skipped type="pytest.skip" message="swiglu_limit only applies to gated (silu) activation">/tmp/src/tests/experimental/b12x/moe/test_w4a16_e2e.py:1373: swiglu_limit only applies to gated (silu) activation</skipped></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-8-0.5-w13-224]" time="0.001"><skipped type="pytest.skip" message="swiglu_limit only applies to gated (silu) activation">/tmp/src/tests/experimental/b12x/moe/test_w4a16_e2e.py:1373: swiglu_limit only applies to gated (silu) activation</skipped></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-8-0.5-w31-128]" time="0.001"><skipped type="pytest.skip" message="swiglu_limit only applies to gated (silu) activation">/tmp/src/tests/experimental/b12x/moe/test_w4a16_e2e.py:1373: swiglu_limit only applies to gated (silu) activation</skipped></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[relu2-8-0.5-w31-224]" time="0.001"><skipped type="pytest.skip" message="swiglu_limit only applies to gated (silu) activation">/tmp/src/tests/experimental/b12x/moe/test_w4a16_e2e.py:1373: swiglu_limit only applies to gated (silu) activation</skipped></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-1-None-w13-128]" time="0.448" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-1-None-w13-224]" time="0.422" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-1-None-w31-128]" time="0.386" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-1-None-w31-224]" time="0.389" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-1-0.5-w13-128]" time="0.404" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-1-0.5-w13-224]" time="0.405" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-1-0.5-w31-128]" time="0.389" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-1-0.5-w31-224]" time="0.396" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-2-None-w13-128]" time="0.462" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-2-None-w13-224]" time="0.464" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-2-None-w31-128]" time="0.451" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-2-None-w31-224]" time="0.449" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-2-0.5-w13-128]" time="0.467" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-2-0.5-w13-224]" time="0.469" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-2-0.5-w31-128]" time="0.448" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-2-0.5-w31-224]" time="0.448" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-4-None-w13-128]" time="0.548" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-4-None-w13-224]" time="0.546" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-4-None-w31-128]" time="0.533" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-4-None-w31-224]" time="0.535" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-4-0.5-w13-128]" time="0.556" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-4-0.5-w13-224]" time="0.557" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-4-0.5-w31-128]" time="0.542" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-4-0.5-w31-224]" time="0.546" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-8-None-w13-128]" time="0.733" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-8-None-w13-224]" time="0.734" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-8-None-w31-128]" time="0.726" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-8-None-w31-224]" time="0.720" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-8-0.5-w13-128]" time="0.751" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-8-0.5-w13-224]" time="0.751" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-8-0.5-w31-128]" time="0.736" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_matches_raw_e8m0_oracle[silu-8-0.5-w31-224]" time="0.742" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_ignores_inactive_routes_during_graph_replay[1-route_ids_dtype0]" time="0.432" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_ignores_inactive_routes_during_graph_replay[2-route_ids_dtype1]" time="0.481" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_ignores_inactive_routes_during_graph_replay[4-route_ids_dtype2]" time="0.586" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_ignores_inactive_routes_during_graph_replay[8-route_ids_dtype3]" time="0.797" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_micro_ignores_inactive_routes_during_graph_replay[1-route_ids_dtype4]" time="0.420" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_aligned_generic_fc1_uses_k32_scale_stride" time="0.398" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_large_m_uses_main_gemm[relu2-w13]" time="1.381" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_large_m_uses_main_gemm[relu2-w31]" time="0.823" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_large_m_uses_main_gemm[silu-w13]" time="1.164" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_large_m_uses_main_gemm[silu-w31]" time="1.137" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-312]" time="1.251" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-112]" time="0.878" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[silu-352]" time="1.150" /><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[relu2-192]" time="9.728"><failure message="torch.AcceleratorError: CUDA error: unspecified launch failure&#10;Search for `cudaErrorLaunchFailure' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.&#10;CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.&#10;For debugging consider passing CUDA_LAUNCH_BLOCKING=1">activation = 'relu2', intermediate_size = 192
+
+    @pytest.mark.skipif(not torch.cuda.is_available(), reason="requires CUDA")
+    @pytest.mark.parametrize(
+        ("activation", "intermediate_size"),
+        [
+            ("silu", 312),
+            ("relu2", 112),
+            # 32-aligned but not 128-aligned: no dividing tile config, so the
+            # same logical-tail path must engage (2048/TP6 = 352, 3072/TP16 = 192).
+            ("silu", 352),
+            ("relu2", 192),
+            ("situ", 192),
+        ],
+    )
+    def test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid(
+        activation: str,
+        intermediate_size: int,
+    ) -&gt; None:
+        """Native E8M0 supports compact FC2 K tails without padding I to 32."""
+        experts, hidden_size = 4, 128
+        rows = intermediate_size * (2 if activation in {"silu", "situ"} else 1)
+        topk, m = 2, 24
+        assert intermediate_size % 8 == 0
+        assert intermediate_size % 128 != 0
+        torch.manual_seed(20260610)
+        w13 = torch.randint(
+            0, 256, (experts, rows, hidden_size // 2), dtype=torch.uint8, device="cuda"
+        )
+        w2 = torch.randint(
+            0,
+            256,
+            (experts, hidden_size, intermediate_size // 2),
+            dtype=torch.uint8,
+            device="cuda",
+        )
+        w13_scale = _pattern_e8m0((experts, rows, hidden_size // 32))
+        w2_scale_cols = (intermediate_size + 31) // 32
+        w2_scale = _pattern_e8m0((experts, hidden_size, w2_scale_cols), offset=1)
+        w13_global_scale = torch.ones(experts, dtype=torch.float32, device="cuda")
+        w2_global_scale = torch.ones(experts, dtype=torch.float32, device="cuda")
+    
+        assert not _small_m_direct_supported(
+            m=m,
+            hidden_size=hidden_size,
+            intermediate_size=intermediate_size,
+            num_experts=experts,
+            topk=topk,
+            activation=activation,
+            apply_router_weight_on_input=False,
+            swiglu_limit=None,
+            swiglu_alpha=None,
+            swiglu_beta=None,
+            element_dtype="bf16",
+            weight_layout="modelopt",
+            w13_layout="w31",
+            scale_format="e8m0_k32",
+        )
+    
+        prepared = prepare_w4a16_e8m0_native_weights(
+            w13,
+            w13_scale,
+            w13_global_scale,
+            w2,
+            w2_scale,
+            w2_global_scale,
+            activation=activation,
+            params_dtype=torch.bfloat16,
+            w13_layout="w31",
+        )
+        assert prepared.weight_layout == "modelopt"
+        assert prepared.scale_format == "e8m0_k32"
+        padded_w13_scale_rows = ((rows + 63) // 64) * 64
+        assert tuple(prepared.w13_scale.shape) == (
+            experts,
+            hidden_size // 32,
+            padded_w13_scale_rows,
+        )
+        assert tuple(prepared.w2_scale.shape) == (experts, w2_scale_cols, hidden_size)
+    
+        buffers = make_w4a16_buffers(
+            prepared, m=m, topk=topk, dtype=torch.bfloat16, device=torch.device("cuda")
+        )
+        x = torch.randn(m, hidden_size, dtype=torch.bfloat16, device="cuda")
+        topk_ids = torch.randint(0, experts, (m, topk), dtype=torch.int32, device="cuda")
+        topk_weights = torch.rand(m, topk, dtype=torch.float32, device="cuda")
+    
+        actual = run_w4a16_moe(
+            x,
+            prepared,
+            topk_weights,
+            topk_ids,
+            activation=activation,
+            intermediate_cache13=buffers.intermediate_cache13,
+            intermediate_cache2=buffers.intermediate_cache2,
+            output=buffers.output,
+            fc1_c_tmp=buffers.fc1_c_tmp,
+            fc2_c_tmp=buffers.fc2_c_tmp,
+            packed_route_indices=buffers.packed_route_indices,
+            block_expert_ids=buffers.block_expert_ids,
+            packed_route_count=buffers.packed_route_count,
+            expert_offsets=buffers.expert_offsets,
+        )
+&gt;       expected = moe_reference_w4a16_fp4_e8m0_k32(
+            x,
+            w13,
+            w13_scale,
+            w13_global_scale,
+            w2,
+            w2_scale,
+            w2_global_scale,
+            topk_ids,
+            topk_weights,
+            experts,
+            hidden_size,
+            intermediate_size,
+            activation=activation,
+            swiglu_limit=None,
+            w13_layout="w31",
+        )
+
+tests/experimental/b12x/moe/test_w4a16_e2e.py:1954: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/reference.py:891: in moe_reference_w4a16_fp4_e8m0_k32
+    fp4_lut = _make_fp4_lut(x.device)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+device = device(type='cuda', index=0)
+
+    def _make_fp4_lut(device: torch.device) -&gt; torch.Tensor:
+&gt;       return torch.tensor(
+            [
+                0.0,
+                0.5,
+                1.0,
+                1.5,
+                2.0,
+                3.0,
+                4.0,
+                6.0,
+                -0.0,
+                -0.5,
+                -1.0,
+                -1.5,
+                -2.0,
+                -3.0,
+                -4.0,
+                -6.0,
+            ],
+            dtype=torch.float32,
+            device=device,
+        )
+E       torch.AcceleratorError: CUDA error: unspecified launch failure
+E       Search for `cudaErrorLaunchFailure' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+E       CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+E       For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+
+/usr/local/lib/python3.12/dist-packages/flashinfer/experimental/b12x/moe/_shared/kernels/reference.py:179: AcceleratorError</failure></testcase><testcase classname="tests.experimental.b12x.moe.test_w4a16_e2e" name="test_w4a16_e8m0_native_compact_tail_uses_ceil_scale_grid[situ-192]" time="0.005"><error message="failed on setup with &quot;torch.AcceleratorError: CUDA error: unspecified launch failure&#10;Search for `cudaErrorLaunchFailure' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.&#10;CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.&#10;For debugging consider passing CUDA_LAUNCH_BLOCKING=1&quot;">@pytest.fixture(autouse=True)
+    def _deterministic_seed():
+        try:
+            import torch
+        except ImportError:
+            yield
+            return
+&gt;       torch.manual_seed(42)
+
+tests/experimental/b12x/conftest.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/dist-packages/torch/_compile.py:54: in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py:1446: in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/torch/random.py:59: in manual_seed
+    return _manual_seed_impl(seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/dist-packages/torch/random.py:67: in _manual_seed_impl
+    torch.cuda.manual_seed_all(seed)
+/usr/local/lib/python3.12/dist-packages/torch/cuda/random.py:128: in manual_seed_all
+    _lazy_call(cb, seed_all=True)
+/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:460: in _lazy_call
+    callable()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def cb():
+        for i in range(device_count()):
+            default_generator = torch.cuda.default_generators[i]
+&gt;           default_generator.manual_seed(seed)
+E           torch.AcceleratorError: CUDA error: unspecified launch failure
+E           Search for `cudaErrorLaunchFailure' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+E           CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+E           For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+
+/usr/local/lib/python3.12/dist-packages/torch/cuda/random.py:126: AcceleratorError</error></testcase></testsuite></testsuites>

@@ -1,0 +1,19 @@
+0.7.7 on NVIDIA GB10, metric cold_us; ratio = picked / fastest
+
+nvfp4: 30 cases (shape x M)
+  current auto (measured)                          geomean 1.321  worst 2.10 (ba M=8)  n=30
+  cudnn, cutlass (current SM121 list)              geomean 1.318  worst 2.11 (ba M=8)  n=30
+  b12x, cutlass, cudnn (#9457 / SM120 list)        geomean 1.051  worst 1.26 (gu M=8)  n=30
+  b12x if M<=1024 else cudnn                       geomean 1.051  worst 1.26 (gu M=8)  n=30
+  cute-dsl if M<=8, b12x if M<=1024, else cudnn    geomean 1.017  worst 1.25 (qkvz M=4096)  n=30
+  oracle (fastest)                                 geomean 1.000  worst 1.00 (qkvz M=4096)  n=30
+
+mxfp8: 24 cases (shape x M)
+  current auto (measured)                          geomean 1.052  worst 1.89 (out M=4096)  n=24
+  b12x, cutlass, cudnn (current list)              geomean 1.053  worst 1.90 (out M=4096)  n=24
+  cudnn first                                      geomean 1.156  worst 1.69 (gu M=1)  n=24
+  b12x if M<=128 else cudnn                        geomean 1.005  worst 1.09 (down M=1024)  n=24
+  b12x if M<=512 else cudnn                        geomean 1.005  worst 1.09 (down M=1024)  n=24
+  b12x if M<=1024 else cudnn                       geomean 1.014  worst 1.19 (out M=1024)  n=24
+  oracle (fastest)                                 geomean 1.000  worst 1.00 (qkvz M=4096)  n=24
+
