@@ -15,6 +15,8 @@
 #   FI_SRC=<host path to a FlashInfer source checkout with submodules>: install that tree instead of PyPI
 #     (JIT build, `pip install --no-deps --no-build-isolation`; deps from the 0.7.7 wheel's requirements)
 #   IMAGE=<image id> (default: the image vllm_qwen38_next runs)
+#   HARNESS=<script in this directory> (default fi_gemm_backends.py); RUN_PREFIX='ncu ...' runs it under a wrapper;
+#   EXTRA_DOCKER_ARGS='--cap-add SYS_ADMIN' (GPU counters need it: RmProfilingAdminOnly=1 on spark-5)
 # Output: <workdir>/<label>/{run.log, results.json, results.jsonl, pip-freeze.txt, host-before.txt, host-after.txt}
 set -uo pipefail
 WORK=${1:?usage: run.sh <workdir> <label> [harness args]}; LABEL=${2:?label}; shift 2
@@ -86,12 +88,12 @@ echo "image: $IMAGE  flashinfer: $FI_VERSION  args: $*" | tee "$OUT/run.log"
   done ) &
 WD=$!
 
-docker run --rm --gpus all --ipc=host --name "$CNAME" --entrypoint bash ${SRC_MOUNT:-} \
+docker run --rm --gpus all --ipc=host --name "$CNAME" --entrypoint bash ${SRC_MOUNT:-} ${EXTRA_DOCKER_ARGS:-} \
   -e MAX_JOBS=${MAX_JOBS:-4} -e FLASHINFER_NVCC_THREADS=1 -e FLASHINFER_JIT_PREBUILD_MAX_JOBS=${MAX_JOBS:-4} \
   -v "$HERE:/work:ro" -v "$OUT:/out" -v "$WORK/cache:/cache" \
   -e FLASHINFER_WORKSPACE_BASE=/cache/fi-$FI_VERSION -e UV_CACHE_DIR=/cache/uv -e HOME=/cache/home \
   "$IMAGE" -c "set -e; $INSTALL; uv pip install --system -q cupti-python 2>/dev/null || pip install -q cupti-python || true; \
-    pip freeze > /out/pip-freeze.txt; cd /out; python3 /work/fi_gemm_backends.py --json /out/results.json $*" \
+    pip freeze > /out/pip-freeze.txt; cd /out; ${RUN_PREFIX:-} python3 /work/${HARNESS:-fi_gemm_backends.py} --json /out/results.json $*" \
   2>&1 | tee -a "$OUT/run.log"
 rc=${PIPESTATUS[0]}
 kill "$WD" 2>/dev/null; rm -f "$OUT/.started"

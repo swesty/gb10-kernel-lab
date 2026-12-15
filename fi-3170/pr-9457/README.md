@@ -17,8 +17,16 @@ the difference against the cutlass output.
 | `summarize_9457.py` | `results/summary.md`: per build and shape, what `auto` ran, cold median and range, diff vs cutlass |
 | `clock-probe.sh`, `clock_windows.py` | SM clock and power sampled every 200 ms during b12x / cuDNN / b12x runs |
 | `results/r1..r3-<sha>/` | the interleaved runs; `r4-*` (base, b12x and cuDNN after an idle pause), `r5-*` + `clock-*` (clock sampling) |
+| `placement_probe.py`, `ncu_placement.py` | one process, 10 copies of the operands at different addresses: per-copy timing, or per-copy Nsight Compute (time, SM clock, DRAM bytes read) |
+| `results/place-time-1/`, `results/place-ncu-1/`, `results/place-ncu-2/` | those runs (`place-ncu-*/summary.md`; `place.ncu-rep` and `place-raw.csv`) |
 
 Result: with the change, `auto` returns `[b12x, cudnn, cutlass]` and launches b12x at both shapes (base: cuDNN);
 output bit-identical to cutlass. (8, 96, 2560): 12.3 to 5.9 us. (4096, 2560, 6144): cuDNN 365 to 371 us in every
-run, b12x 398 to 485 us over 13 explicit calls (median 422), on all three builds alike; cause still being
-investigated.
+run, b12x 398 to 485 us over 13 explicit calls (median 422), on all three builds alike.
+
+Cause: placement. In one process, 10 copies of the same operands give b12x 398 to 434 us per copy (each stable
+within 1 to 3 us over 3 rounds) and cuDNN 365 to 372 us, no drift. Nsight Compute (`--cache-control all`,
+`--clock-control none`, privileged container): SM clock 2.42 to 2.47 GHz everywhere; DRAM bytes read
+(`lts__d_sectors_fill_sysmem` x 32 B) cuDNN 24 to 28 MB, about the 23.0 MB minimum, b12x 28 to 58 MB depending on
+the copy, time vs bytes r = 0.84. Kernel times under ncu are 20 to 35% above the benchmark's; they are used only
+for the correlation.
