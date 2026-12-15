@@ -1,0 +1,520 @@
+image: sha256:06e0b04bcba1de0a20213324989595fd3c70013a287b7e2fb3d8671377b5e12b  flashinfer: src-2d83e6efda  args: --recipes nvfp4,mxfp8 --shapes qkvz,ba,out,gu,down --ms 1,8,32,128,1024,4096 --backends b12x,cudnn --iters 30
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_gather_grouped_gemm_act_fusion.py:4208: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell/moe_w4a16_kernel.py:3428: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:29: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  a_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:31: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  b_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:34: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:968: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  a_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:970: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  b_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:450: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  epi_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2720: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:120: DSLDeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+  _SMEM_CAPACITY_BYTES = cutlass.utils.get_smem_capacity_in_bytes("sm_100")
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/grouped_gemm_masked_rubin.py:218: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95: DSLDeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+/usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6: DSLDeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+/usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/delta_rule_dsl/delta_rule_sm120.py:9: DSLDeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+/usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55: DSLDeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+/usr/local/lib/python3.12/dist-packages/flashinfer/cute_dsl/availability.py:136: DSLDeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+  from cutlass.base_dsl.arch import Arch
+flashinfer from source: 0.7.8 /usr/local/lib/python3.12/dist-packages/flashinfer
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_gather_grouped_gemm_act_fusion.py:4208: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell/moe_w4a16_kernel.py:3428: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:29: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  a_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:31: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  b_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:34: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:968: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  a_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:970: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  b_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:450: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  epi_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2720: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:120: DSLDeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+  _SMEM_CAPACITY_BYTES = cutlass.utils.get_smem_capacity_in_bytes("sm_100")
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/grouped_gemm_masked_rubin.py:218: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95: DSLDeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+/usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6: DSLDeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+/usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/delta_rule_dsl/delta_rule_sm120.py:9: DSLDeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+/usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55: DSLDeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+/usr/local/lib/python3.12/dist-packages/flashinfer/cute_dsl/availability.py:136: DSLDeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+  from cutlass.base_dsl.arch import Arch
+{"flashinfer": "0.7.8", "torch": "2.13.0+cu130", "torch_cuda": "13.0", "cudnn": 92000, "python": "3.12.3", "host": "2487591d7666", "gpu": "NVIDIA GB10", "cc": "12.1", "sm_count": 48, "l2_bytes": 25165824, "mem_available_gib": 118.0, "env": {"CUDA_VERSION": "13.0.2", "FLASHINFER_CUDA_ARCH_LIST": "12.1a", "FLASHINFER_WORKSPACE_BASE": "/cache/fi-src-2d83e6efda-rn1", "FLASHINFER_NVCC_THREADS": "1", "FLASHINFER_JIT_PREBUILD_MAX_JOBS": "4", "CUTE_DSL_CACHE_DIR": "/cache/fi-src-2d83e6efda-rn1/.cache/flashinfer/cute_dsl"}, "cudnn_py": "1.35.1", "cutlass_py": "4.9.0", "tvm_ffi_py": "0.1.11", "dist:nvidia-cutlass-dsl": "4.9.0", "dist:nvidia-cudnn-frontend": "1.35.1", "dist:nvidia-cudnn-cu13": "9.20.0.48", "dist:apache-tvm-ffi": "0.1.11", "dist:flashinfer-python": "0.7.8", "driver": "580.178.04, 3003 MHz, 208 MHz"}
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:318: DSLDeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+  self.smem_capacity = utils.get_smem_capacity_in_bytes("sm_120")
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/gemm_mm_fp4_cute_dsl.py:446: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+  a_sf_ptr = make_ptr(sf_dtype, 16, cute.AddressSpace.gmem, 16)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/gemm_mm_fp4_cute_dsl.py:447: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+  b_sf_ptr = make_ptr(sf_dtype, 16, cute.AddressSpace.gmem, 16)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:522: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  self.a_layout = utils.LayoutEnum.from_tensor(a)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:523: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  self.b_layout = utils.LayoutEnum.from_tensor(b)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:524: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  self.c_layout = utils.LayoutEnum.from_tensor(c)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:2829: DSLDeprecationWarning: Migrated to examples/CuTeDSL/helpers/static_persistent_tile_scheduler.py (BSD-3). The wheel copy will be removed in a future release.
+  tile_sched_params = utils.PersistentTileSchedulerParams(
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:1120: DSLDeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator is deprecated; use cutlass.memory.SmemAllocator instead. It will be removed in a future release.
+  smem = cutlass.utils.SmemAllocator()
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+USDT:2026-12-15 19:58:50 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:50 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "qkvz", "M": 1, "N": 16384, "K": 2560, "backend": "b12x", "first_call_s": 0.49, "err_vs_bf16": 0.13397358357906342, "cos_vs_bf16": 0.991068959236145, "cold_us": 108.59049999999999, "cold_min_us": 107.455, "hot_us": 54.3515, "hot_min_us": 52.416, "tflops_cold": 0.7724992517761684, "gbs_cold": 217.58043291079792}
+USDT:2026-12-15 19:58:50 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:50 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "qkvz", "M": 1, "N": 16384, "K": 2560, "backend": "cudnn", "first_call_s": 0.24, "err_vs_bf16": 0.13397358357906342, "cos_vs_bf16": 0.991068959236145, "cold_us": 107.327, "cold_min_us": 105.6, "hot_us": 89.102, "hot_min_us": 88.60600000000001, "tflops_cold": 0.7815934480605998, "gbs_cold": 220.14188414844355}
+USDT:2026-12-15 19:58:51 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:51 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "qkvz", "M": 8, "N": 16384, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13471335172653198, "cos_vs_bf16": 0.9909510612487793, "cold_us": 108.037, "cold_min_us": 106.997, "hot_us": 55.391999999999996, "hot_min_us": 49.409, "tflops_cold": 6.211655636494904, "gbs_cold": 220.91157658950175}
+USDT:2026-12-15 19:58:51 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:51 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "qkvz", "M": 8, "N": 16384, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13471335172653198, "cos_vs_bf16": 0.9909510612487793, "cold_us": 112.54299999999999, "cold_min_us": 110.559, "hot_us": 88.6725, "hot_min_us": 87.392, "tflops_cold": 5.962953182339196, "gbs_cold": 212.06671227886233}
+USDT:2026-12-15 19:58:51 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:51 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "qkvz", "M": 32, "N": 16384, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.1341409683227539, "cos_vs_bf16": 0.9910153150558472, "cold_us": 108.05949999999999, "cold_min_us": 107.17999999999999, "hot_us": 54.6405, "hot_min_us": 52.224, "tflops_cold": 24.841449016514055, "gbs_cold": 228.4631707531499}
+USDT:2026-12-15 19:58:51 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:51 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "qkvz", "M": 32, "N": 16384, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.1341409683227539, "cos_vs_bf16": 0.9910153150558472, "cold_us": 106.113, "cold_min_us": 105.12100000000001, "hot_us": 64.12899999999999, "hot_min_us": 63.61600000000001, "tflops_cold": 25.29713192540028, "gbs_cold": 232.6540197713758}
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:318: DSLDeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+  self.smem_capacity = utils.get_smem_capacity_in_bytes("sm_120")
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/gemm_mm_fp4_cute_dsl.py:446: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+  a_sf_ptr = make_ptr(sf_dtype, 16, cute.AddressSpace.gmem, 16)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/gemm_mm_fp4_cute_dsl.py:447: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+  b_sf_ptr = make_ptr(sf_dtype, 16, cute.AddressSpace.gmem, 16)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:522: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  self.a_layout = utils.LayoutEnum.from_tensor(a)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:523: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  self.b_layout = utils.LayoutEnum.from_tensor(b)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:524: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  self.c_layout = utils.LayoutEnum.from_tensor(c)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:2829: DSLDeprecationWarning: Migrated to examples/CuTeDSL/helpers/static_persistent_tile_scheduler.py (BSD-3). The wheel copy will be removed in a future release.
+  tile_sched_params = utils.PersistentTileSchedulerParams(
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:1120: DSLDeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator is deprecated; use cutlass.memory.SmemAllocator instead. It will be removed in a future release.
+  smem = cutlass.utils.SmemAllocator()
+USDT:2026-12-15 19:58:51 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:51 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "qkvz", "M": 128, "N": 16384, "K": 2560, "backend": "b12x", "first_call_s": 0.45, "err_vs_bf16": 0.13431818783283234, "cos_vs_bf16": 0.9909945130348206, "cold_us": 111.93900000000001, "cold_min_us": 110.883, "hot_us": 98.52850000000001, "hot_min_us": 97.729, "tflops_cold": 95.92204897310143, "gbs_cold": 249.88238236896882}
+USDT:2026-12-15 19:58:51 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:51 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "qkvz", "M": 128, "N": 16384, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13431818783283234, "cos_vs_bf16": 0.9909945130348206, "cold_us": 107.276, "cold_min_us": 106.269, "hot_us": 92.288, "hot_min_us": 91.105, "tflops_cold": 100.09152317386928, "gbs_cold": 260.7440993325627}
+USDT:2026-12-15 19:58:51 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:51 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "qkvz", "M": 1024, "N": 16384, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13451263308525085, "cos_vs_bf16": 0.9909693598747253, "cold_us": 669.8805, "cold_min_us": 649.942, "hot_us": 673.8205, "hot_min_us": 648.0939999999999, "tflops_cold": 128.23085000981519, "gbs_cold": 87.51105906202673}
+USDT:2026-12-15 19:58:52 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:52 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "qkvz", "M": 1024, "N": 16384, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13451263308525085, "cos_vs_bf16": 0.9909693598747253, "cold_us": 339.01, "cold_min_us": 334.84999999999997, "hot_us": 349.281, "hot_min_us": 345.185, "tflops_cold": 253.38292652134155, "gbs_cold": 172.9210111796112}
+USDT:2026-12-15 19:58:52 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:52 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "qkvz", "M": 4096, "N": 16384, "K": 2560, "backend": "b12x", "first_call_s": 0.03, "err_vs_bf16": 0.13453339040279388, "cos_vs_bf16": 0.9909700751304626, "cold_us": 2127.0145, "cold_min_us": 2082.3740000000003, "hot_us": 2087.2345, "hot_min_us": 2062.755, "tflops_cold": 161.53974675772074, "gbs_cold": 76.9665312577794}
+USDT:2026-12-15 19:58:52 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:52 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "qkvz", "M": 4096, "N": 16384, "K": 2560, "backend": "cudnn", "first_call_s": 0.01, "err_vs_bf16": 0.13453339040279388, "cos_vs_bf16": 0.9909700751304626, "cold_us": 1357.447, "cold_min_us": 1349.1109999999999, "hot_us": 1355.8935000000001, "hot_min_us": 1346.117, "tflops_cold": 253.1202939635949, "gbs_cold": 120.60060392781449}
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+USDT:2026-12-15 19:58:52 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:52 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "ba", "M": 1, "N": 96, "K": 2560, "backend": "b12x", "first_call_s": 0.27, "err_vs_bf16": 0.17108763754367828, "cos_vs_bf16": 0.9859567880630493, "cold_us": 5.6805, "cold_min_us": 5.568, "hot_us": 4.032, "hot_min_us": 3.968, "tflops_cold": 0.08652759440190125, "gbs_cold": 24.623184578822286}
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "ba", "M": 1, "N": 96, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.17108763754367828, "cos_vs_bf16": 0.9859567880630493, "cold_us": 12.128499999999999, "cold_min_us": 12.096, "hot_us": 11.520000000000001, "hot_min_us": 11.456, "tflops_cold": 0.04052603372222452, "gbs_cold": 11.532506080718969}
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "ba", "M": 8, "N": 96, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.1281462013721466, "cos_vs_bf16": 0.9917613863945007, "cold_us": 5.84, "cold_min_us": 5.728, "hot_us": 4.096, "hot_min_us": 4.0, "tflops_cold": 0.6733150684931507, "gbs_cold": 25.90684931506849}
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "ba", "M": 8, "N": 96, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.1281462013721466, "cos_vs_bf16": 0.9917613863945007, "cold_us": 12.304499999999999, "cold_min_us": 12.128, "hot_us": 11.616, "hot_min_us": 11.584000000000001, "tflops_cold": 0.3195708886992564, "gbs_cold": 12.295989272217481}
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "ba", "M": 32, "N": 96, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13496817648410797, "cos_vs_bf16": 0.9908897876739502, "cold_us": 5.8405000000000005, "cold_min_us": 5.664, "hot_us": 4.128, "hot_min_us": 4.032, "tflops_cold": 2.6930297063607562, "gbs_cold": 32.610906600462286}
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "ba", "M": 32, "N": 96, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13496817648410797, "cos_vs_bf16": 0.9908897876739502, "cold_us": 12.319999999999999, "cold_min_us": 12.192, "hot_us": 11.536000000000001, "hot_min_us": 11.456, "tflops_cold": 1.2766753246753249, "gbs_cold": 15.459740259740261}
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "ba", "M": 128, "N": 96, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13398849964141846, "cos_vs_bf16": 0.9910193681716919, "cold_us": 6.0965, "cold_min_us": 5.984, "hot_us": 4.192, "hot_min_us": 4.159999999999999, "tflops_cold": 10.319783482325924, "gbs_cold": 56.940211596817846}
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "ba", "M": 128, "N": 96, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13398849964141846, "cos_vs_bf16": 0.9910193681716919, "cold_us": 12.544, "cold_min_us": 12.416, "hot_us": 11.36, "hot_min_us": 11.327, "tflops_cold": 5.015510204081632, "gbs_cold": 27.6734693877551}
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "ba", "M": 1024, "N": 96, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13514001667499542, "cos_vs_bf16": 0.9908745288848877, "cold_us": 13.84, "cold_min_us": 13.344, "hot_us": 10.624, "hot_min_us": 10.592, "tflops_cold": 36.36679768786127, "gbs_cold": 130.73757225433525}
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "ba", "M": 1024, "N": 96, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13514001667499542, "cos_vs_bf16": 0.9908745288848877, "cold_us": 13.889, "cold_min_us": 13.056, "hot_us": 11.712, "hot_min_us": 11.648, "tflops_cold": 36.23849665202678, "gbs_cold": 130.2763337893297}
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "ba", "M": 4096, "N": 96, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13474416732788086, "cos_vs_bf16": 0.9909218549728394, "cold_us": 30.033, "cold_min_us": 29.536, "hot_us": 11.84, "hot_min_us": 11.744, "tflops_cold": 67.0351253621017, "gbs_cold": 227.18050144840674}
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "ba", "M": 4096, "N": 96, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13474416732788086, "cos_vs_bf16": 0.9909218549728394, "cold_us": 30.240499999999997, "cold_min_us": 29.537, "hot_us": 14.160499999999999, "hot_min_us": 13.504, "tflops_cold": 66.57515318860469, "gbs_cold": 225.62166630842748}
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "out", "M": 1, "N": 2560, "K": 6144, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.12927310168743134, "cos_vs_bf16": 0.9916476607322693, "cold_us": 42.21, "cold_min_us": 41.633, "hot_us": 18.944, "hot_min_us": 18.848, "tflops_cold": 0.7452565742714996, "gbs_cold": 209.80658611703387}
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "out", "M": 1, "N": 2560, "K": 6144, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.12927310168743134, "cos_vs_bf16": 0.9916476607322693, "cold_us": 50.6395, "cold_min_us": 48.736000000000004, "hot_us": 34.2085, "hot_min_us": 33.568, "tflops_cold": 0.6212004462919263, "gbs_cold": 174.88197948241984}
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "out", "M": 8, "N": 2560, "K": 6144, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13287249207496643, "cos_vs_bf16": 0.9911572933197021, "cold_us": 42.175999999999995, "cold_min_us": 41.888, "hot_us": 17.823999999999998, "hot_min_us": 17.696, "tflops_cold": 5.966858877086496, "gbs_cold": 211.39908952959033}
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "out", "M": 8, "N": 2560, "K": 6144, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13287249207496643, "cos_vs_bf16": 0.9911572933197021, "cold_us": 50.272999999999996, "cold_min_us": 49.282, "hot_us": 32.6245, "hot_min_us": 31.968999999999998, "tflops_cold": 5.005832952081635, "gbs_cold": 177.35102341216958}
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "out", "M": 32, "N": 2560, "K": 6144, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13404931128025055, "cos_vs_bf16": 0.9910183548927307, "cold_us": 42.463, "cold_min_us": 42.04900000000001, "hot_us": 13.729, "hot_min_us": 13.664000000000001, "tflops_cold": 23.706119680663164, "gbs_cold": 214.81741751642608}
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "out", "M": 32, "N": 2560, "K": 6144, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13404931128025055, "cos_vs_bf16": 0.9910183548927307, "cold_us": 50.6135, "cold_min_us": 49.029, "hot_us": 30.752000000000002, "hot_min_us": 29.601, "tflops_cold": 19.88862576190147, "gbs_cold": 180.22448556215238}
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "out", "M": 128, "N": 2560, "K": 6144, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13424406945705414, "cos_vs_bf16": 0.9909944534301758, "cold_us": 45.7155, "cold_min_us": 45.187, "hot_us": 15.584000000000001, "hot_min_us": 15.457, "tflops_cold": 88.07804442694491, "gbs_cold": 217.54302151349106}
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:53 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "out", "M": 128, "N": 2560, "K": 6144, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13424406945705414, "cos_vs_bf16": 0.9909944534301758, "cold_us": 53.298, "cold_min_us": 51.906, "hot_us": 24.384, "hot_min_us": 23.104, "tflops_cold": 75.54752223347968, "gbs_cold": 186.59401853728096}
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "out", "M": 1024, "N": 2560, "K": 6144, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13436953723430634, "cos_vs_bf16": 0.9909734129905701, "cold_us": 118.68299999999999, "cold_min_us": 116.76400000000001, "hot_us": 96.60849999999999, "hot_min_us": 95.201, "tflops_cold": 271.41422714289325, "gbs_cold": 148.54009420051733}
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "out", "M": 1024, "N": 2560, "K": 6144, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13436953723430634, "cos_vs_bf16": 0.9909734129905701, "cold_us": 107.268, "cold_min_us": 103.492, "hot_us": 96.1285, "hot_min_us": 94.72, "tflops_cold": 300.2969638662043, "gbs_cold": 164.34709326173694}
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "out", "M": 4096, "N": 2560, "K": 6144, "backend": "b12x", "first_call_s": 0.01, "err_vs_bf16": 0.13453873991966248, "cos_vs_bf16": 0.990964949131012, "cold_us": 353.77649999999994, "cold_min_us": 348.848, "hot_us": 334.2255, "hot_min_us": 331.681, "tflops_cold": 364.21022560854107, "gbs_cold": 124.30067005581209}
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "out", "M": 4096, "N": 2560, "K": 6144, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13453873991966248, "cos_vs_bf16": 0.990964949131012, "cold_us": 367.464, "cold_min_us": 362.152, "hot_us": 358.21900000000005, "hot_min_us": 354.42699999999996, "tflops_cold": 350.64392397622623, "gbs_cold": 119.67065073041168}
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "gu", "M": 1, "N": 1280, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13343445956707, "cos_vs_bf16": 0.9911353588104248, "cold_us": 11.520000000000001, "cold_min_us": 11.04, "hot_us": 6.288, "hot_min_us": 6.176, "tflops_cold": 0.5688888888888888, "gbs_cold": 160.3472222222222}
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "gu", "M": 1, "N": 1280, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13343445956707, "cos_vs_bf16": 0.9911353588104248, "cold_us": 15.712, "cold_min_us": 14.687999999999999, "hot_us": 12.16, "hot_min_us": 12.096, "tflops_cold": 0.41710794297352344, "gbs_cold": 117.56619144602851}
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "gu", "M": 8, "N": 1280, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13421206176280975, "cos_vs_bf16": 0.9910122752189636, "cold_us": 10.815999999999999, "cold_min_us": 10.527999999999999, "hot_us": 7.8235, "hot_min_us": 7.744, "tflops_cold": 4.84733727810651, "gbs_cold": 173.3727810650888}
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "gu", "M": 8, "N": 1280, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13421206176280975, "cos_vs_bf16": 0.9910122752189636, "cold_us": 15.1675, "cold_min_us": 14.368, "hot_us": 12.2405, "hot_min_us": 12.096, "tflops_cold": 3.4566540299983517, "gbs_cold": 123.63276743036097}
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "gu", "M": 32, "N": 1280, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.1349882036447525, "cos_vs_bf16": 0.990892767906189, "cold_us": 10.785, "cold_min_us": 10.463999999999999, "hot_us": 5.728, "hot_min_us": 5.664, "tflops_cold": 19.44508113120074, "gbs_cold": 182.77236903106166}
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "gu", "M": 32, "N": 1280, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.1349882036447525, "cos_vs_bf16": 0.990892767906189, "cold_us": 15.1965, "cold_min_us": 14.91, "hot_us": 12.064, "hot_min_us": 11.968, "tflops_cold": 13.800230316191229, "gbs_cold": 129.71407889974665}
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "gu", "M": 128, "N": 1280, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13413064181804657, "cos_vs_bf16": 0.9910120964050293, "cold_us": 11.04, "cold_min_us": 10.88, "hot_us": 6.4, "hot_min_us": 6.335999999999999, "tflops_cold": 75.98376811594203, "gbs_cold": 213.33333333333334}
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "gu", "M": 128, "N": 1280, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13413064181804657, "cos_vs_bf16": 0.9910120964050293, "cold_us": 16.128500000000003, "cold_min_us": 14.945, "hot_us": 11.872, "hot_min_us": 11.808000000000002, "tflops_cold": 52.01108596583687, "gbs_cold": 146.02721889822362}
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "gu", "M": 1024, "N": 1280, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13452371954917908, "cos_vs_bf16": 0.9909507036209106, "cold_us": 27.65, "cold_min_us": 26.977999999999998, "hot_us": 21.663999999999998, "hot_min_us": 21.472, "tflops_cold": 242.70836889692586, "gbs_cold": 214.7992766726944}
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "gu", "M": 1024, "N": 1280, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13452371954917908, "cos_vs_bf16": 0.9909507036209106, "cold_us": 29.904, "cold_min_us": 29.343999999999998, "hot_us": 23.695999999999998, "hot_min_us": 23.329, "tflops_cold": 224.4143392188336, "gbs_cold": 198.60888175494918}
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "gu", "M": 4096, "N": 1280, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.1345316767692566, "cos_vs_bf16": 0.9909573197364807, "cold_us": 81.076, "cold_min_us": 79.747, "hot_us": 78.6245, "hot_min_us": 77.376, "tflops_cold": 331.09114411169764, "gbs_cold": 224.81622181656718}
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "gu", "M": 4096, "N": 1280, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.1345316767692566, "cos_vs_bf16": 0.9909573197364807, "cold_us": 86.44800000000001, "cold_min_us": 84.35199999999999, "hot_us": 82.0795, "hot_min_us": 79.904, "tflops_cold": 310.5166759207847, "gbs_cold": 210.84582639274473}
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:54 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "down", "M": 1, "N": 2560, "K": 640, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13445936143398285, "cos_vs_bf16": 0.9910156726837158, "cold_us": 5.296, "cold_min_us": 5.152, "hot_us": 3.648, "hot_min_us": 3.6159999999999997, "tflops_cold": 0.6187311178247734, "gbs_cold": 175.05287009063443}
+USDT:2026-12-15 19:58:55 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:55 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "down", "M": 1, "N": 2560, "K": 640, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13445936143398285, "cos_vs_bf16": 0.9910156726837158, "cold_us": 8.815999999999999, "cold_min_us": 8.737, "hot_us": 7.4559999999999995, "hot_min_us": 7.424, "tflops_cold": 0.3716878402903812, "gbs_cold": 105.15880217785846}
+USDT:2026-12-15 19:58:55 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:55 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "down", "M": 8, "N": 2560, "K": 640, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13659705221652985, "cos_vs_bf16": 0.9906871914863586, "cold_us": 5.152, "cold_min_us": 5.024, "hot_us": 3.536, "hot_min_us": 3.4880000000000004, "tflops_cold": 5.088198757763975, "gbs_cold": 187.3913043478261}
+USDT:2026-12-15 19:58:55 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:55 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "down", "M": 8, "N": 2560, "K": 640, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13659705221652985, "cos_vs_bf16": 0.9906871914863586, "cold_us": 9.584, "cold_min_us": 8.895999999999999, "hot_us": 7.584, "hot_min_us": 7.4879999999999995, "tflops_cold": 2.7352253756260434, "gbs_cold": 100.73455759599332}
+USDT:2026-12-15 19:58:55 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:55 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "down", "M": 32, "N": 2560, "K": 640, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13521090149879456, "cos_vs_bf16": 0.9908674955368042, "cold_us": 5.7125, "cold_min_us": 5.4079999999999995, "hot_us": 3.4880000000000004, "hot_min_us": 3.264, "tflops_cold": 18.355816192560177, "gbs_cold": 192.02800875273522}
+USDT:2026-12-15 19:58:55 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:55 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "down", "M": 32, "N": 2560, "K": 640, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13521090149879456, "cos_vs_bf16": 0.9908674955368042, "cold_us": 8.783999999999999, "cold_min_us": 8.576, "hot_us": 7.008, "hot_min_us": 6.912, "tflops_cold": 11.937340619307834, "gbs_cold": 124.88160291438983}
+USDT:2026-12-15 19:58:55 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:55 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "down", "M": 128, "N": 2560, "K": 640, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13474765419960022, "cos_vs_bf16": 0.9909179210662842, "cold_us": 6.224500000000001, "cold_min_us": 6.016, "hot_us": 3.7439999999999998, "hot_min_us": 3.712, "tflops_cold": 67.38378986263956, "gbs_cold": 260.75026106514576}
+USDT:2026-12-15 19:58:55 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:55 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "down", "M": 128, "N": 2560, "K": 640, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13474765419960022, "cos_vs_bf16": 0.9909179210662842, "cold_us": 8.704, "cold_min_us": 8.479000000000001, "hot_us": 6.112, "hot_min_us": 6.016, "tflops_cold": 48.188235294117646, "gbs_cold": 186.47058823529412}
+USDT:2026-12-15 19:58:55 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:55 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "down", "M": 1024, "N": 2560, "K": 640, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13434112071990967, "cos_vs_bf16": 0.990980863571167, "cold_us": 17.12, "cold_min_us": 16.927999999999997, "hot_us": 14.784500000000001, "hot_min_us": 14.687999999999999, "tflops_cold": 195.99551401869158, "gbs_cold": 381.60747663551405}
+USDT:2026-12-15 19:58:55 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:55 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "down", "M": 1024, "N": 2560, "K": 640, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13434112071990967, "cos_vs_bf16": 0.990980863571167, "cold_us": 20.239, "cold_min_us": 19.775000000000002, "hot_us": 18.144000000000002, "hot_min_us": 17.919999999999998, "tflops_cold": 165.7909580512871, "gbs_cold": 322.7985572409704}
+USDT:2026-12-15 19:58:55 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:55 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "down", "M": 4096, "N": 2560, "K": 640, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13428767025470734, "cos_vs_bf16": 0.9909823536872864, "cold_us": 77.7765, "cold_min_us": 75.905, "hot_us": 108.416, "hot_min_us": 98.56099999999999, "tflops_cold": 172.568485339402, "gbs_cold": 300.4465359073756}
+USDT:2026-12-15 19:58:55 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:58:55 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "down", "M": 4096, "N": 2560, "K": 640, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13428767025470734, "cos_vs_bf16": 0.9909823536872864, "cold_us": 84.63, "cold_min_us": 82.79, "hot_us": 111.9205, "hot_min_us": 106.207, "tflops_cold": 158.59355784000945, "gbs_cold": 276.1157981803143}
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:318: DSLDeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+  self.smem_capacity = utils.get_smem_capacity_in_bytes("sm_120")
+2026-12-15 19:59:39,100 - INFO - cute_dsl_core.py:340 - flashinfer.jit: Compiling CuTe-DSL kernel mm_mxfp8_sm120_sm121a_cute_dsl/sf32_t16x64_c1x1_swap0_pf0_sm120_tma1_pdl1_bfloat16_b1_mac48
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/gemm_mm_fp4_cute_dsl.py:446: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+  a_sf_ptr = make_ptr(sf_dtype, 16, cute.AddressSpace.gmem, 16)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/gemm_mm_fp4_cute_dsl.py:447: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+  b_sf_ptr = make_ptr(sf_dtype, 16, cute.AddressSpace.gmem, 16)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:522: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  self.a_layout = utils.LayoutEnum.from_tensor(a)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:523: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  self.b_layout = utils.LayoutEnum.from_tensor(b)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:524: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  self.c_layout = utils.LayoutEnum.from_tensor(c)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:2829: DSLDeprecationWarning: Migrated to examples/CuTeDSL/helpers/static_persistent_tile_scheduler.py (BSD-3). The wheel copy will be removed in a future release.
+  tile_sched_params = utils.PersistentTileSchedulerParams(
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:1120: DSLDeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator is deprecated; use cutlass.memory.SmemAllocator instead. It will be removed in a future release.
+  smem = cutlass.utils.SmemAllocator()
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+2026-12-15 19:59:39,494 - INFO - cute_dsl_core.py:464 - flashinfer.jit: Persisted CuTe-DSL kernel to /cache/fi-src-2d83e6efda-rn1/.cache/flashinfer/0.7.8/121a/cached_ops/mm_mxfp8_sm120_sm121a_cute_dsl/sf32_t16x64_c1x1_swap0_pf0_sm120_tma1_pdl1_bfloat16_b1_mac48.o
+USDT:2026-12-15 19:59:39 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:39 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "qkvz", "M": 1, "N": 16384, "K": 2560, "backend": "b12x", "first_call_s": 0.48, "err_vs_bf16": 0.03789207339286804, "cos_vs_bf16": 0.9992834329605103, "cold_us": 187.055, "cold_min_us": 186.01500000000001, "hot_us": 185.8095, "hot_min_us": 181.63299999999998, "tflops_cold": 0.4484567640533533, "gbs_cold": 231.4248108844992}
+USDT:2026-12-15 19:59:39 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:39 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "qkvz", "M": 1, "N": 16384, "K": 2560, "backend": "cudnn", "first_call_s": 0.01, "err_vs_bf16": 0.03789207339286804, "cos_vs_bf16": 0.9992834329605103, "cold_us": 199.087, "cold_min_us": 197.535, "hot_us": 199.7765, "hot_min_us": 196.992, "tflops_cold": 0.4213538804643196, "gbs_cold": 217.43844650831045}
+2026-12-15 19:59:39,677 - INFO - cute_dsl_core.py:340 - flashinfer.jit: Compiling CuTe-DSL kernel mm_mxfp8_sm120_sm121a_cute_dsl/sf32_t16x128_c1x1_swap0_pf0_sm120_tma1_pdl1_bfloat16_b1_mac48
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+2026-12-15 19:59:40,109 - INFO - cute_dsl_core.py:464 - flashinfer.jit: Persisted CuTe-DSL kernel to /cache/fi-src-2d83e6efda-rn1/.cache/flashinfer/0.7.8/121a/cached_ops/mm_mxfp8_sm120_sm121a_cute_dsl/sf32_t16x128_c1x1_swap0_pf0_sm120_tma1_pdl1_bfloat16_b1_mac48.o
+USDT:2026-12-15 19:59:40 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:40 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "qkvz", "M": 8, "N": 16384, "K": 2560, "backend": "b12x", "first_call_s": 0.44, "err_vs_bf16": 0.03780188784003258, "cos_vs_bf16": 0.9992855787277222, "cold_us": 190.00900000000001, "cold_min_us": 188.79299999999998, "hot_us": 187.393, "hot_min_us": 186.17700000000002, "tflops_cold": 3.531878174191749, "gbs_cold": 229.1313779873585}
+USDT:2026-12-15 19:59:40 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:40 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "qkvz", "M": 8, "N": 16384, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.03780188784003258, "cos_vs_bf16": 0.9992855787277222, "cold_us": 193.9675, "cold_min_us": 191.80700000000002, "hot_us": 190.44899999999998, "hot_min_us": 189.409, "tflops_cold": 3.4597993993839173, "gbs_cold": 224.45525152409553}
+2026-12-15 19:59:40,281 - INFO - cute_dsl_core.py:340 - flashinfer.jit: Compiling CuTe-DSL kernel mm_mxfp8_sm120_sm121a_cute_dsl/sf32_t32x128_c1x1_swap0_pf0_sm120_tma1_pdl1_bfloat16_b1_mac48
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+2026-12-15 19:59:40,714 - INFO - cute_dsl_core.py:464 - flashinfer.jit: Persisted CuTe-DSL kernel to /cache/fi-src-2d83e6efda-rn1/.cache/flashinfer/0.7.8/121a/cached_ops/mm_mxfp8_sm120_sm121a_cute_dsl/sf32_t32x128_c1x1_swap0_pf0_sm120_tma1_pdl1_bfloat16_b1_mac48.o
+USDT:2026-12-15 19:59:40 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:40 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "qkvz", "M": 32, "N": 16384, "K": 2560, "backend": "b12x", "first_call_s": 0.44, "err_vs_bf16": 0.03763189911842346, "cos_vs_bf16": 0.9992918372154236, "cold_us": 190.976, "cold_min_us": 190.016, "hot_us": 192.7835, "hot_min_us": 191.392, "tflops_cold": 14.05597855227882, "gbs_cold": 232.42091152815013}
+USDT:2026-12-15 19:59:40 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:40 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "qkvz", "M": 32, "N": 16384, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.03763189911842346, "cos_vs_bf16": 0.9992918372154236, "cold_us": 195.888, "cold_min_us": 193.56599999999997, "hot_us": 195.9205, "hot_min_us": 193.98499999999999, "tflops_cold": 13.703517111818998, "gbs_cold": 226.5928285550927}
+USDT:2026-12-15 19:59:40 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:40 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "qkvz", "M": 128, "N": 16384, "K": 2560, "backend": "b12x", "first_call_s": 0.01, "err_vs_bf16": 0.03759076073765755, "cos_vs_bf16": 0.999293327331543, "cold_us": 748.606, "cold_min_us": 745.405, "hot_us": 754.187, "hot_min_us": 744.732, "tflops_cold": 14.343216912501369, "gbs_cold": 63.83329014194383}
+USDT:2026-12-15 19:59:41 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:41 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "qkvz", "M": 128, "N": 16384, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.03759076073765755, "cos_vs_bf16": 0.999293327331543, "cold_us": 205.617, "cold_min_us": 203.488, "hot_us": 224.0495, "hot_min_us": 221.665, "tflops_cold": 52.22047904599328, "gbs_cold": 232.4028849754641}
+USDT:2026-12-15 19:59:41 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:41 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "qkvz", "M": 1024, "N": 16384, "K": 2560, "backend": "b12x", "first_call_s": 0.01, "err_vs_bf16": 0.037669163197278976, "cos_vs_bf16": 0.9992904663085938, "cold_us": 2964.5785, "cold_min_us": 2846.8520000000003, "hot_us": 3018.6549999999997, "hot_min_us": 2805.294, "tflops_cold": 28.975230684564433, "gbs_cold": 26.820525076330412}
+USDT:2026-12-15 19:59:41 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:41 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "qkvz", "M": 1024, "N": 16384, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.037669163197278976, "cos_vs_bf16": 0.9992904663085938, "cold_us": 496.0665, "cold_min_us": 492.097, "hot_us": 496.433, "hot_min_us": 491.904, "tflops_cold": 173.16094902598743, "gbs_cold": 160.28405868971197}
+USDT:2026-12-15 19:59:41 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:41 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "qkvz", "M": 4096, "N": 16384, "K": 2560, "backend": "b12x", "first_call_s": 0.04, "err_vs_bf16": 0.03767712041735649, "cos_vs_bf16": 0.9992901086807251, "cold_us": 9197.586, "cold_min_us": 7836.935, "hot_us": 9424.3625, "hot_min_us": 8242.854, "tflops_cold": 37.35734394655293, "gbs_cold": 20.471124488534276}
+USDT:2026-12-15 19:59:42 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:42 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "qkvz", "M": 4096, "N": 16384, "K": 2560, "backend": "cudnn", "first_call_s": 0.01, "err_vs_bf16": 0.03767712041735649, "cos_vs_bf16": 0.9992901086807251, "cold_us": 2233.081, "cold_min_us": 2218.6330000000003, "hot_us": 2224.3059999999996, "hot_min_us": 2213.0260000000003, "tflops_cold": 153.86695945198585, "gbs_cold": 84.3162106524573}
+{"recipe": "mxfp8", "shape": "ba", "M": 1, "N": 96, "K": 2560, "backend": "b12x", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=1, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 1, "N": 96, "K": 2560, "backend": "cudnn", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=1, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 8, "N": 96, "K": 2560, "backend": "b12x", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=8, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 8, "N": 96, "K": 2560, "backend": "cudnn", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=8, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 32, "N": 96, "K": 2560, "backend": "b12x", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=32, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 32, "N": 96, "K": 2560, "backend": "cudnn", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=32, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 128, "N": 96, "K": 2560, "backend": "b12x", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=128, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 128, "N": 96, "K": 2560, "backend": "cudnn", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=128, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 1024, "N": 96, "K": 2560, "backend": "b12x", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=1024, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 1024, "N": 96, "K": 2560, "backend": "cudnn", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=1024, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 4096, "N": 96, "K": 2560, "backend": "b12x", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=4096, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 4096, "N": 96, "K": 2560, "backend": "cudnn", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=4096, n=96, k=2560."}
+USDT:2026-12-15 19:59:42 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:42 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "out", "M": 1, "N": 2560, "K": 6144, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.03616062179207802, "cos_vs_bf16": 0.999346137046814, "cold_us": 73.404, "cold_min_us": 72.765, "hot_us": 20.927999999999997, "hot_min_us": 20.864, "tflops_cold": 0.42854994278240965, "gbs_cold": 221.1271320364013}
+USDT:2026-12-15 19:59:43 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:43 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "out", "M": 1, "N": 2560, "K": 6144, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.03616062179207802, "cos_vs_bf16": 0.999346137046814, "cold_us": 84.2165, "cold_min_us": 83.353, "hot_us": 55.967000000000006, "hot_min_us": 55.423, "tflops_cold": 0.3735287028076446, "gbs_cold": 192.73676773553876}
+USDT:2026-12-15 19:59:43 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:43 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "out", "M": 8, "N": 2560, "K": 6144, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.03741548955440521, "cos_vs_bf16": 0.9993004202842712, "cold_us": 73.10300000000001, "cold_min_us": 72.831, "hot_us": 15.488499999999998, "hot_min_us": 15.232000000000001, "tflops_cold": 3.4425159022201544, "gbs_cold": 223.13459091966126}
+USDT:2026-12-15 19:59:43 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:43 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "out", "M": 8, "N": 2560, "K": 6144, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.03741547092795372, "cos_vs_bf16": 0.9993004202842712, "cold_us": 83.80799999999999, "cold_min_us": 82.751, "hot_us": 52.831999999999994, "hot_min_us": 52.384, "tflops_cold": 3.002794959908362, "gbs_cold": 194.63306605574647}
+USDT:2026-12-15 19:59:43 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:43 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "out", "M": 32, "N": 2560, "K": 6144, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.03760513663291931, "cos_vs_bf16": 0.9992928504943848, "cold_us": 75.8055, "cold_min_us": 74.654, "hot_us": 16.736, "hot_min_us": 16.448, "tflops_cold": 13.279154678750222, "gbs_cold": 218.8067092757122}
+USDT:2026-12-15 19:59:43 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:43 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "out", "M": 32, "N": 2560, "K": 6144, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.03760511055588722, "cos_vs_bf16": 0.9992928504943848, "cold_us": 84.33749999999999, "cold_min_us": 82.753, "hot_us": 33.632, "hot_min_us": 31.137, "tflops_cold": 11.935769497554471, "gbs_cold": 196.67113680154145}
+USDT:2026-12-15 19:59:43 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:43 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "out", "M": 128, "N": 2560, "K": 6144, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.03762925788760185, "cos_vs_bf16": 0.9992918968200684, "cold_us": 92.9025, "cold_min_us": 92.502, "hot_us": 45.007999999999996, "hot_min_us": 43.903999999999996, "tflops_cold": 43.34147993864536, "gbs_cold": 190.37730954495305}
+USDT:2026-12-15 19:59:43 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:43 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "out", "M": 128, "N": 2560, "K": 6144, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.03762924671173096, "cos_vs_bf16": 0.9992918968200684, "cold_us": 87.294, "cold_min_us": 86.429, "hot_us": 32.879000000000005, "hot_min_us": 31.648000000000003, "tflops_cold": 46.12610076293903, "gbs_cold": 202.6087474511421}
+USDT:2026-12-15 19:59:43 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:43 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "out", "M": 1024, "N": 2560, "K": 6144, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.03768287971615791, "cos_vs_bf16": 0.9992898106575012, "cold_us": 251.16250000000002, "cold_min_us": 250.123, "hot_us": 209.56900000000002, "hot_min_us": 207.10500000000002, "tflops_cold": 128.2526440850047, "gbs_cold": 111.28693176728213}
+USDT:2026-12-15 19:59:43 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:43 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "out", "M": 1024, "N": 2560, "K": 6144, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.037682872265577316, "cos_vs_bf16": 0.9992898106575012, "cold_us": 189.154, "cold_min_us": 185.37699999999998, "hot_us": 175.518, "hot_min_us": 173.43800000000002, "tflops_cold": 170.29645008828786, "gbs_cold": 147.7690347547501}
+USDT:2026-12-15 19:59:43 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:43 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "out", "M": 4096, "N": 2560, "K": 6144, "backend": "b12x", "first_call_s": 0.02, "err_vs_bf16": 0.037699144333601, "cos_vs_bf16": 0.9992892146110535, "cold_us": 851.2125, "cold_min_us": 845.628, "hot_us": 809.379, "hot_min_us": 804.8349999999999, "tflops_cold": 151.3711545354421, "gbs_cold": 74.1811662775159}
+USDT:2026-12-15 19:59:43 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:43 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "out", "M": 4096, "N": 2560, "K": 6144, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.037699144333601, "cos_vs_bf16": 0.9992892146110535, "cold_us": 717.6225, "cold_min_us": 703.558, "hot_us": 711.299, "hot_min_us": 698.787, "tflops_cold": 179.54985926444613, "gbs_cold": 87.99046295231824}
+USDT:2026-12-15 19:59:44 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:44 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "gu", "M": 1, "N": 1280, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.03683033585548401, "cos_vs_bf16": 0.999325692653656, "cold_us": 16.688000000000002, "cold_min_us": 16.417, "hot_us": 5.888, "hot_min_us": 5.824, "tflops_cold": 0.39271332694151484, "gbs_cold": 202.80441035474587}
+USDT:2026-12-15 19:59:44 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:44 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "gu", "M": 1, "N": 1280, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.03683033585548401, "cos_vs_bf16": 0.999325692653656, "cold_us": 27.808, "cold_min_us": 26.912, "hot_us": 24.96, "hot_min_us": 22.944, "tflops_cold": 0.23567318757192174, "gbs_cold": 121.7059838895282}
+2026-12-15 19:59:44,137 - INFO - cute_dsl_core.py:340 - flashinfer.jit: Compiling CuTe-DSL kernel mm_mxfp8_sm120_sm121a_cute_dsl/sf32_t64x64_c1x1_swap0_pf0_sm120_tma1_pdl1_bfloat16_b1_mac48
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+2026-12-15 19:59:44,524 - INFO - cute_dsl_core.py:464 - flashinfer.jit: Persisted CuTe-DSL kernel to /cache/fi-src-2d83e6efda-rn1/.cache/flashinfer/0.7.8/121a/cached_ops/mm_mxfp8_sm120_sm121a_cute_dsl/sf32_t64x64_c1x1_swap0_pf0_sm120_tma1_pdl1_bfloat16_b1_mac48.o
+USDT:2026-12-15 19:59:44 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:44 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "gu", "M": 8, "N": 1280, "K": 2560, "backend": "b12x", "first_call_s": 0.39, "err_vs_bf16": 0.03810557723045349, "cos_vs_bf16": 0.9992741346359253, "cold_us": 17.231499999999997, "cold_min_us": 16.864, "hot_us": 11.936, "hot_min_us": 11.841000000000001, "tflops_cold": 3.042613817717553, "gbs_cold": 198.52015204712305}
+USDT:2026-12-15 19:59:44 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:44 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "gu", "M": 8, "N": 1280, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.03810557723045349, "cos_vs_bf16": 0.9992741346359253, "cold_us": 23.951999999999998, "cold_min_us": 22.848, "hot_us": 20.736, "hot_min_us": 20.544, "tflops_cold": 2.1889111556446226, "gbs_cold": 142.8189712758851}
+USDT:2026-12-15 19:59:44 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:44 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "gu", "M": 32, "N": 1280, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.03766825795173645, "cos_vs_bf16": 0.9992905855178833, "cold_us": 17.3755, "cold_min_us": 17.215, "hot_us": 9.056, "hot_min_us": 8.959999999999999, "tflops_cold": 12.069592241949872, "gbs_cold": 204.05743719605192}
+USDT:2026-12-15 19:59:44 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:44 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "gu", "M": 32, "N": 1280, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.03766825795173645, "cos_vs_bf16": 0.9992905855178833, "cold_us": 24.352, "cold_min_us": 23.584, "hot_us": 20.672, "hot_min_us": 20.512, "tflops_cold": 8.611826544021024, "gbs_cold": 145.59789750328514}
+USDT:2026-12-15 19:59:44 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:44 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "gu", "M": 128, "N": 1280, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.03759659826755524, "cos_vs_bf16": 0.9992930889129639, "cold_us": 18.576, "cold_min_us": 18.272, "hot_us": 8.895999999999999, "hot_min_us": 8.8, "tflops_cold": 45.158311800172264, "gbs_cold": 217.7433247200689}
+USDT:2026-12-15 19:59:44 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:44 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "gu", "M": 128, "N": 1280, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.03759661316871643, "cos_vs_bf16": 0.9992930889129639, "cold_us": 28.528, "cold_min_us": 25.407, "hot_us": 21.055, "hot_min_us": 20.767999999999997, "tflops_cold": 29.404823331463824, "gbs_cold": 141.78351093662366}
+USDT:2026-12-15 19:59:44 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:44 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "gu", "M": 1024, "N": 1280, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.037692129611968994, "cos_vs_bf16": 0.9992895722389221, "cold_us": 58.272000000000006, "cold_min_us": 56.704, "hot_us": 51.263999999999996, "hot_min_us": 50.56, "tflops_cold": 115.16485447556286, "gbs_cold": 149.36847885777044}
+USDT:2026-12-15 19:59:44 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:44 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "gu", "M": 1024, "N": 1280, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.037692129611968994, "cos_vs_bf16": 0.9992895722389221, "cold_us": 56.3835, "cold_min_us": 53.247, "hot_us": 48.24, "hot_min_us": 46.656000000000006, "tflops_cold": 119.02216783278796, "gbs_cold": 154.37140298136868}
+USDT:2026-12-15 19:59:45 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:45 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "gu", "M": 4096, "N": 1280, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.037713710218667984, "cos_vs_bf16": 0.9992886781692505, "cold_us": 183.1995, "cold_min_us": 181.66299999999998, "hot_us": 177.7735, "hot_min_us": 175.646, "tflops_cold": 146.5263038381655, "gbs_cold": 134.70779123305468}
+USDT:2026-12-15 19:59:45 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:45 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "gu", "M": 4096, "N": 1280, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.037713710218667984, "cos_vs_bf16": 0.9992886781692505, "cold_us": 163.6215, "cold_min_us": 161.828, "hot_us": 155.58100000000002, "hot_min_us": 153.82100000000003, "tflops_cold": 164.05879178469823, "gbs_cold": 150.82614448590192}
+USDT:2026-12-15 19:59:45 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:45 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "down", "M": 1, "N": 2560, "K": 640, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.03898777812719345, "cos_vs_bf16": 0.9992429614067078, "cold_us": 8.3205, "cold_min_us": 8.064, "hot_us": 3.552, "hot_min_us": 3.4880000000000004, "tflops_cold": 0.39382248662940933, "gbs_cold": 203.75938945976804}
+USDT:2026-12-15 19:59:45 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:45 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "down", "M": 1, "N": 2560, "K": 640, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.03898777812719345, "cos_vs_bf16": 0.9992429614067078, "cold_us": 11.664, "cold_min_us": 11.231, "hot_us": 10.016, "hot_min_us": 9.92, "tflops_cold": 0.28093278463648835, "gbs_cold": 145.35150891632372}
+USDT:2026-12-15 19:59:45 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:45 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "down", "M": 8, "N": 2560, "K": 640, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.038371797651052475, "cos_vs_bf16": 0.999264121055603, "cold_us": 9.136, "cold_min_us": 8.735, "hot_us": 3.408, "hot_min_us": 3.232, "tflops_cold": 2.869352014010508, "gbs_cold": 190.0}
+USDT:2026-12-15 19:59:45 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:45 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "down", "M": 8, "N": 2560, "K": 640, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.038371797651052475, "cos_vs_bf16": 0.999264121055603, "cold_us": 11.824000000000002, "cold_min_us": 11.552, "hot_us": 10.016, "hot_min_us": 9.888, "tflops_cold": 2.2170500676589984, "gbs_cold": 146.80649526387006}
+USDT:2026-12-15 19:59:45 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:45 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "down", "M": 32, "N": 2560, "K": 640, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.037983622401952744, "cos_vs_bf16": 0.9992786645889282, "cold_us": 8.767999999999999, "cold_min_us": 8.671999999999999, "hot_us": 3.536, "hot_min_us": 3.456, "tflops_cold": 11.959124087591244, "gbs_cold": 213.79562043795625}
+USDT:2026-12-15 19:59:45 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:45 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "down", "M": 32, "N": 2560, "K": 640, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.037983622401952744, "cos_vs_bf16": 0.9992786645889282, "cold_us": 11.456, "cold_min_us": 11.072000000000001, "hot_us": 8.9925, "hot_min_us": 8.831999999999999, "tflops_cold": 9.153072625698323, "gbs_cold": 163.6312849162011}
+USDT:2026-12-15 19:59:45 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:45 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "down", "M": 128, "N": 2560, "K": 640, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.03782660514116287, "cos_vs_bf16": 0.9992844462394714, "cold_us": 11.2, "cold_min_us": 11.039, "hot_us": 6.432, "hot_min_us": 6.368, "tflops_cold": 37.44914285714286, "gbs_cold": 216.9142857142857}
+USDT:2026-12-15 19:59:45 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:45 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "down", "M": 128, "N": 2560, "K": 640, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.03782660514116287, "cos_vs_bf16": 0.9992844462394714, "cold_us": 11.776, "cold_min_us": 11.04, "hot_us": 7.872000000000001, "hot_min_us": 7.744, "tflops_cold": 35.61739130434783, "gbs_cold": 206.30434782608697}
+USDT:2026-12-15 19:59:45 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:45 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "down", "M": 1024, "N": 2560, "K": 640, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.037705644965171814, "cos_vs_bf16": 0.9992889761924744, "cold_us": 28.672, "cold_min_us": 28.288, "hot_us": 23.68, "hot_min_us": 23.296, "tflops_cold": 117.02857142857142, "gbs_cold": 265.35714285714283}
+USDT:2026-12-15 19:59:45 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:45 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "down", "M": 1024, "N": 2560, "K": 640, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.037705644965171814, "cos_vs_bf16": 0.9992889761924744, "cold_us": 27.968, "cold_min_us": 27.264, "hot_us": 25.52, "hot_min_us": 25.215999999999998, "tflops_cold": 119.97437070938216, "gbs_cold": 272.03661327231123}
+USDT:2026-12-15 19:59:45 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:45 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "down", "M": 4096, "N": 2560, "K": 640, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.03766598179936409, "cos_vs_bf16": 0.9992905855178833, "cold_us": 107.761, "cold_min_us": 105.88799999999999, "hot_us": 120.065, "hot_min_us": 117.92, "tflops_cold": 124.55130149126308, "gbs_cold": 235.37717727192583}
+USDT:2026-12-15 19:59:45 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 19:59:45 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "mxfp8", "shape": "down", "M": 4096, "N": 2560, "K": 640, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.03766598179936409, "cos_vs_bf16": 0.9992905855178833, "cold_us": 104.19749999999999, "cold_min_us": 102.50099999999999, "hot_us": 120.7685, "hot_min_us": 117.76100000000001, "tflops_cold": 128.81089085630654, "gbs_cold": 243.426953621728}
+wrote /out/results.json (120 rows)
+nanobind: leaked 600 instances!
+ - leaked instance 0xe0ccc8be2478 of type "cudnn._compiled_module.backend_graph"
+ - leaked instance 0x4d208520 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x473e1890 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x47958bf0 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x48e19f70 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0xe0ccc97413c8 of type "cudnn._compiled_module.DeclaredLayout"
+ - leaked instance 0x4d52ba10 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x47412f50 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x4590e070 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x491b7450 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x4e11fd10 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0xe0ccc981ca68 of type "cudnn._compiled_module.DeclaredLayout"
+ - leaked instance 0x4e58bac0 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0xe0ccc8be27a8 of type "cudnn._compiled_module.backend_graph"
+ - leaked instance 0xe0ccc89e6038 of type "cudnn._compiled_module.backend_graph"
+ - leaked instance 0xe0ccdfefc5e8 of type "cudnn._compiled_module.DeclaredLayout"
+ - leaked instance 0x46a53890 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x459e3aa0 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x4cfd64b0 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x47fb85c0 of type "cudnn._compiled_module.tensor"
+ - ... skipped remainder
+nanobind: leaked 438 keep_alive records!
+nanobind: leaked 14 types!
+ - leaked type "diagonal_alignment"
+ - leaked type "cudnn._compiled_module._OrderedBindingSchema"
+ - leaked type "reshape_mode"
+ - leaked type "build_plan_policy"
+ - leaked type "cudnn._compiled_module.tensor"
+ - leaked type "knob_type"
+ - leaked type "tensor_reordering"
+ - leaked type "cudnn._compiled_module.backend_graph"
+ - leaked type "moe_grouped_matmul_mode"
+ - leaked type "attention_implementation"
+ - ... skipped remainder
+nanobind: leaked 180 functions!
+ - leaked function "__init__"
+ - leaked function "_get_variant_pack_uids_sorted"
+ - leaked function "relu_backward"
+ - leaked function "deselect_engines"
+ - leaked function "sdpa_backward"
+ - leaked function "set_name"
+ - leaked function "add"
+ - leaked function "set_reordering_type"
+ - leaked function "check_support"
+ - leaked function "gelu_approx_tanh"
+ - ... skipped remainder
+nanobind: this is likely caused by a reference counting issue in the binding code.
+See https://nanobind.readthedocs.io/en/latest/refleaks.htmlexit 0 -> /tmp/fi1265/sweep-r1-rn1

@@ -1,0 +1,924 @@
+image: vllm/vllm-openai:v0.30.0  flashinfer: 0.7.7  args: --kernel-names --recipes nvfp4,mxfp8 --shapes qkvz,ba,out,gu,down --ms 1,8,32,128,1024,4096 --iters 30
+WARNING: Skipping flashinfer-jit-cache-sm121a as it is not installed.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_gather_grouped_gemm_act_fusion.py:4156: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell/moe_w4a16_kernel.py:2893: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:29: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  a_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:31: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  b_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:34: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:968: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  a_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:970: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  b_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_kernel_builder.py:410: DSLDeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator.capacity_in_bytes is deprecated; use cutlass.memory.SmemAllocator.capacity_in_bytes instead. It will be removed in a future release.
+  capacity = cutlass.utils.SmemAllocator.capacity_in_bytes() - cls.MBAR_RESERVE
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_epilogue.py:332: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  cutlass.utils.LayoutEnum.COL_MAJOR, out_dtype, tile[0]
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_kernel_builder.py:225: DSLDeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator.capacity_in_bytes is deprecated; use cutlass.memory.SmemAllocator.capacity_in_bytes instead. It will be removed in a future release.
+  assert self.smem_bytes <= cutlass.utils.SmemAllocator.capacity_in_bytes()
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_kernel_builder.py:259: DSLDeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator.capacity_in_bytes is deprecated; use cutlass.memory.SmemAllocator.capacity_in_bytes instead. It will be removed in a future release.
+  > cutlass.utils.SmemAllocator.capacity_in_bytes()
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/kernel_moe_mxfp8_mxfp4_fc2_finalize.py:68: DSLDeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator.capacity_in_bytes is deprecated; use cutlass.memory.SmemAllocator.capacity_in_bytes instead. It will be removed in a future release.
+  cutlass.utils.SmemAllocator.capacity_in_bytes() - Sm12xGemmConfig.MBAR_RESERVE
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell_sm12x/_moe_utils/moe_epilogue.py:376: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  cutlass.utils.LayoutEnum.COL_MAJOR, out_dtype, tile[0]
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:447: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  epi_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2690: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:120: DSLDeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+  _SMEM_CAPACITY_BYTES = cutlass.utils.get_smem_capacity_in_bytes("sm_100")
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/grouped_gemm_masked_rubin.py:218: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95: DSLDeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+/usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6: DSLDeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+/usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/delta_rule_dsl/delta_rule_sm120.py:9: DSLDeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+/usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55: DSLDeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+/usr/local/lib/python3.12/dist-packages/flashinfer/cute_dsl/availability.py:136: DSLDeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+  from cutlass.base_dsl.arch import Arch
+{"flashinfer": "0.7.7", "torch": "2.13.0+cu130", "torch_cuda": "13.0", "cudnn": 92000, "python": "3.12.3", "host": "91d02fecc558", "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition", "cc": "12.0", "sm_count": 188, "l2_bytes": 134217728, "mem_available_gib": 160.3, "env": {"CUDA_VERSION": "13.0.2", "FLASHINFER_WORKSPACE_BASE": "/cache/fi-0.7.7", "CUDA_HOME": "/usr/local/cuda", "FLASHINFER_NVCC_THREADS": "1", "FLASHINFER_JIT_PREBUILD_MAX_JOBS": "4", "CUTE_DSL_CACHE_DIR": "/cache/fi-0.7.7/.cache/flashinfer/cute_dsl"}, "cudnn_py": "1.35.1", "cutlass_py": "4.9.0", "tvm_ffi_py": "0.1.11", "dist:nvidia-cutlass-dsl": "4.9.0", "dist:nvidia-cudnn-frontend": "1.35.1", "dist:nvidia-cudnn-cu13": "9.20.0.48", "dist:apache-tvm-ffi": "0.1.11", "dist:flashinfer-python": "0.7.7", "driver": "595.104.02, 3090 MHz, 180 MHz"}
+{"recipe": "nvfp4", "shape": "qkvz", "M": 1, "N": 16384, "K": 2560, "backend": "cutlass", "first_call_s": 151.13, "err_vs_bf16": 0.13356460630893707, "cos_vs_bf16": 0.9910926222801208, "cold_us": 23.7915, "cold_min_us": 23.488, "hot_us": 23.103499999999997, "hot_min_us": 22.911, "tflops_cold": 3.525884454532081, "gbs_cold": 993.0928272702436}
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:318: DSLDeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+  self.smem_capacity = utils.get_smem_capacity_in_bytes("sm_120")
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/gemm_mm_fp4_cute_dsl.py:285: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+  a_sf_ptr = make_ptr(sf_dtype, 16, cute.AddressSpace.gmem, 16)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/gemm_mm_fp4_cute_dsl.py:286: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+  b_sf_ptr = make_ptr(sf_dtype, 16, cute.AddressSpace.gmem, 16)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:522: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  self.a_layout = utils.LayoutEnum.from_tensor(a)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:523: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  self.b_layout = utils.LayoutEnum.from_tensor(b)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:524: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  self.c_layout = utils.LayoutEnum.from_tensor(c)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:2821: DSLDeprecationWarning: Migrated to examples/CuTeDSL/helpers/static_persistent_tile_scheduler.py (BSD-3). The wheel copy will be removed in a future release.
+  tile_sched_params = utils.PersistentTileSchedulerParams(
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:1120: DSLDeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator is deprecated; use cutlass.memory.SmemAllocator instead. It will be removed in a future release.
+  smem = cutlass.utils.SmemAllocator()
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+{"recipe": "nvfp4", "shape": "qkvz", "M": 1, "N": 16384, "K": 2560, "backend": "auto", "first_call_s": 0.4, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.13356460630893707, "cos_vs_bf16": 0.9910926222801208, "diff_vs_cutlass": 0.0, "cold_us": 18.016000000000002, "cold_min_us": 17.568, "hot_us": 14.56, "hot_min_us": 14.4, "tflops_cold": 4.656198934280639, "gbs_cold": 1311.454706927176}
+{"recipe": "nvfp4", "shape": "qkvz", "M": 1, "N": 16384, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13356460630893707, "cos_vs_bf16": 0.9910926222801208, "diff_vs_cutlass": 0.0, "cold_us": 18.112, "cold_min_us": 17.503999999999998, "hot_us": 14.559000000000001, "hot_min_us": 14.432, "tflops_cold": 4.631519434628975, "gbs_cold": 1304.5035335689047}
+{"recipe": "nvfp4", "shape": "qkvz", "M": 1, "N": 16384, "K": 2560, "backend": "cudnn", "first_call_s": 0.2, "err_vs_bf16": 0.13356460630893707, "cos_vs_bf16": 0.9910926222801208, "diff_vs_cutlass": 0.0, "cold_us": 24.288, "cold_min_us": 23.968, "hot_us": 23.327, "hot_min_us": 23.136, "tflops_cold": 3.4538076416337287, "gbs_cold": 972.7918313570487}
+/usr/local/lib/python3.12/dist-packages/flashinfer/cute_dsl/availability.py:136: DSLDeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+  from cutlass.base_dsl.arch import Arch
+{"recipe": "nvfp4", "shape": "qkvz", "M": 1, "N": 16384, "K": 2560, "backend": "cute-dsl", "first_call_s": 0.05, "err_vs_bf16": 0.13356460630893707, "cos_vs_bf16": 0.9910926222801208, "diff_vs_cutlass": 0.0, "cold_us": 15.76, "cold_min_us": 15.455, "hot_us": 5.216, "hot_min_us": 5.087000000000001, "tflops_cold": 5.322720812182741, "gbs_cold": 1499.1857868020304}
+{"recipe": "nvfp4", "shape": "qkvz", "M": 8, "N": 16384, "K": 2560, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.13482819497585297, "cos_vs_bf16": 0.9909257888793945, "cold_us": 21.9035, "cold_min_us": 21.439, "hot_us": 20.4955, "hot_min_us": 20.383, "tflops_cold": 30.638420343780673, "gbs_cold": 1089.6260415002168}
+{"recipe": "nvfp4", "shape": "qkvz", "M": 8, "N": 16384, "K": 2560, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.13482819497585297, "cos_vs_bf16": 0.9909257888793945, "diff_vs_cutlass": 0.0, "cold_us": 17.3275, "cold_min_us": 16.991, "hot_us": 11.9355, "hot_min_us": 11.903, "tflops_cold": 38.729686336747946, "gbs_cold": 1377.38415813014}
+{"recipe": "nvfp4", "shape": "qkvz", "M": 8, "N": 16384, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13482819497585297, "cos_vs_bf16": 0.9909257888793945, "diff_vs_cutlass": 0.0, "cold_us": 17.312, "cold_min_us": 16.991, "hot_us": 11.9195, "hot_min_us": 11.84, "tflops_cold": 38.76436229205176, "gbs_cold": 1378.6173752310535}
+{"recipe": "nvfp4", "shape": "qkvz", "M": 8, "N": 16384, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13482819497585297, "cos_vs_bf16": 0.9909257888793945, "diff_vs_cutlass": 0.0, "cold_us": 22.2395, "cold_min_us": 21.759, "hot_us": 20.479, "hot_min_us": 20.351000000000003, "tflops_cold": 30.175527327502866, "gbs_cold": 1073.163695226961}
+{"recipe": "nvfp4", "shape": "qkvz", "M": 8, "N": 16384, "K": 2560, "backend": "cute-dsl", "first_call_s": 0.01, "err_vs_bf16": 0.13482819497585297, "cos_vs_bf16": 0.9909257888793945, "diff_vs_cutlass": 0.0, "cold_us": 15.808, "cold_min_us": 15.551, "hot_us": 5.4239999999999995, "hot_min_us": 5.343, "tflops_cold": 42.45246963562753, "gbs_cold": 1509.7813765182186}
+{"recipe": "nvfp4", "shape": "qkvz", "M": 32, "N": 16384, "K": 2560, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.13432706892490387, "cos_vs_bf16": 0.9909809827804565, "cold_us": 19.392, "cold_min_us": 18.974999999999998, "hot_us": 17.936, "hot_min_us": 17.791999999999998, "tflops_cold": 138.42587458745874, "gbs_cold": 1273.0825082508252}
+{"recipe": "nvfp4", "shape": "qkvz", "M": 32, "N": 16384, "K": 2560, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.13432706892490387, "cos_vs_bf16": 0.9909809827804565, "diff_vs_cutlass": 0.0, "cold_us": 17.1675, "cold_min_us": 16.832, "hot_us": 9.504, "hot_min_us": 9.439, "tflops_cold": 156.36257812727538, "gbs_cold": 1438.04374544925}
+{"recipe": "nvfp4", "shape": "qkvz", "M": 32, "N": 16384, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13432706892490387, "cos_vs_bf16": 0.9909809827804565, "diff_vs_cutlass": 0.0, "cold_us": 17.152, "cold_min_us": 16.768, "hot_us": 9.504, "hot_min_us": 9.376000000000001, "tflops_cold": 156.50388059701493, "gbs_cold": 1439.3432835820895}
+{"recipe": "nvfp4", "shape": "qkvz", "M": 32, "N": 16384, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13432706892490387, "cos_vs_bf16": 0.9909809827804565, "diff_vs_cutlass": 0.0, "cold_us": 19.8235, "cold_min_us": 19.424, "hot_us": 17.919999999999998, "hot_min_us": 17.855, "tflops_cold": 135.41274547885087, "gbs_cold": 1245.371200847479}
+{"recipe": "nvfp4", "shape": "qkvz", "M": 32, "N": 16384, "K": 2560, "backend": "cute-dsl", "first_call_s": 0.01, "err_vs_bf16": 0.13432706892490387, "cos_vs_bf16": 0.9909809827804565, "diff_vs_cutlass": 0.0, "cold_us": 16.112000000000002, "cold_min_us": 15.838999999999999, "hot_us": 7.215999999999999, "hot_min_us": 7.135, "tflops_cold": 166.60591857000992, "gbs_cold": 1532.2502482621646}
+{"recipe": "nvfp4", "shape": "qkvz", "M": 128, "N": 16384, "K": 2560, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.1343449205160141, "cos_vs_bf16": 0.9909800291061401, "cold_us": 18.1435, "cold_min_us": 17.856, "hot_us": 12.352, "hot_min_us": 11.904, "tflops_cold": 591.8052327279742, "gbs_cold": 1541.6862237164826}
+{"recipe": "nvfp4", "shape": "qkvz", "M": 128, "N": 16384, "K": 2560, "backend": "auto", "first_call_s": 0.33, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.1343449205160141, "cos_vs_bf16": 0.9909800291061401, "diff_vs_cutlass": 0.0, "cold_us": 18.048000000000002, "cold_min_us": 17.823999999999998, "hot_us": 10.848, "hot_min_us": 10.72, "tflops_cold": 594.9367375886525, "gbs_cold": 1549.8439716312057}
+{"recipe": "nvfp4", "shape": "qkvz", "M": 128, "N": 16384, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.1343449205160141, "cos_vs_bf16": 0.9909800291061401, "diff_vs_cutlass": 0.0, "cold_us": 18.207, "cold_min_us": 17.887, "hot_us": 10.848, "hot_min_us": 10.751, "tflops_cold": 589.7412116219036, "gbs_cold": 1536.3093315757676}
+{"recipe": "nvfp4", "shape": "qkvz", "M": 128, "N": 16384, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.1343449205160141, "cos_vs_bf16": 0.9909800291061401, "diff_vs_cutlass": 0.0, "cold_us": 18.4, "cold_min_us": 18.08, "hot_us": 12.671, "hot_min_us": 12.222999999999999, "tflops_cold": 583.5553391304347, "gbs_cold": 1520.1947826086957}
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/sm12x_cute/raw.py:89: DSLDeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+  self.smem_capacity = utils.get_smem_capacity_in_bytes("sm_120")
+{"recipe": "nvfp4", "shape": "qkvz", "M": 128, "N": 16384, "K": 2560, "backend": "cute-dsl", "first_call_s": 0.01, "err_vs_bf16": 0.1343449205160141, "cos_vs_bf16": 0.9909800291061401, "diff_vs_cutlass": 0.0, "cold_us": 18.799999999999997, "cold_min_us": 18.304000000000002, "hot_us": 11.136, "hot_min_us": 11.071, "tflops_cold": 571.1392680851066, "gbs_cold": 1487.8502127659576}
+{"recipe": "nvfp4", "shape": "qkvz", "M": 1024, "N": 16384, "K": 2560, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.13436973094940186, "cos_vs_bf16": 0.9909752011299133, "cold_us": 85.5985, "cold_min_us": 84.319, "hot_us": 85.29400000000001, "hot_min_us": 81.214, "tflops_cold": 1003.5146167280968, "gbs_cold": 684.8478886896382}
+{"recipe": "nvfp4", "shape": "qkvz", "M": 1024, "N": 16384, "K": 2560, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.13436973094940186, "cos_vs_bf16": 0.9909752011299133, "diff_vs_cutlass": 0.0, "cold_us": 84.59100000000001, "cold_min_us": 82.68599999999999, "hot_us": 82.5265, "hot_min_us": 78.911, "tflops_cold": 1015.4667271932001, "gbs_cold": 693.0045985979594}
+{"recipe": "nvfp4", "shape": "qkvz", "M": 1024, "N": 16384, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13436973094940186, "cos_vs_bf16": 0.9909752011299133, "diff_vs_cutlass": 0.0, "cold_us": 84.3665, "cold_min_us": 83.10199999999999, "hot_us": 83.4065, "hot_min_us": 78.399, "tflops_cold": 1018.1688931033052, "gbs_cold": 694.8486899420978}
+{"recipe": "nvfp4", "shape": "qkvz", "M": 1024, "N": 16384, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13436973094940186, "cos_vs_bf16": 0.9909752011299133, "diff_vs_cutlass": 0.0, "cold_us": 86.783, "cold_min_us": 85.887, "hot_us": 84.75, "hot_min_us": 79.519, "tflops_cold": 989.8176592189715, "gbs_cold": 675.5004090662918}
+{"recipe": "nvfp4", "shape": "qkvz", "M": 1024, "N": 16384, "K": 2560, "backend": "cute-dsl", "first_call_s": 0.0, "err_vs_bf16": 0.13436973094940186, "cos_vs_bf16": 0.9909752011299133, "diff_vs_cutlass": 0.0, "cold_us": 83.935, "cold_min_us": 82.17399999999999, "hot_us": 82.366, "hot_min_us": 76.319, "tflops_cold": 1023.4031800798236, "gbs_cold": 698.4208256388872}
+{"recipe": "nvfp4", "shape": "qkvz", "M": 4096, "N": 16384, "K": 2560, "backend": "cutlass", "first_call_s": 0.01, "err_vs_bf16": 0.13439226150512695, "cos_vs_bf16": 0.9909734129905701, "cold_us": 291.03499999999997, "cold_min_us": 287.676, "hot_us": 295.484, "hot_min_us": 289.084, "tflops_cold": 1180.6050257872766, "gbs_cold": 562.5059803803667}
+{"recipe": "nvfp4", "shape": "qkvz", "M": 4096, "N": 16384, "K": 2560, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.13439226150512695, "cos_vs_bf16": 0.9909734129905701, "diff_vs_cutlass": 0.0, "cold_us": 280.476, "cold_min_us": 277.02, "hot_us": 283.419, "hot_min_us": 270.075, "tflops_cold": 1225.0509265676922, "gbs_cold": 583.6824826366606}
+{"recipe": "nvfp4", "shape": "qkvz", "M": 4096, "N": 16384, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13439226150512695, "cos_vs_bf16": 0.9909734129905701, "diff_vs_cutlass": 0.0, "cold_us": 280.716, "cold_min_us": 273.72400000000005, "hot_us": 284.7315, "hot_min_us": 270.78000000000003, "tflops_cold": 1224.0035611792703, "gbs_cold": 583.1834594394335}
+{"recipe": "nvfp4", "shape": "qkvz", "M": 4096, "N": 16384, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13439226150512695, "cos_vs_bf16": 0.9909734129905701, "diff_vs_cutlass": 0.0, "cold_us": 287.73900000000003, "cold_min_us": 285.532, "hot_us": 287.72400000000005, "hot_min_us": 280.795, "tflops_cold": 1194.128650200355, "gbs_cold": 568.9493881607984}
+{"recipe": "nvfp4", "shape": "qkvz", "M": 4096, "N": 16384, "K": 2560, "backend": "cute-dsl", "first_call_s": 0.0, "err_vs_bf16": 0.13439226150512695, "cos_vs_bf16": 0.9909734129905701, "diff_vs_cutlass": 0.0, "cold_us": 284.828, "cold_min_us": 282.33200000000005, "hot_us": 286.62, "hot_min_us": 280.605, "tflops_cold": 1206.3328874970157, "gbs_cold": 574.7641664443103}
+{"recipe": "nvfp4", "shape": "ba", "M": 1, "N": 96, "K": 2560, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.15847180783748627, "cos_vs_bf16": 0.9881008267402649, "cold_us": 10.432, "cold_min_us": 10.336, "hot_us": 10.078999999999999, "hot_min_us": 10.014999999999999, "tflops_cold": 0.04711656441717792, "gbs_cold": 13.4079754601227}
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+{"recipe": "nvfp4", "shape": "ba", "M": 1, "N": 96, "K": 2560, "backend": "auto", "first_call_s": 0.27, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.15847180783748627, "cos_vs_bf16": 0.9881008267402649, "diff_vs_cutlass": 0.0, "cold_us": 4.928, "cold_min_us": 4.8, "hot_us": 3.5205, "hot_min_us": 3.4880000000000004, "tflops_cold": 0.09974025974025974, "gbs_cold": 28.383116883116884}
+{"recipe": "nvfp4", "shape": "ba", "M": 1, "N": 96, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.15847180783748627, "cos_vs_bf16": 0.9881008267402649, "diff_vs_cutlass": 0.0, "cold_us": 4.896, "cold_min_us": 4.768, "hot_us": 3.52, "hot_min_us": 3.4880000000000004, "tflops_cold": 0.1003921568627451, "gbs_cold": 28.568627450980394}
+{"recipe": "nvfp4", "shape": "ba", "M": 1, "N": 96, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.15847180783748627, "cos_vs_bf16": 0.9881008267402649, "diff_vs_cutlass": 0.0, "cold_us": 10.848, "cold_min_us": 10.784, "hot_us": 10.208, "hot_min_us": 10.111, "tflops_cold": 0.04530973451327434, "gbs_cold": 12.893805309734514}
+{"recipe": "nvfp4", "shape": "ba", "M": 1, "N": 96, "K": 2560, "backend": "cute-dsl", "error": "ValueError: SM12x cute-dsl requires M > 0, N % 64 = 0, K % 64 = 0"}
+{"recipe": "nvfp4", "shape": "ba", "M": 8, "N": 96, "K": 2560, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.1435277760028839, "cos_vs_bf16": 0.989734411239624, "cold_us": 10.496, "cold_min_us": 10.366999999999999, "hot_us": 10.08, "hot_min_us": 9.919, "tflops_cold": 0.3746341463414634, "gbs_cold": 14.414634146341463}
+{"recipe": "nvfp4", "shape": "ba", "M": 8, "N": 96, "K": 2560, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.1435277760028839, "cos_vs_bf16": 0.989734411239624, "diff_vs_cutlass": 0.0, "cold_us": 5.12, "cold_min_us": 4.8950000000000005, "hot_us": 3.552, "hot_min_us": 3.4880000000000004, "tflops_cold": 0.768, "gbs_cold": 29.55}
+{"recipe": "nvfp4", "shape": "ba", "M": 8, "N": 96, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.1435277760028839, "cos_vs_bf16": 0.989734411239624, "diff_vs_cutlass": 0.0, "cold_us": 5.088, "cold_min_us": 4.928, "hot_us": 3.552, "hot_min_us": 3.4880000000000004, "tflops_cold": 0.7728301886792452, "gbs_cold": 29.735849056603772}
+{"recipe": "nvfp4", "shape": "ba", "M": 8, "N": 96, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.1435277760028839, "cos_vs_bf16": 0.989734411239624, "diff_vs_cutlass": 0.0, "cold_us": 10.815999999999999, "cold_min_us": 10.72, "hot_us": 10.24, "hot_min_us": 10.112, "tflops_cold": 0.3635502958579882, "gbs_cold": 13.988165680473376}
+{"recipe": "nvfp4", "shape": "ba", "M": 8, "N": 96, "K": 2560, "backend": "cute-dsl", "error": "ValueError: SM12x cute-dsl requires M > 0, N % 64 = 0, K % 64 = 0"}
+{"recipe": "nvfp4", "shape": "ba", "M": 32, "N": 96, "K": 2560, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.13792827725410461, "cos_vs_bf16": 0.9904916882514954, "cold_us": 10.448, "cold_min_us": 10.368, "hot_us": 10.112, "hot_min_us": 9.952, "tflops_cold": 1.5054211332312404, "gbs_cold": 18.22970903522205}
+{"recipe": "nvfp4", "shape": "ba", "M": 32, "N": 96, "K": 2560, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.13792827725410461, "cos_vs_bf16": 0.9904916882514954, "diff_vs_cutlass": 0.0, "cold_us": 5.216, "cold_min_us": 5.056, "hot_us": 3.584, "hot_min_us": 3.52, "tflops_cold": 3.0154601226993867, "gbs_cold": 36.515337423312886}
+{"recipe": "nvfp4", "shape": "ba", "M": 32, "N": 96, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13792827725410461, "cos_vs_bf16": 0.9904916882514954, "diff_vs_cutlass": 0.0, "cold_us": 5.1995000000000005, "cold_min_us": 5.087000000000001, "hot_us": 3.584, "hot_min_us": 3.52, "tflops_cold": 3.0250293297432447, "gbs_cold": 36.6312145398596}
+{"recipe": "nvfp4", "shape": "ba", "M": 32, "N": 96, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13792827725410461, "cos_vs_bf16": 0.9904916882514954, "diff_vs_cutlass": 0.0, "cold_us": 10.848, "cold_min_us": 10.784, "hot_us": 10.24, "hot_min_us": 10.207, "tflops_cold": 1.4499115044247788, "gbs_cold": 17.557522123893804}
+{"recipe": "nvfp4", "shape": "ba", "M": 32, "N": 96, "K": 2560, "backend": "cute-dsl", "error": "ValueError: SM12x cute-dsl requires M > 0, N % 64 = 0, K % 64 = 0"}
+{"recipe": "nvfp4", "shape": "ba", "M": 128, "N": 96, "K": 2560, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.1352756917476654, "cos_vs_bf16": 0.990863025188446, "cold_us": 10.4795, "cold_min_us": 10.368, "hot_us": 10.08, "hot_min_us": 10.014999999999999, "tflops_cold": 6.003584140464717, "gbs_cold": 33.125244525025046}
+{"recipe": "nvfp4", "shape": "ba", "M": 128, "N": 96, "K": 2560, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.1352756917476654, "cos_vs_bf16": 0.990863025188446, "diff_vs_cutlass": 0.0, "cold_us": 5.728, "cold_min_us": 5.632, "hot_us": 3.6159999999999997, "hot_min_us": 3.584, "tflops_cold": 10.983687150837989, "gbs_cold": 60.60335195530726}
+{"recipe": "nvfp4", "shape": "ba", "M": 128, "N": 96, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.1352756917476654, "cos_vs_bf16": 0.990863025188446, "diff_vs_cutlass": 0.0, "cold_us": 5.759500000000001, "cold_min_us": 5.5040000000000004, "hot_us": 3.6159999999999997, "hot_min_us": 3.552, "tflops_cold": 10.923614897126486, "gbs_cold": 60.27189860230922}
+{"recipe": "nvfp4", "shape": "ba", "M": 128, "N": 96, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.1352756917476654, "cos_vs_bf16": 0.990863025188446, "diff_vs_cutlass": 0.0, "cold_us": 10.88, "cold_min_us": 10.783, "hot_us": 10.2075, "hot_min_us": 10.08, "tflops_cold": 5.782588235294118, "gbs_cold": 31.905882352941177}
+{"recipe": "nvfp4", "shape": "ba", "M": 128, "N": 96, "K": 2560, "backend": "cute-dsl", "error": "ValueError: SM12x cute-dsl requires M > 0, N % 64 = 0, K % 64 = 0"}
+{"recipe": "nvfp4", "shape": "ba", "M": 1024, "N": 96, "K": 2560, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.1340731382369995, "cos_vs_bf16": 0.9910130500793457, "cold_us": 10.607500000000002, "cold_min_us": 10.495000000000001, "hot_us": 10.208, "hot_min_us": 10.111, "tflops_cold": 47.449114305915614, "gbs_cold": 170.57817581899596}
+{"recipe": "nvfp4", "shape": "ba", "M": 1024, "N": 96, "K": 2560, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.1340731382369995, "cos_vs_bf16": 0.9910130500793457, "diff_vs_cutlass": 0.0, "cold_us": 9.8395, "cold_min_us": 9.664000000000001, "hot_us": 9.247, "hot_min_us": 9.184, "tflops_cold": 51.15264800040652, "gbs_cold": 183.89227094872706}
+{"recipe": "nvfp4", "shape": "ba", "M": 1024, "N": 96, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.1340731382369995, "cos_vs_bf16": 0.9910130500793457, "diff_vs_cutlass": 0.0, "cold_us": 9.824, "cold_min_us": 9.632, "hot_us": 9.247, "hot_min_us": 9.183, "tflops_cold": 51.233355048859934, "gbs_cold": 184.18241042345278}
+{"recipe": "nvfp4", "shape": "ba", "M": 1024, "N": 96, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.1340731382369995, "cos_vs_bf16": 0.9910130500793457, "diff_vs_cutlass": 0.0, "cold_us": 10.832, "cold_min_us": 10.72, "hot_us": 10.208, "hot_min_us": 10.175, "tflops_cold": 46.46570162481536, "gbs_cold": 167.04283604135892}
+{"recipe": "nvfp4", "shape": "ba", "M": 1024, "N": 96, "K": 2560, "backend": "cute-dsl", "error": "ValueError: SM12x cute-dsl requires M > 0, N % 64 = 0, K % 64 = 0"}
+{"recipe": "nvfp4", "shape": "ba", "M": 4096, "N": 96, "K": 2560, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.1343824714422226, "cos_vs_bf16": 0.9909769296646118, "cold_us": 10.943, "cold_min_us": 10.687999999999999, "hot_us": 10.368, "hot_min_us": 10.336, "tflops_cold": 183.97751256511012, "gbs_cold": 623.4955679429772}
+{"recipe": "nvfp4", "shape": "ba", "M": 4096, "N": 96, "K": 2560, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.1343824714422226, "cos_vs_bf16": 0.9909769296646118, "diff_vs_cutlass": 0.0, "cold_us": 10.447500000000002, "cold_min_us": 10.208, "hot_us": 9.504, "hot_min_us": 9.440000000000001, "tflops_cold": 192.70312706389086, "gbs_cold": 653.0664752333092}
+{"recipe": "nvfp4", "shape": "ba", "M": 4096, "N": 96, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.1343824714422226, "cos_vs_bf16": 0.9909769296646118, "diff_vs_cutlass": 0.0, "cold_us": 10.5275, "cold_min_us": 10.112, "hot_us": 9.504, "hot_min_us": 9.408, "tflops_cold": 191.2387480408454, "gbs_cold": 648.1037283305628}
+{"recipe": "nvfp4", "shape": "ba", "M": 4096, "N": 96, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.1343824714422226, "cos_vs_bf16": 0.9909769296646118, "diff_vs_cutlass": 0.0, "cold_us": 11.407499999999999, "cold_min_us": 11.136, "hot_us": 10.463999999999999, "hot_min_us": 10.431, "tflops_cold": 176.486164365549, "gbs_cold": 598.1075608152532}
+{"recipe": "nvfp4", "shape": "ba", "M": 4096, "N": 96, "K": 2560, "backend": "cute-dsl", "error": "ValueError: SM12x cute-dsl requires M > 0, N % 64 = 0, K % 64 = 0"}
+{"recipe": "nvfp4", "shape": "out", "M": 1, "N": 2560, "K": 6144, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.13738663494586945, "cos_vs_bf16": 0.9905754923820496, "cold_us": 21.12, "cold_min_us": 20.959, "hot_us": 20.543, "hot_min_us": 20.511000000000003, "tflops_cold": 1.4894545454545454, "gbs_cold": 419.3151515151515}
+{"recipe": "nvfp4", "shape": "out", "M": 1, "N": 2560, "K": 6144, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.13738663494586945, "cos_vs_bf16": 0.9905754923820496, "diff_vs_cutlass": 0.0, "cold_us": 11.888, "cold_min_us": 11.679, "hot_us": 10.751, "hot_min_us": 10.687000000000001, "tflops_cold": 2.6461372812920594, "gbs_cold": 744.9475100942127}
+{"recipe": "nvfp4", "shape": "out", "M": 1, "N": 2560, "K": 6144, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13738663494586945, "cos_vs_bf16": 0.9905754923820496, "diff_vs_cutlass": 0.0, "cold_us": 11.856, "cold_min_us": 11.615, "hot_us": 10.751, "hot_min_us": 10.687000000000001, "tflops_cold": 2.6532793522267206, "gbs_cold": 746.9581646423752}
+{"recipe": "nvfp4", "shape": "out", "M": 1, "N": 2560, "K": 6144, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13738663494586945, "cos_vs_bf16": 0.9905754923820496, "diff_vs_cutlass": 0.0, "cold_us": 18.399500000000003, "cold_min_us": 17.184, "hot_us": 17.056, "hot_min_us": 16.287, "tflops_cold": 1.7096812413380795, "gbs_cold": 481.31394874860723}
+{"recipe": "nvfp4", "shape": "out", "M": 1, "N": 2560, "K": 6144, "backend": "cute-dsl", "first_call_s": 0.01, "err_vs_bf16": 0.13738663494586945, "cos_vs_bf16": 0.9905754923820496, "diff_vs_cutlass": 0.0, "cold_us": 7.76, "cold_min_us": 7.392, "hot_us": 4.6080000000000005, "hot_min_us": 4.5120000000000005, "tflops_cold": 4.053773195876289, "gbs_cold": 1141.2288659793815}
+{"recipe": "nvfp4", "shape": "out", "M": 8, "N": 2560, "K": 6144, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.13580374419689178, "cos_vs_bf16": 0.9907748699188232, "cold_us": 21.215999999999998, "cold_min_us": 20.927999999999997, "hot_us": 20.544, "hot_min_us": 20.48, "tflops_cold": 11.861719457013576, "gbs_cold": 420.2473604826547}
+{"recipe": "nvfp4", "shape": "out", "M": 8, "N": 2560, "K": 6144, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.13580374419689178, "cos_vs_bf16": 0.9907748699188232, "diff_vs_cutlass": 0.0, "cold_us": 11.888, "cold_min_us": 11.68, "hot_us": 10.783, "hot_min_us": 10.72, "tflops_cold": 21.169098250336475, "gbs_cold": 749.9973082099597}
+{"recipe": "nvfp4", "shape": "out", "M": 8, "N": 2560, "K": 6144, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13580374419689178, "cos_vs_bf16": 0.9907748699188232, "diff_vs_cutlass": 0.0, "cold_us": 11.903, "cold_min_us": 11.679, "hot_us": 10.784, "hot_min_us": 10.719, "tflops_cold": 21.142421238343275, "gbs_cold": 749.0521717214148}
+{"recipe": "nvfp4", "shape": "out", "M": 8, "N": 2560, "K": 6144, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13580374419689178, "cos_vs_bf16": 0.9907748699188232, "diff_vs_cutlass": 0.0, "cold_us": 18.671, "cold_min_us": 18.048000000000002, "hot_us": 18.368, "hot_min_us": 17.503999999999998, "tflops_cold": 13.478562476567939, "gbs_cold": 477.5302876118044}
+{"recipe": "nvfp4", "shape": "out", "M": 8, "N": 2560, "K": 6144, "backend": "cute-dsl", "first_call_s": 0.01, "err_vs_bf16": 0.13580374419689178, "cos_vs_bf16": 0.9907748699188232, "diff_vs_cutlass": 0.0, "cold_us": 8.0475, "cold_min_us": 7.615, "hot_us": 4.864, "hot_min_us": 4.832000000000001, "tflops_cold": 31.27160484622554, "gbs_cold": 1107.9177384280833}
+{"recipe": "nvfp4", "shape": "out", "M": 32, "N": 2560, "K": 6144, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.1342916041612625, "cos_vs_bf16": 0.9909814596176147, "cold_us": 21.134999999999998, "cold_min_us": 20.767, "hot_us": 20.511000000000003, "hot_min_us": 20.415, "tflops_cold": 47.62871823988645, "gbs_cold": 431.59649869884083}
+{"recipe": "nvfp4", "shape": "out", "M": 32, "N": 2560, "K": 6144, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.1342916041612625, "cos_vs_bf16": 0.9909814596176147, "diff_vs_cutlass": 0.0, "cold_us": 11.903500000000001, "cold_min_us": 11.68, "hot_us": 10.848, "hot_min_us": 10.783, "tflops_cold": 84.5661326500609, "gbs_cold": 766.3117570462468}
+{"recipe": "nvfp4", "shape": "out", "M": 32, "N": 2560, "K": 6144, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.1342916041612625, "cos_vs_bf16": 0.9909814596176147, "diff_vs_cutlass": 0.0, "cold_us": 11.952, "cold_min_us": 11.68, "hot_us": 10.815999999999999, "hot_min_us": 10.751999999999999, "tflops_cold": 84.2229718875502, "gbs_cold": 763.2021419009371}
+{"recipe": "nvfp4", "shape": "out", "M": 32, "N": 2560, "K": 6144, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.1342916041612625, "cos_vs_bf16": 0.9909814596176147, "diff_vs_cutlass": 0.0, "cold_us": 18.031, "cold_min_us": 17.024, "hot_us": 17.04, "hot_min_us": 16.319, "tflops_cold": 55.8279052742499, "gbs_cold": 505.8949586822694}
+{"recipe": "nvfp4", "shape": "out", "M": 32, "N": 2560, "K": 6144, "backend": "cute-dsl", "first_call_s": 0.01, "err_vs_bf16": 0.1342916041612625, "cos_vs_bf16": 0.9909814596176147, "diff_vs_cutlass": 0.0, "cold_us": 10.576, "cold_min_us": 10.208, "hot_us": 7.231999999999999, "hot_min_us": 7.2, "tflops_cold": 95.18087745839637, "gbs_cold": 862.499243570348}
+{"recipe": "nvfp4", "shape": "out", "M": 128, "N": 2560, "K": 6144, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.13413165509700775, "cos_vs_bf16": 0.9910049438476562, "cold_us": 21.408, "cold_min_us": 21.184, "hot_us": 20.575, "hot_min_us": 20.479, "tflops_cold": 188.08538116591927, "gbs_cold": 464.55007473841556}
+{"recipe": "nvfp4", "shape": "out", "M": 128, "N": 2560, "K": 6144, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.13413165509700775, "cos_vs_bf16": 0.9910049438476562, "diff_vs_cutlass": 0.0, "cold_us": 12.016, "cold_min_us": 11.808000000000002, "hot_us": 11.072000000000001, "hot_min_us": 10.975999999999999, "tflops_cold": 335.09752330226365, "gbs_cold": 827.6537949400799}
+{"recipe": "nvfp4", "shape": "out", "M": 128, "N": 2560, "K": 6144, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13413165509700775, "cos_vs_bf16": 0.9910049438476562, "diff_vs_cutlass": 0.0, "cold_us": 12.031500000000001, "cold_min_us": 11.872, "hot_us": 11.072000000000001, "hot_min_us": 10.975999999999999, "tflops_cold": 334.66582221668114, "gbs_cold": 826.5875410381082}
+{"recipe": "nvfp4", "shape": "out", "M": 128, "N": 2560, "K": 6144, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13413165509700775, "cos_vs_bf16": 0.9910049438476562, "diff_vs_cutlass": 0.0, "cold_us": 18.848, "cold_min_us": 17.919, "hot_us": 17.1995, "hot_min_us": 16.128, "tflops_cold": 213.63178268251272, "gbs_cold": 527.6468590831919}
+{"recipe": "nvfp4", "shape": "out", "M": 128, "N": 2560, "K": 6144, "backend": "cute-dsl", "first_call_s": 0.0, "err_vs_bf16": 0.13413165509700775, "cos_vs_bf16": 0.9910049438476562, "diff_vs_cutlass": 0.0, "cold_us": 21.231499999999997, "cold_min_us": 21.12, "hot_us": 20.927999999999997, "hot_min_us": 20.864, "tflops_cold": 189.64895744530537, "gbs_cold": 468.411935096437}
+{"recipe": "nvfp4", "shape": "out", "M": 1024, "N": 2560, "K": 6144, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.13446368277072906, "cos_vs_bf16": 0.9909662008285522, "cold_us": 24.735500000000002, "cold_min_us": 24.32, "hot_us": 25.1675, "hot_min_us": 24.703, "tflops_cold": 1302.2681862101028, "gbs_cold": 712.7078086151482}
+{"recipe": "nvfp4", "shape": "out", "M": 1024, "N": 2560, "K": 6144, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.13446368277072906, "cos_vs_bf16": 0.9909662008285522, "diff_vs_cutlass": 0.0, "cold_us": 22.527499999999996, "cold_min_us": 22.4, "hot_us": 21.823, "hot_min_us": 21.6, "tflops_cold": 1429.9080998779273, "gbs_cold": 782.5628232160693}
+{"recipe": "nvfp4", "shape": "out", "M": 1024, "N": 2560, "K": 6144, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13446368277072906, "cos_vs_bf16": 0.9909662008285522, "diff_vs_cutlass": 0.0, "cold_us": 22.527499999999996, "cold_min_us": 22.368, "hot_us": 21.807499999999997, "hot_min_us": 21.472, "tflops_cold": 1429.9080998779273, "gbs_cold": 782.5628232160693}
+{"recipe": "nvfp4", "shape": "out", "M": 1024, "N": 2560, "K": 6144, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13446368277072906, "cos_vs_bf16": 0.9909662008285522, "diff_vs_cutlass": 0.0, "cold_us": 25.375999999999998, "cold_min_us": 24.864, "hot_us": 25.456000000000003, "hot_min_us": 25.024, "tflops_cold": 1269.3984363177808, "gbs_cold": 694.7187894073141}
+{"recipe": "nvfp4", "shape": "out", "M": 1024, "N": 2560, "K": 6144, "backend": "cute-dsl", "first_call_s": 0.0, "err_vs_bf16": 0.13446368277072906, "cos_vs_bf16": 0.9909662008285522, "diff_vs_cutlass": 0.0, "cold_us": 51.6475, "cold_min_us": 50.623000000000005, "hot_us": 51.102999999999994, "hot_min_us": 48.223, "tflops_cold": 623.6943650709134, "gbs_cold": 341.33663778498476}
+{"recipe": "nvfp4", "shape": "out", "M": 4096, "N": 2560, "K": 6144, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.13437435030937195, "cos_vs_bf16": 0.9909636378288269, "cold_us": 125.63, "cold_min_us": 122.335, "hot_us": 124.2705, "hot_min_us": 121.598, "tflops_cold": 1025.6230110642362, "gbs_cold": 350.0330812703972}
+{"recipe": "nvfp4", "shape": "out", "M": 4096, "N": 2560, "K": 6144, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.13437435030937195, "cos_vs_bf16": 0.9909636378288269, "diff_vs_cutlass": 0.0, "cold_us": 118.223, "cold_min_us": 113.759, "hot_us": 114.75, "hot_min_us": 110.718, "tflops_cold": 1089.8811473232788, "gbs_cold": 371.96362805883797}
+{"recipe": "nvfp4", "shape": "out", "M": 4096, "N": 2560, "K": 6144, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13437435030937195, "cos_vs_bf16": 0.9909636378288269, "diff_vs_cutlass": 0.0, "cold_us": 118.446, "cold_min_us": 114.782, "hot_us": 115.1495, "hot_min_us": 110.398, "tflops_cold": 1087.8292122992757, "gbs_cold": 371.26332674805394}
+{"recipe": "nvfp4", "shape": "out", "M": 4096, "N": 2560, "K": 6144, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13437435030937195, "cos_vs_bf16": 0.9909636378288269, "diff_vs_cutlass": 0.0, "cold_us": 121.662, "cold_min_us": 119.32600000000001, "hot_us": 121.1175, "hot_min_us": 118.11000000000001, "tflops_cold": 1059.073653893574, "gbs_cold": 361.4493925794414}
+{"recipe": "nvfp4", "shape": "out", "M": 4096, "N": 2560, "K": 6144, "backend": "cute-dsl", "first_call_s": 0.0, "err_vs_bf16": 0.13437435030937195, "cos_vs_bf16": 0.9909636378288269, "diff_vs_cutlass": 0.0, "cold_us": 143.23000000000002, "cold_min_us": 140.926, "hot_us": 139.55, "hot_min_us": 134.462, "tflops_cold": 899.5951887174473, "gbs_cold": 307.02126649444943}
+{"recipe": "nvfp4", "shape": "gu", "M": 1, "N": 1280, "K": 2560, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.13881215453147888, "cos_vs_bf16": 0.9904030561447144, "cold_us": 10.432, "cold_min_us": 10.336, "hot_us": 10.191500000000001, "hot_min_us": 10.014999999999999, "tflops_cold": 0.6282208588957056, "gbs_cold": 177.07055214723925}
+{"recipe": "nvfp4", "shape": "gu", "M": 1, "N": 1280, "K": 2560, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.13881215453147888, "cos_vs_bf16": 0.9904030561447144, "diff_vs_cutlass": 0.0, "cold_us": 5.808, "cold_min_us": 5.568, "hot_us": 5.2955000000000005, "hot_min_us": 5.248, "tflops_cold": 1.1283746556473828, "gbs_cold": 318.04407713498625}
+{"recipe": "nvfp4", "shape": "gu", "M": 1, "N": 1280, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13881215453147888, "cos_vs_bf16": 0.9904030561447144, "diff_vs_cutlass": 0.0, "cold_us": 5.808, "cold_min_us": 5.568, "hot_us": 5.28, "hot_min_us": 5.247, "tflops_cold": 1.1283746556473828, "gbs_cold": 318.04407713498625}
+{"recipe": "nvfp4", "shape": "gu", "M": 1, "N": 1280, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13881215453147888, "cos_vs_bf16": 0.9904030561447144, "diff_vs_cutlass": 0.0, "cold_us": 10.88, "cold_min_us": 10.687999999999999, "hot_us": 10.304, "hot_min_us": 10.24, "tflops_cold": 0.6023529411764705, "gbs_cold": 169.77941176470588}
+{"recipe": "nvfp4", "shape": "gu", "M": 1, "N": 1280, "K": 2560, "backend": "cute-dsl", "first_call_s": 0.01, "err_vs_bf16": 0.13881215453147888, "cos_vs_bf16": 0.9904030561447144, "diff_vs_cutlass": 0.0, "cold_us": 3.5515, "cold_min_us": 3.424, "hot_us": 2.656, "hot_min_us": 2.592, "tflops_cold": 1.8453048007883992, "gbs_cold": 520.1182598901872}
+{"recipe": "nvfp4", "shape": "gu", "M": 8, "N": 1280, "K": 2560, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.13364742696285248, "cos_vs_bf16": 0.9910626411437988, "cold_us": 10.463999999999999, "cold_min_us": 10.399000000000001, "hot_us": 10.24, "hot_min_us": 10.078999999999999, "tflops_cold": 5.01039755351682, "gbs_cold": 179.2048929663609}
+{"recipe": "nvfp4", "shape": "gu", "M": 8, "N": 1280, "K": 2560, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.13364742696285248, "cos_vs_bf16": 0.9910626411437988, "diff_vs_cutlass": 0.0, "cold_us": 5.456, "cold_min_us": 5.248, "hot_us": 3.6005, "hot_min_us": 3.552, "tflops_cold": 9.609384164222874, "gbs_cold": 343.6950146627566}
+{"recipe": "nvfp4", "shape": "gu", "M": 8, "N": 1280, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13364742696285248, "cos_vs_bf16": 0.9910626411437988, "diff_vs_cutlass": 0.0, "cold_us": 5.488, "cold_min_us": 5.216, "hot_us": 3.6, "hot_min_us": 3.552, "tflops_cold": 9.5533527696793, "gbs_cold": 341.6909620991254}
+{"recipe": "nvfp4", "shape": "gu", "M": 8, "N": 1280, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13364742696285248, "cos_vs_bf16": 0.9910626411437988, "diff_vs_cutlass": 0.0, "cold_us": 10.88, "cold_min_us": 10.815999999999999, "hot_us": 10.304, "hot_min_us": 10.208, "tflops_cold": 4.818823529411764, "gbs_cold": 172.35294117647058}
+{"recipe": "nvfp4", "shape": "gu", "M": 8, "N": 1280, "K": 2560, "backend": "cute-dsl", "first_call_s": 0.01, "err_vs_bf16": 0.13364742696285248, "cos_vs_bf16": 0.9910626411437988, "diff_vs_cutlass": 0.0, "cold_us": 3.648, "cold_min_us": 3.5530000000000004, "hot_us": 2.7355, "hot_min_us": 2.6870000000000003, "tflops_cold": 14.371929824561404, "gbs_cold": 514.0350877192982}
+{"recipe": "nvfp4", "shape": "gu", "M": 32, "N": 1280, "K": 2560, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.1335640251636505, "cos_vs_bf16": 0.9910788536071777, "cold_us": 10.447500000000002, "cold_min_us": 10.335, "hot_us": 10.208, "hot_min_us": 10.048, "tflops_cold": 20.07324240248863, "gbs_cold": 188.6767169179229}
+{"recipe": "nvfp4", "shape": "gu", "M": 32, "N": 1280, "K": 2560, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.1335640251636505, "cos_vs_bf16": 0.9910788536071777, "diff_vs_cutlass": 0.0, "cold_us": 5.5040000000000004, "cold_min_us": 5.28, "hot_us": 3.6159999999999997, "hot_min_us": 3.5829999999999997, "tflops_cold": 38.10232558139535, "gbs_cold": 358.13953488372096}
+{"recipe": "nvfp4", "shape": "gu", "M": 32, "N": 1280, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.1335640251636505, "cos_vs_bf16": 0.9910788536071777, "diff_vs_cutlass": 0.0, "cold_us": 5.487500000000001, "cold_min_us": 5.248, "hot_us": 3.6159999999999997, "hot_min_us": 3.5829999999999997, "tflops_cold": 38.21689293849658, "gbs_cold": 359.21640091116166}
+{"recipe": "nvfp4", "shape": "gu", "M": 32, "N": 1280, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.1335640251636505, "cos_vs_bf16": 0.9910788536071777, "diff_vs_cutlass": 0.0, "cold_us": 10.911999999999999, "cold_min_us": 10.751999999999999, "hot_us": 10.336, "hot_min_us": 10.272, "tflops_cold": 19.21876832844575, "gbs_cold": 180.64516129032262}
+{"recipe": "nvfp4", "shape": "gu", "M": 32, "N": 1280, "K": 2560, "backend": "cute-dsl", "first_call_s": 0.01, "err_vs_bf16": 0.1335640251636505, "cos_vs_bf16": 0.9910788536071777, "diff_vs_cutlass": 0.0, "cold_us": 5.008, "cold_min_us": 4.8, "hot_us": 3.68, "hot_min_us": 3.648, "tflops_cold": 41.87603833865815, "gbs_cold": 393.6102236421725}
+{"recipe": "nvfp4", "shape": "gu", "M": 128, "N": 1280, "K": 2560, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.13371549546718597, "cos_vs_bf16": 0.9910609126091003, "cold_us": 10.671500000000002, "cold_min_us": 10.527999999999999, "hot_us": 10.302999999999999, "hot_min_us": 10.175, "tflops_cold": 78.6075809398866, "gbs_cold": 220.699995314623}
+{"recipe": "nvfp4", "shape": "gu", "M": 128, "N": 1280, "K": 2560, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.13371549546718597, "cos_vs_bf16": 0.9910609126091003, "diff_vs_cutlass": 0.0, "cold_us": 5.472, "cold_min_us": 5.343999999999999, "hot_us": 3.8400000000000003, "hot_min_us": 3.8080000000000003, "tflops_cold": 153.30058479532164, "gbs_cold": 430.4093567251462}
+{"recipe": "nvfp4", "shape": "gu", "M": 128, "N": 1280, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13371549546718597, "cos_vs_bf16": 0.9910609126091003, "diff_vs_cutlass": 0.0, "cold_us": 5.552, "cold_min_us": 5.3759999999999994, "hot_us": 3.8400000000000003, "hot_min_us": 3.8080000000000003, "tflops_cold": 151.09164265129684, "gbs_cold": 424.20749279538904}
+{"recipe": "nvfp4", "shape": "gu", "M": 128, "N": 1280, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13371549546718597, "cos_vs_bf16": 0.9910609126091003, "diff_vs_cutlass": 0.0, "cold_us": 11.104, "cold_min_us": 10.975999999999999, "hot_us": 10.3995, "hot_min_us": 10.272, "tflops_cold": 75.54582132564842, "gbs_cold": 212.10374639769452}
+{"recipe": "nvfp4", "shape": "gu", "M": 128, "N": 1280, "K": 2560, "backend": "cute-dsl", "first_call_s": 0.0, "err_vs_bf16": 0.13371549546718597, "cos_vs_bf16": 0.9910609126091003, "diff_vs_cutlass": 0.0, "cold_us": 10.208, "cold_min_us": 10.176, "hot_us": 9.856, "hot_min_us": 9.824, "tflops_cold": 82.176802507837, "gbs_cold": 230.72100313479623}
+{"recipe": "nvfp4", "shape": "gu", "M": 1024, "N": 1280, "K": 2560, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.13429512083530426, "cos_vs_bf16": 0.9909850358963013, "cold_us": 10.928, "cold_min_us": 10.815, "hot_us": 10.815999999999999, "hot_min_us": 10.72, "tflops_cold": 614.1001464128843, "gbs_cold": 543.484626647145}
+{"recipe": "nvfp4", "shape": "gu", "M": 1024, "N": 1280, "K": 2560, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.13429512083530426, "cos_vs_bf16": 0.9909850358963013, "diff_vs_cutlass": 0.0, "cold_us": 10.496, "cold_min_us": 10.368, "hot_us": 9.92, "hot_min_us": 9.824, "tflops_cold": 639.3756097560976, "gbs_cold": 565.8536585365854}
+{"recipe": "nvfp4", "shape": "gu", "M": 1024, "N": 1280, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13429512083530426, "cos_vs_bf16": 0.9909850358963013, "diff_vs_cutlass": 0.0, "cold_us": 10.4795, "cold_min_us": 10.368, "hot_us": 9.871500000000001, "hot_min_us": 9.824, "tflops_cold": 640.3823083162365, "gbs_cold": 566.7445965933489}
+{"recipe": "nvfp4", "shape": "gu", "M": 1024, "N": 1280, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13429512083530426, "cos_vs_bf16": 0.9909850358963013, "diff_vs_cutlass": 0.0, "cold_us": 11.4235, "cold_min_us": 11.296000000000001, "hot_us": 11.056000000000001, "hot_min_us": 10.848, "tflops_cold": 587.4632468157745, "gbs_cold": 519.9107103777301}
+{"recipe": "nvfp4", "shape": "gu", "M": 1024, "N": 1280, "K": 2560, "backend": "cute-dsl", "first_call_s": 0.0, "err_vs_bf16": 0.13429512083530426, "cos_vs_bf16": 0.9909850358963013, "diff_vs_cutlass": 0.0, "cold_us": 10.911999999999999, "cold_min_us": 10.848, "hot_us": 10.592, "hot_min_us": 10.496, "tflops_cold": 615.000586510264, "gbs_cold": 544.2815249266863}
+{"recipe": "nvfp4", "shape": "gu", "M": 4096, "N": 1280, "K": 2560, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.13428902626037598, "cos_vs_bf16": 0.990982174873352, "cold_us": 22.878999999999998, "cold_min_us": 22.4, "hot_us": 22.784, "hot_min_us": 22.176000000000002, "tflops_cold": 1173.2831679706283, "gbs_cold": 796.678176493728}
+{"recipe": "nvfp4", "shape": "gu", "M": 4096, "N": 1280, "K": 2560, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.13428902626037598, "cos_vs_bf16": 0.990982174873352, "diff_vs_cutlass": 0.0, "cold_us": 20.7675, "cold_min_us": 20.544, "hot_us": 19.967, "hot_min_us": 19.839, "tflops_cold": 1292.5747249307813, "gbs_cold": 877.67906584808}
+{"recipe": "nvfp4", "shape": "gu", "M": 4096, "N": 1280, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13428902626037598, "cos_vs_bf16": 0.990982174873352, "diff_vs_cutlass": 0.0, "cold_us": 20.704, "cold_min_us": 20.447, "hot_us": 19.904, "hot_min_us": 19.648, "tflops_cold": 1296.5391035548687, "gbs_cold": 880.370942812983}
+{"recipe": "nvfp4", "shape": "gu", "M": 4096, "N": 1280, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13428902626037598, "cos_vs_bf16": 0.990982174873352, "diff_vs_cutlass": 0.0, "cold_us": 22.880000000000003, "cold_min_us": 22.592000000000002, "hot_us": 22.799999999999997, "hot_min_us": 22.24, "tflops_cold": 1173.2318881118879, "gbs_cold": 796.6433566433565}
+{"recipe": "nvfp4", "shape": "gu", "M": 4096, "N": 1280, "K": 2560, "backend": "cute-dsl", "first_call_s": 0.0, "err_vs_bf16": 0.13428902626037598, "cos_vs_bf16": 0.990982174873352, "diff_vs_cutlass": 0.0, "cold_us": 30.191000000000003, "cold_min_us": 29.728, "hot_us": 29.791, "hot_min_us": 29.343, "tflops_cold": 889.1240965850749, "gbs_cold": 603.7295882879002}
+{"recipe": "nvfp4", "shape": "down", "M": 1, "N": 2560, "K": 640, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.13667012751102448, "cos_vs_bf16": 0.9907470941543579, "cold_us": 5.4079999999999995, "cold_min_us": 5.3759999999999994, "hot_us": 5.184, "hot_min_us": 5.023, "tflops_cold": 0.6059171597633137, "gbs_cold": 171.42751479289944}
+{"recipe": "nvfp4", "shape": "down", "M": 1, "N": 2560, "K": 640, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.13667012751102448, "cos_vs_bf16": 0.9907470941543579, "diff_vs_cutlass": 0.0, "cold_us": 2.9764999999999997, "cold_min_us": 2.943, "hot_us": 2.432, "hot_min_us": 2.399, "tflops_cold": 1.1008903074080298, "gbs_cold": 311.46648748530157}
+{"recipe": "nvfp4", "shape": "down", "M": 1, "N": 2560, "K": 640, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13667012751102448, "cos_vs_bf16": 0.9907470941543579, "diff_vs_cutlass": 0.0, "cold_us": 3.024, "cold_min_us": 2.912, "hot_us": 2.432, "hot_min_us": 2.4, "tflops_cold": 1.0835978835978837, "gbs_cold": 306.5740740740741}
+{"recipe": "nvfp4", "shape": "down", "M": 1, "N": 2560, "K": 640, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13667012751102448, "cos_vs_bf16": 0.9907470941543579, "diff_vs_cutlass": 0.0, "cold_us": 5.792000000000001, "cold_min_us": 5.696, "hot_us": 5.28, "hot_min_us": 5.247, "tflops_cold": 0.5657458563535911, "gbs_cold": 160.06215469613258}
+{"recipe": "nvfp4", "shape": "down", "M": 1, "N": 2560, "K": 640, "backend": "cute-dsl", "first_call_s": 0.01, "err_vs_bf16": 0.13667012751102448, "cos_vs_bf16": 0.9907470941543579, "diff_vs_cutlass": 0.0, "cold_us": 2.0799999999999996, "cold_min_us": 2.0149999999999997, "hot_us": 1.504, "hot_min_us": 1.472, "tflops_cold": 1.5753846153846158, "gbs_cold": 445.71153846153857}
+{"recipe": "nvfp4", "shape": "down", "M": 8, "N": 2560, "K": 640, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.13728152215480804, "cos_vs_bf16": 0.9905876517295837, "cold_us": 5.44, "cold_min_us": 5.3759999999999994, "hot_us": 5.215, "hot_min_us": 5.056, "tflops_cold": 4.818823529411764, "gbs_cold": 177.47058823529412}
+{"recipe": "nvfp4", "shape": "down", "M": 8, "N": 2560, "K": 640, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.13728152215480804, "cos_vs_bf16": 0.9905876517295837, "diff_vs_cutlass": 0.0, "cold_us": 3.1679999999999997, "cold_min_us": 2.976, "hot_us": 2.448, "hot_min_us": 2.431, "tflops_cold": 8.274747474747477, "gbs_cold": 304.74747474747477}
+{"recipe": "nvfp4", "shape": "down", "M": 8, "N": 2560, "K": 640, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13728152215480804, "cos_vs_bf16": 0.9905876517295837, "diff_vs_cutlass": 0.0, "cold_us": 3.1679999999999997, "cold_min_us": 3.008, "hot_us": 2.432, "hot_min_us": 2.4, "tflops_cold": 8.274747474747477, "gbs_cold": 304.74747474747477}
+{"recipe": "nvfp4", "shape": "down", "M": 8, "N": 2560, "K": 640, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13728152215480804, "cos_vs_bf16": 0.9905876517295837, "diff_vs_cutlass": 0.0, "cold_us": 5.824, "cold_min_us": 5.696, "hot_us": 5.28, "hot_min_us": 5.247, "tflops_cold": 4.501098901098901, "gbs_cold": 165.76923076923077}
+{"recipe": "nvfp4", "shape": "down", "M": 8, "N": 2560, "K": 640, "backend": "cute-dsl", "first_call_s": 0.01, "err_vs_bf16": 0.13728152215480804, "cos_vs_bf16": 0.9905876517295837, "diff_vs_cutlass": 0.0, "cold_us": 2.2405, "cold_min_us": 2.111, "hot_us": 1.568, "hot_min_us": 1.568, "tflops_cold": 11.700245480919438, "gbs_cold": 430.9038161124749}
+{"recipe": "nvfp4", "shape": "down", "M": 32, "N": 2560, "K": 640, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.135749951004982, "cos_vs_bf16": 0.9908007383346558, "cold_us": 5.3759999999999994, "cold_min_us": 5.343, "hot_us": 5.184, "hot_min_us": 5.12, "tflops_cold": 19.504761904761907, "gbs_cold": 204.0476190476191}
+{"recipe": "nvfp4", "shape": "down", "M": 32, "N": 2560, "K": 640, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.135749951004982, "cos_vs_bf16": 0.9908007383346558, "diff_vs_cutlass": 0.0, "cold_us": 3.072, "cold_min_us": 2.976, "hot_us": 2.528, "hot_min_us": 2.496, "tflops_cold": 34.13333333333333, "gbs_cold": 357.0833333333333}
+{"recipe": "nvfp4", "shape": "down", "M": 32, "N": 2560, "K": 640, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.135749951004982, "cos_vs_bf16": 0.9908007383346558, "diff_vs_cutlass": 0.0, "cold_us": 3.072, "cold_min_us": 2.976, "hot_us": 2.528, "hot_min_us": 2.496, "tflops_cold": 34.13333333333333, "gbs_cold": 357.0833333333333}
+{"recipe": "nvfp4", "shape": "down", "M": 32, "N": 2560, "K": 640, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.135749951004982, "cos_vs_bf16": 0.9908007383346558, "diff_vs_cutlass": 0.0, "cold_us": 5.824, "cold_min_us": 5.791, "hot_us": 5.312, "hot_min_us": 5.247, "tflops_cold": 18.004395604395604, "gbs_cold": 188.35164835164835}
+{"recipe": "nvfp4", "shape": "down", "M": 32, "N": 2560, "K": 640, "backend": "cute-dsl", "first_call_s": 0.01, "err_vs_bf16": 0.135749951004982, "cos_vs_bf16": 0.9908007383346558, "diff_vs_cutlass": 0.0, "cold_us": 2.7039999999999997, "cold_min_us": 2.592, "hot_us": 2.048, "hot_min_us": 2.0149999999999997, "tflops_cold": 38.77869822485208, "gbs_cold": 405.68047337278114}
+{"recipe": "nvfp4", "shape": "down", "M": 128, "N": 2560, "K": 640, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.13478049635887146, "cos_vs_bf16": 0.9909228086471558, "cold_us": 5.487500000000001, "cold_min_us": 5.439, "hot_us": 5.0555, "hot_min_us": 4.992, "tflops_cold": 76.43378587699316, "gbs_cold": 295.77038724373574}
+{"recipe": "nvfp4", "shape": "down", "M": 128, "N": 2560, "K": 640, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.13478049635887146, "cos_vs_bf16": 0.9909228086471558, "diff_vs_cutlass": 0.0, "cold_us": 3.136, "cold_min_us": 3.072, "hot_us": 2.6715, "hot_min_us": 2.624, "tflops_cold": 133.74693877551022, "gbs_cold": 517.5510204081633}
+{"recipe": "nvfp4", "shape": "down", "M": 128, "N": 2560, "K": 640, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13478049635887146, "cos_vs_bf16": 0.9909228086471558, "diff_vs_cutlass": 0.0, "cold_us": 3.104, "cold_min_us": 3.04, "hot_us": 2.6879999999999997, "hot_min_us": 2.624, "tflops_cold": 135.1257731958763, "gbs_cold": 522.8865979381443}
+{"recipe": "nvfp4", "shape": "down", "M": 128, "N": 2560, "K": 640, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13478049635887146, "cos_vs_bf16": 0.9909228086471558, "diff_vs_cutlass": 0.0, "cold_us": 6.08, "cold_min_us": 5.984, "hot_us": 5.343999999999999, "hot_min_us": 5.248, "tflops_cold": 68.98526315789474, "gbs_cold": 266.94736842105266}
+{"recipe": "nvfp4", "shape": "down", "M": 128, "N": 2560, "K": 640, "backend": "cute-dsl", "first_call_s": 0.01, "err_vs_bf16": 0.13478049635887146, "cos_vs_bf16": 0.9909228086471558, "diff_vs_cutlass": 0.0, "cold_us": 5.088, "cold_min_us": 4.96, "hot_us": 4.5760000000000005, "hot_min_us": 4.5440000000000005, "tflops_cold": 82.43522012578616, "gbs_cold": 318.9937106918239}
+{"recipe": "nvfp4", "shape": "down", "M": 1024, "N": 2560, "K": 640, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.1345355361700058, "cos_vs_bf16": 0.9909573197364807, "cold_us": 6.335999999999999, "cold_min_us": 6.272, "hot_us": 5.952, "hot_min_us": 5.888, "tflops_cold": 529.5838383838385, "gbs_cold": 1031.1111111111113}
+{"recipe": "nvfp4", "shape": "down", "M": 1024, "N": 2560, "K": 640, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.1345355361700058, "cos_vs_bf16": 0.9909573197364807, "diff_vs_cutlass": 0.0, "cold_us": 5.248, "cold_min_us": 5.183, "hot_us": 4.928, "hot_min_us": 4.864, "tflops_cold": 639.3756097560976, "gbs_cold": 1244.878048780488}
+{"recipe": "nvfp4", "shape": "down", "M": 1024, "N": 2560, "K": 640, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.1345355361700058, "cos_vs_bf16": 0.9909573197364807, "diff_vs_cutlass": 0.0, "cold_us": 5.28, "cold_min_us": 5.184, "hot_us": 4.9115, "hot_min_us": 4.863, "tflops_cold": 635.5006060606061, "gbs_cold": 1237.3333333333333}
+{"recipe": "nvfp4", "shape": "down", "M": 1024, "N": 2560, "K": 640, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.1345355361700058, "cos_vs_bf16": 0.9909573197364807, "diff_vs_cutlass": 0.0, "cold_us": 6.720000000000001, "cold_min_us": 6.656, "hot_us": 6.176, "hot_min_us": 6.144, "tflops_cold": 499.3219047619047, "gbs_cold": 972.190476190476}
+{"recipe": "nvfp4", "shape": "down", "M": 1024, "N": 2560, "K": 640, "backend": "cute-dsl", "first_call_s": 0.0, "err_vs_bf16": 0.1345355361700058, "cos_vs_bf16": 0.9909573197364807, "diff_vs_cutlass": 0.0, "cold_us": 5.728, "cold_min_us": 5.632, "hot_us": 5.28, "hot_min_us": 5.247, "tflops_cold": 585.7966480446927, "gbs_cold": 1140.558659217877}
+{"recipe": "nvfp4", "shape": "down", "M": 4096, "N": 2560, "K": 640, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.1343499720096588, "cos_vs_bf16": 0.9909778833389282, "cold_us": 17.152, "cold_min_us": 16.864, "hot_us": 16.799500000000002, "hot_min_us": 16.512, "tflops_cold": 782.5194029850746, "gbs_cold": 1362.3880597014925}
+{"recipe": "nvfp4", "shape": "down", "M": 4096, "N": 2560, "K": 640, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.1343499720096588, "cos_vs_bf16": 0.9909778833389282, "diff_vs_cutlass": 0.0, "cold_us": 14.432, "cold_min_us": 14.239999999999998, "hot_us": 13.632, "hot_min_us": 13.503, "tflops_cold": 930.0008869179601, "gbs_cold": 1619.1574279379158}
+{"recipe": "nvfp4", "shape": "down", "M": 4096, "N": 2560, "K": 640, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.1343499720096588, "cos_vs_bf16": 0.9909778833389282, "diff_vs_cutlass": 0.0, "cold_us": 14.447500000000002, "cold_min_us": 14.142999999999999, "hot_us": 13.6955, "hot_min_us": 13.535, "tflops_cold": 929.0031354905692, "gbs_cold": 1617.4203149333794}
+{"recipe": "nvfp4", "shape": "down", "M": 4096, "N": 2560, "K": 640, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.1343499720096588, "cos_vs_bf16": 0.9909778833389282, "diff_vs_cutlass": 0.0, "cold_us": 17.168, "cold_min_us": 16.864, "hot_us": 16.351999999999997, "hot_min_us": 16.191, "tflops_cold": 781.7901211556384, "gbs_cold": 1361.1183597390493}
+{"recipe": "nvfp4", "shape": "down", "M": 4096, "N": 2560, "K": 640, "backend": "cute-dsl", "first_call_s": 0.0, "err_vs_bf16": 0.1343499720096588, "cos_vs_bf16": 0.9909778833389282, "diff_vs_cutlass": 0.0, "cold_us": 15.536000000000001, "cold_min_us": 15.232000000000001, "hot_us": 15.2635, "hot_min_us": 14.975999999999999, "tflops_cold": 863.9143151390318, "gbs_cold": 1504.0988671472708}
+{"recipe": "mxfp8", "shape": "qkvz", "M": 1, "N": 16384, "K": 2560, "backend": "cutlass", "first_call_s": 65.11, "err_vs_bf16": 0.038015421479940414, "cos_vs_bf16": 0.9992799162864685, "cold_us": 143.47050000000002, "cold_min_us": 142.846, "hot_us": 143.23, "hot_min_us": 142.623, "tflops_cold": 0.5846921841075342, "gbs_cold": 301.7287038101909}
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:318: DSLDeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+  self.smem_capacity = utils.get_smem_capacity_in_bytes("sm_120")
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/gemm_mm_fp4_cute_dsl.py:285: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+  a_sf_ptr = make_ptr(sf_dtype, 16, cute.AddressSpace.gmem, 16)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/gemm_mm_fp4_cute_dsl.py:286: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+  b_sf_ptr = make_ptr(sf_dtype, 16, cute.AddressSpace.gmem, 16)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:522: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  self.a_layout = utils.LayoutEnum.from_tensor(a)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:523: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  self.b_layout = utils.LayoutEnum.from_tensor(b)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:524: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  self.c_layout = utils.LayoutEnum.from_tensor(c)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:2821: DSLDeprecationWarning: Migrated to examples/CuTeDSL/helpers/static_persistent_tile_scheduler.py (BSD-3). The wheel copy will be removed in a future release.
+  tile_sched_params = utils.PersistentTileSchedulerParams(
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:1120: DSLDeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator is deprecated; use cutlass.memory.SmemAllocator instead. It will be removed in a future release.
+  smem = cutlass.utils.SmemAllocator()
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+{"recipe": "mxfp8", "shape": "qkvz", "M": 1, "N": 16384, "K": 2560, "backend": "auto", "first_call_s": 0.33, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.038015421479940414, "cos_vs_bf16": 0.9992799162864685, "diff_vs_cutlass": 0.0, "cold_us": 28.7675, "cold_min_us": 28.256, "hot_us": 16.655499999999996, "hot_min_us": 16.512, "tflops_cold": 2.9160017380724774, "gbs_cold": 1504.7942295993744}
+{"recipe": "mxfp8", "shape": "qkvz", "M": 1, "N": 16384, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.038015421479940414, "cos_vs_bf16": 0.9992799162864685, "diff_vs_cutlass": 0.0, "cold_us": 28.6555, "cold_min_us": 28.288, "hot_us": 16.672, "hot_min_us": 16.575, "tflops_cold": 2.92739892865244, "gbs_cold": 1510.6757167035996}
+{"recipe": "mxfp8", "shape": "qkvz", "M": 1, "N": 16384, "K": 2560, "backend": "cudnn", "first_call_s": 0.01, "err_vs_bf16": 0.038015421479940414, "cos_vs_bf16": 0.9992799162864685, "diff_vs_cutlass": 0.0, "cold_us": 43.022999999999996, "cold_min_us": 42.719, "hot_us": 42.159499999999994, "hot_min_us": 41.919, "tflops_cold": 1.949796155544709, "gbs_cold": 1006.1866443530206}
+{"recipe": "mxfp8", "shape": "qkvz", "M": 1, "N": 16384, "K": 2560, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "qkvz", "M": 8, "N": 16384, "K": 2560, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.037861861288547516, "cos_vs_bf16": 0.9992834329605103, "cold_us": 133.7425, "cold_min_us": 133.182, "hot_us": 133.39, "hot_min_us": 132.83100000000002, "tflops_cold": 5.017766528964241, "gbs_cold": 325.5287137596501}
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+{"recipe": "mxfp8", "shape": "qkvz", "M": 8, "N": 16384, "K": 2560, "backend": "auto", "first_call_s": 0.35, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.037861861288547516, "cos_vs_bf16": 0.9992834329605103, "diff_vs_cutlass": 0.0, "cold_us": 28.6715, "cold_min_us": 28.32, "hot_us": 9.312000000000001, "hot_min_us": 9.151, "tflops_cold": 23.406122456097517, "gbs_cold": 1518.4773730010638}
+{"recipe": "mxfp8", "shape": "qkvz", "M": 8, "N": 16384, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.037861861288547516, "cos_vs_bf16": 0.9992834329605103, "diff_vs_cutlass": 0.0, "cold_us": 28.672, "cold_min_us": 28.287, "hot_us": 9.2955, "hot_min_us": 9.151, "tflops_cold": 23.405714285714286, "gbs_cold": 1518.450892857143}
+{"recipe": "mxfp8", "shape": "qkvz", "M": 8, "N": 16384, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.037861861288547516, "cos_vs_bf16": 0.9992834329605103, "diff_vs_cutlass": 0.0, "cold_us": 40.784000000000006, "cold_min_us": 40.384, "hot_us": 39.711000000000006, "hot_min_us": 39.551, "tflops_cold": 16.454703805413885, "gbs_cold": 1067.5025500196155}
+{"recipe": "mxfp8", "shape": "qkvz", "M": 8, "N": 16384, "K": 2560, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "qkvz", "M": 32, "N": 16384, "K": 2560, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.037755437195301056, "cos_vs_bf16": 0.9992872476577759, "cold_us": 112.9745, "cold_min_us": 112.511, "hot_us": 112.3345, "hot_min_us": 111.83800000000001, "tflops_cold": 23.760712019083954, "gbs_cold": 392.8923429623499}
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+{"recipe": "mxfp8", "shape": "qkvz", "M": 32, "N": 16384, "K": 2560, "backend": "auto", "first_call_s": 0.35, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.037755437195301056, "cos_vs_bf16": 0.9992872476577759, "diff_vs_cutlass": 0.0, "cold_us": 29.070999999999998, "cold_min_us": 28.512, "hot_us": 9.12, "hot_min_us": 8.992, "tflops_cold": 92.33788173781433, "gbs_cold": 1526.8417323105502}
+{"recipe": "mxfp8", "shape": "qkvz", "M": 32, "N": 16384, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.037755437195301056, "cos_vs_bf16": 0.9992872476577759, "diff_vs_cutlass": 0.0, "cold_us": 29.1675, "cold_min_us": 28.736, "hot_us": 9.12, "hot_min_us": 9.023, "tflops_cold": 92.03238398902889, "gbs_cold": 1521.790211708237}
+{"recipe": "mxfp8", "shape": "qkvz", "M": 32, "N": 16384, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.037755437195301056, "cos_vs_bf16": 0.9992872476577759, "diff_vs_cutlass": 0.0, "cold_us": 36.079499999999996, "cold_min_us": 35.808, "hot_us": 34.7675, "hot_min_us": 34.528000000000006, "tflops_cold": 74.40110201083719, "gbs_cold": 1230.2503083468455}
+{"recipe": "mxfp8", "shape": "qkvz", "M": 32, "N": 16384, "K": 2560, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "qkvz", "M": 128, "N": 16384, "K": 2560, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.03768736869096756, "cos_vs_bf16": 0.999289870262146, "cold_us": 33.551500000000004, "cold_min_us": 33.024, "hot_us": 30.991500000000002, "hot_min_us": 30.367, "tflops_cold": 320.02796417447803, "gbs_cold": 1424.2577530065716}
+{"recipe": "mxfp8", "shape": "qkvz", "M": 128, "N": 16384, "K": 2560, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.03768736869096756, "cos_vs_bf16": 0.999289870262146, "diff_vs_cutlass": 0.0, "cold_us": 31.295999999999996, "cold_min_us": 30.976, "hot_us": 29.407, "hot_min_us": 29.055999999999997, "tflops_cold": 343.09235173824135, "gbs_cold": 1526.9038854805729}
+{"recipe": "mxfp8", "shape": "qkvz", "M": 128, "N": 16384, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.03768736869096756, "cos_vs_bf16": 0.999289870262146, "diff_vs_cutlass": 0.0, "cold_us": 31.2155, "cold_min_us": 30.974999999999998, "hot_us": 29.311500000000002, "hot_min_us": 28.96, "tflops_cold": 343.9771344364178, "gbs_cold": 1530.8415370569107}
+{"recipe": "mxfp8", "shape": "qkvz", "M": 128, "N": 16384, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.03768736869096756, "cos_vs_bf16": 0.999289870262146, "diff_vs_cutlass": 0.0, "cold_us": 31.7435, "cold_min_us": 31.358999999999998, "hot_us": 20.08, "hot_min_us": 19.711, "tflops_cold": 338.2556504481232, "gbs_cold": 1505.3785499393578}
+{"recipe": "mxfp8", "shape": "qkvz", "M": 128, "N": 16384, "K": 2560, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "qkvz", "M": 1024, "N": 16384, "K": 2560, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.03768513351678848, "cos_vs_bf16": 0.9992899894714355, "cold_us": 235.0525, "cold_min_us": 233.08499999999998, "hot_us": 230.301, "hot_min_us": 223.58, "tflops_cold": 365.44748905031855, "gbs_cold": 338.27145850395124}
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+{"recipe": "mxfp8", "shape": "qkvz", "M": 1024, "N": 16384, "K": 2560, "backend": "auto", "first_call_s": 0.35, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.03768513351678848, "cos_vs_bf16": 0.9992899894714355, "diff_vs_cutlass": 0.0, "cold_us": 173.0055, "cold_min_us": 170.974, "hot_us": 167.518, "hot_min_us": 162.366, "tflops_cold": 496.51222602749624, "gbs_cold": 459.5897355864409}
+{"recipe": "mxfp8", "shape": "qkvz", "M": 1024, "N": 16384, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.03768513351678848, "cos_vs_bf16": 0.9992899894714355, "diff_vs_cutlass": 0.0, "cold_us": 173.0375, "cold_min_us": 170.78199999999998, "hot_us": 169.5495, "hot_min_us": 162.942, "tflops_cold": 496.4204055190349, "gbs_cold": 459.50474319150476}
+{"recipe": "mxfp8", "shape": "qkvz", "M": 1024, "N": 16384, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.03768513351678848, "cos_vs_bf16": 0.9992899894714355, "diff_vs_cutlass": 0.0, "cold_us": 158.078, "cold_min_us": 156.734, "hot_us": 152.4135, "hot_min_us": 147.773, "tflops_cold": 543.3984863168815, "gbs_cold": 502.9893596831944}
+{"recipe": "mxfp8", "shape": "qkvz", "M": 1024, "N": 16384, "K": 2560, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "qkvz", "M": 4096, "N": 16384, "K": 2560, "backend": "cutlass", "first_call_s": 0.01, "err_vs_bf16": 0.037663862109184265, "cos_vs_bf16": 0.9992905855178833, "cold_us": 868.342, "cold_min_us": 857.621, "hot_us": 872.581, "hot_min_us": 869.5880000000001, "tflops_cold": 395.69361343802325, "gbs_cold": 216.8326857390291}
+{"recipe": "mxfp8", "shape": "qkvz", "M": 4096, "N": 16384, "K": 2560, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.037663862109184265, "cos_vs_bf16": 0.9992905855178833, "diff_vs_cutlass": 0.0, "cold_us": 641.193, "cold_min_us": 634.2959999999999, "hot_us": 639.544, "hot_min_us": 632.9200000000001, "tflops_cold": 535.8720130756262, "gbs_cold": 293.6478221066044}
+{"recipe": "mxfp8", "shape": "qkvz", "M": 4096, "N": 16384, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.037663862109184265, "cos_vs_bf16": 0.9992905855178833, "diff_vs_cutlass": 0.0, "cold_us": 640.5195, "cold_min_us": 637.496, "hot_us": 640.9214999999999, "hot_min_us": 635.8340000000001, "tflops_cold": 536.4354772649389, "gbs_cold": 293.9565899242724}
+{"recipe": "mxfp8", "shape": "qkvz", "M": 4096, "N": 16384, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.037663862109184265, "cos_vs_bf16": 0.9992905855178833, "diff_vs_cutlass": 0.0, "cold_us": 536.681, "cold_min_us": 521.721, "hot_us": 530.8095000000001, "hot_min_us": 525.0169999999999, "tflops_cold": 640.2264728581782, "gbs_cold": 350.8321106951802}
+{"recipe": "mxfp8", "shape": "qkvz", "M": 4096, "N": 16384, "K": 2560, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "ba", "M": 1, "N": 96, "K": 2560, "backend": "cutlass", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=1, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 1, "N": 96, "K": 2560, "backend": "auto", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=1, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 1, "N": 96, "K": 2560, "backend": "b12x", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=1, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 1, "N": 96, "K": 2560, "backend": "cudnn", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=1, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 1, "N": 96, "K": 2560, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "ba", "M": 8, "N": 96, "K": 2560, "backend": "cutlass", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=8, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 8, "N": 96, "K": 2560, "backend": "auto", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=8, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 8, "N": 96, "K": 2560, "backend": "b12x", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=8, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 8, "N": 96, "K": 2560, "backend": "cudnn", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=8, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 8, "N": 96, "K": 2560, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "ba", "M": 32, "N": 96, "K": 2560, "backend": "cutlass", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=32, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 32, "N": 96, "K": 2560, "backend": "auto", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=32, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 32, "N": 96, "K": 2560, "backend": "b12x", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=32, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 32, "N": 96, "K": 2560, "backend": "cudnn", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=32, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 32, "N": 96, "K": 2560, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "ba", "M": 128, "N": 96, "K": 2560, "backend": "cutlass", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=128, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 128, "N": 96, "K": 2560, "backend": "auto", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=128, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 128, "N": 96, "K": 2560, "backend": "b12x", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=128, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 128, "N": 96, "K": 2560, "backend": "cudnn", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=128, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 128, "N": 96, "K": 2560, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "ba", "M": 1024, "N": 96, "K": 2560, "backend": "cutlass", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=1024, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 1024, "N": 96, "K": 2560, "backend": "auto", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=1024, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 1024, "N": 96, "K": 2560, "backend": "b12x", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=1024, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 1024, "N": 96, "K": 2560, "backend": "cudnn", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=1024, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 1024, "N": 96, "K": 2560, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "ba", "M": 4096, "N": 96, "K": 2560, "backend": "cutlass", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=4096, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 4096, "N": 96, "K": 2560, "backend": "auto", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=4096, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 4096, "N": 96, "K": 2560, "backend": "b12x", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=4096, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 4096, "N": 96, "K": 2560, "backend": "cudnn", "error": "ValueError: MXFP8 requires n >= 128 and k >= 128 for CUTLASS MXFP8. got m=4096, n=96, k=2560."}
+{"recipe": "mxfp8", "shape": "ba", "M": 4096, "N": 96, "K": 2560, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "out", "M": 1, "N": 2560, "K": 6144, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.03865748271346092, "cos_vs_bf16": 0.9992527961730957, "cold_us": 46.256, "cold_min_us": 45.92, "hot_us": 45.679, "hot_min_us": 45.248, "tflops_cold": 0.6800691802144586, "gbs_cold": 350.90833621584227}
+{"recipe": "mxfp8", "shape": "out", "M": 1, "N": 2560, "K": 6144, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.03865748271346092, "cos_vs_bf16": 0.9992527961730957, "diff_vs_cutlass": 0.0, "cold_us": 13.824, "cold_min_us": 13.599, "hot_us": 7.263999999999999, "hot_min_us": 7.199, "tflops_cold": 2.2755555555555556, "gbs_cold": 1174.162037037037}
+{"recipe": "mxfp8", "shape": "out", "M": 1, "N": 2560, "K": 6144, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.03865748271346092, "cos_vs_bf16": 0.9992527961730957, "diff_vs_cutlass": 0.0, "cold_us": 13.856, "cold_min_us": 13.536, "hot_us": 7.2805, "hot_min_us": 7.2, "tflops_cold": 2.2703002309468823, "gbs_cold": 1171.4503464203233}
+{"recipe": "mxfp8", "shape": "out", "M": 1, "N": 2560, "K": 6144, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.03865748271346092, "cos_vs_bf16": 0.9992527961730957, "diff_vs_cutlass": 0.0, "cold_us": 39.1515, "cold_min_us": 39.007, "hot_us": 38.623999999999995, "hot_min_us": 38.591, "tflops_cold": 0.8034757288992759, "gbs_cold": 414.58477963807263}
+{"recipe": "mxfp8", "shape": "out", "M": 1, "N": 2560, "K": 6144, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "out", "M": 8, "N": 2560, "K": 6144, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.038027338683605194, "cos_vs_bf16": 0.9992773532867432, "cold_us": 46.8155, "cold_min_us": 46.559000000000005, "hot_us": 46.462999999999994, "hot_min_us": 46.207, "tflops_cold": 5.375532462539116, "gbs_cold": 348.427507983467}
+{"recipe": "mxfp8", "shape": "out", "M": 8, "N": 2560, "K": 6144, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.038027338683605194, "cos_vs_bf16": 0.9992773532867432, "diff_vs_cutlass": 0.0, "cold_us": 14.815999999999999, "cold_min_us": 14.592, "hot_us": 11.648, "hot_min_us": 11.552, "tflops_cold": 16.985572354211666, "gbs_cold": 1100.9589632829375}
+{"recipe": "mxfp8", "shape": "out", "M": 8, "N": 2560, "K": 6144, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.038027338683605194, "cos_vs_bf16": 0.9992773532867432, "diff_vs_cutlass": 0.0, "cold_us": 14.767499999999998, "cold_min_us": 14.559000000000001, "hot_us": 11.648, "hot_min_us": 11.584000000000001, "tflops_cold": 17.041357034027428, "gbs_cold": 1104.5747756898597}
+{"recipe": "mxfp8", "shape": "out", "M": 8, "N": 2560, "K": 6144, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.038027338683605194, "cos_vs_bf16": 0.9992773532867432, "diff_vs_cutlass": 0.0, "cold_us": 39.1195, "cold_min_us": 38.976, "hot_us": 38.671, "hot_min_us": 38.559000000000005, "tflops_cold": 6.433063817277828, "gbs_cold": 416.97383657766585}
+{"recipe": "mxfp8", "shape": "out", "M": 8, "N": 2560, "K": 6144, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "out", "M": 32, "N": 2560, "K": 6144, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.03753882646560669, "cos_vs_bf16": 0.9992955923080444, "cold_us": 16.560000000000002, "cold_min_us": 16.224, "hot_us": 16.0635, "hot_min_us": 15.872, "tflops_cold": 60.78701449275361, "gbs_cold": 1001.6154589371979}
+{"recipe": "mxfp8", "shape": "out", "M": 32, "N": 2560, "K": 6144, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.03753882646560669, "cos_vs_bf16": 0.9992955923080444, "diff_vs_cutlass": 0.0, "cold_us": 15.36, "cold_min_us": 15.103, "hot_us": 12.831999999999999, "hot_min_us": 12.736, "tflops_cold": 65.536, "gbs_cold": 1079.8666666666666}
+{"recipe": "mxfp8", "shape": "out", "M": 32, "N": 2560, "K": 6144, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.03753882646560669, "cos_vs_bf16": 0.9992955923080444, "diff_vs_cutlass": 0.0, "cold_us": 15.376000000000001, "cold_min_us": 15.135, "hot_us": 12.8, "hot_min_us": 12.736, "tflops_cold": 65.46780437044744, "gbs_cold": 1078.742976066597}
+{"recipe": "mxfp8", "shape": "out", "M": 32, "N": 2560, "K": 6144, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.03753882646560669, "cos_vs_bf16": 0.9992955923080444, "diff_vs_cutlass": 0.0, "cold_us": 39.2155, "cold_min_us": 39.038999999999994, "hot_us": 38.5595, "hot_min_us": 38.462999999999994, "tflops_cold": 25.669262408996442, "gbs_cold": 422.96418507987914}
+{"recipe": "mxfp8", "shape": "out", "M": 32, "N": 2560, "K": 6144, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "out", "M": 128, "N": 2560, "K": 6144, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.037643663585186005, "cos_vs_bf16": 0.9992915391921997, "cold_us": 18.031499999999998, "cold_min_us": 17.44, "hot_us": 15.552, "hot_min_us": 15.296000000000001, "tflops_cold": 223.30542883287583, "gbs_cold": 980.8683692427144}
+{"recipe": "mxfp8", "shape": "out", "M": 128, "N": 2560, "K": 6144, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.037643663585186005, "cos_vs_bf16": 0.9992915391921997, "diff_vs_cutlass": 0.0, "cold_us": 15.743500000000001, "cold_min_us": 15.487, "hot_us": 14.5595, "hot_min_us": 14.239999999999998, "tflops_cold": 255.75836630990565, "gbs_cold": 1123.4177914694951}
+{"recipe": "mxfp8", "shape": "out", "M": 128, "N": 2560, "K": 6144, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.037643663585186005, "cos_vs_bf16": 0.9992915391921997, "diff_vs_cutlass": 0.0, "cold_us": 15.7755, "cold_min_us": 15.423, "hot_us": 14.5275, "hot_min_us": 14.399000000000001, "tflops_cold": 255.23957021964438, "gbs_cold": 1121.138981331812}
+{"recipe": "mxfp8", "shape": "out", "M": 128, "N": 2560, "K": 6144, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.037643663585186005, "cos_vs_bf16": 0.9992915391921997, "diff_vs_cutlass": 0.0, "cold_us": 40.3515, "cold_min_us": 39.872, "hot_us": 38.655, "hot_min_us": 38.559999999999995, "tflops_cold": 99.78642280956099, "gbs_cold": 438.31153736540153}
+{"recipe": "mxfp8", "shape": "out", "M": 128, "N": 2560, "K": 6144, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "out", "M": 1024, "N": 2560, "K": 6144, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.03768598288297653, "cos_vs_bf16": 0.9992896914482117, "cold_us": 99.5505, "cold_min_us": 98.687, "hot_us": 98.11, "hot_min_us": 95.807, "tflops_cold": 323.5770259315624, "gbs_cold": 280.773115152611}
+{"recipe": "mxfp8", "shape": "out", "M": 1024, "N": 2560, "K": 6144, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.03768598288297653, "cos_vs_bf16": 0.9992896914482117, "diff_vs_cutlass": 0.0, "cold_us": 77.279, "cold_min_us": 75.327, "hot_us": 73.439, "hot_min_us": 69.023, "tflops_cold": 416.8306360071947, "gbs_cold": 361.690808628476}
+{"recipe": "mxfp8", "shape": "out", "M": 1024, "N": 2560, "K": 6144, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.03768598288297653, "cos_vs_bf16": 0.9992896914482117, "diff_vs_cutlass": 0.0, "cold_us": 76.84700000000001, "cold_min_us": 75.13499999999999, "hot_us": 74.1905, "hot_min_us": 69.279, "tflops_cold": 419.1738743217041, "gbs_cold": 363.724075110284}
+{"recipe": "mxfp8", "shape": "out", "M": 1024, "N": 2560, "K": 6144, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.03768598288297653, "cos_vs_bf16": 0.9992896914482117, "diff_vs_cutlass": 0.0, "cold_us": 61.855000000000004, "cold_min_us": 59.424, "hot_us": 60.159, "hot_min_us": 56.671, "tflops_cold": 520.7704263196184, "gbs_cold": 451.8810767116643}
+{"recipe": "mxfp8", "shape": "out", "M": 1024, "N": 2560, "K": 6144, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "out", "M": 4096, "N": 2560, "K": 6144, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.03768768534064293, "cos_vs_bf16": 0.9992896914482117, "cold_us": 338.955, "cold_min_us": 336.85900000000004, "hot_us": 335.5485, "hot_min_us": 333.43600000000004, "tflops_cold": 380.13606195512676, "gbs_cold": 186.29002669970941}
+{"recipe": "mxfp8", "shape": "out", "M": 4096, "N": 2560, "K": 6144, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.03768768534064293, "cos_vs_bf16": 0.9992896914482117, "diff_vs_cutlass": 0.0, "cold_us": 252.98899999999998, "cold_min_us": 246.71699999999998, "hot_us": 245.58100000000002, "hot_min_us": 241.02100000000002, "tflops_cold": 509.30680337880307, "gbs_cold": 249.59162651340574}
+{"recipe": "mxfp8", "shape": "out", "M": 4096, "N": 2560, "K": 6144, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.03768768534064293, "cos_vs_bf16": 0.9992896914482117, "diff_vs_cutlass": 0.0, "cold_us": 254.381, "cold_min_us": 251.772, "hot_us": 247.61200000000002, "hot_min_us": 242.204, "tflops_cold": 506.51982215652896, "gbs_cold": 248.22583447663152}
+{"recipe": "mxfp8", "shape": "out", "M": 4096, "N": 2560, "K": 6144, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.03768768534064293, "cos_vs_bf16": 0.9992896914482117, "diff_vs_cutlass": 0.0, "cold_us": 230.445, "cold_min_us": 224.637, "hot_us": 221.85250000000002, "hot_min_us": 216.893, "tflops_cold": 559.1313279958341, "gbs_cold": 274.00870489704704}
+{"recipe": "mxfp8", "shape": "out", "M": 4096, "N": 2560, "K": 6144, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "gu", "M": 1, "N": 1280, "K": 2560, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.0397321991622448, "cos_vs_bf16": 0.9992151260375977, "cold_us": 13.088000000000001, "cold_min_us": 12.959999999999999, "hot_us": 12.736, "hot_min_us": 12.639, "tflops_cold": 0.5007334963325183, "gbs_cold": 258.58801955990214}
+{"recipe": "mxfp8", "shape": "gu", "M": 1, "N": 1280, "K": 2560, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.0397321991622448, "cos_vs_bf16": 0.9992151260375977, "diff_vs_cutlass": 0.0, "cold_us": 5.216, "cold_min_us": 4.96, "hot_us": 3.7279999999999998, "hot_min_us": 3.712, "tflops_cold": 1.2564417177914111, "gbs_cold": 648.8496932515337}
+{"recipe": "mxfp8", "shape": "gu", "M": 1, "N": 1280, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.0397321991622448, "cos_vs_bf16": 0.9992151260375977, "diff_vs_cutlass": 0.0, "cold_us": 5.168, "cold_min_us": 4.96, "hot_us": 3.712, "hot_min_us": 3.68, "tflops_cold": 1.2681114551083592, "gbs_cold": 654.876160990712}
+{"recipe": "mxfp8", "shape": "gu", "M": 1, "N": 1280, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.0397321991622448, "cos_vs_bf16": 0.9992151260375977, "diff_vs_cutlass": 0.0, "cold_us": 18.032000000000004, "cold_min_us": 17.919999999999998, "hot_us": 17.695, "hot_min_us": 17.567, "tflops_cold": 0.3634427684117124, "gbs_cold": 187.68855368234247}
+{"recipe": "mxfp8", "shape": "gu", "M": 1, "N": 1280, "K": 2560, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "gu", "M": 8, "N": 1280, "K": 2560, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.03754276782274246, "cos_vs_bf16": 0.9992958307266235, "cold_us": 12.48, "cold_min_us": 12.383, "hot_us": 12.064, "hot_min_us": 11.998999999999999, "tflops_cold": 4.201025641025641, "gbs_cold": 274.1025641025641}
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+{"recipe": "mxfp8", "shape": "gu", "M": 8, "N": 1280, "K": 2560, "backend": "auto", "first_call_s": 0.31, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.03754276782274246, "cos_vs_bf16": 0.9992958307266235, "diff_vs_cutlass": 0.0, "cold_us": 6.736000000000001, "cold_min_us": 6.432, "hot_us": 5.824, "hot_min_us": 5.760000000000001, "tflops_cold": 7.783372921615201, "gbs_cold": 507.8384798099762}
+{"recipe": "mxfp8", "shape": "gu", "M": 8, "N": 1280, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.03754276782274246, "cos_vs_bf16": 0.9992958307266235, "diff_vs_cutlass": 0.0, "cold_us": 6.688000000000001, "cold_min_us": 6.432, "hot_us": 5.824, "hot_min_us": 5.760000000000001, "tflops_cold": 7.839234449760765, "gbs_cold": 511.4832535885167}
+{"recipe": "mxfp8", "shape": "gu", "M": 8, "N": 1280, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.03754276782274246, "cos_vs_bf16": 0.9992958307266235, "diff_vs_cutlass": 0.0, "cold_us": 18.016000000000002, "cold_min_us": 17.919999999999998, "hot_us": 17.663999999999998, "hot_min_us": 17.6, "tflops_cold": 2.9101243339253995, "gbs_cold": 189.87566607460036}
+{"recipe": "mxfp8", "shape": "gu", "M": 8, "N": 1280, "K": 2560, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "gu", "M": 32, "N": 1280, "K": 2560, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.037560444325208664, "cos_vs_bf16": 0.9992945790290833, "cold_us": 11.008000000000001, "cold_min_us": 10.848, "hot_us": 10.5595, "hot_min_us": 10.463999999999999, "tflops_cold": 19.051162790697674, "gbs_cold": 322.09302325581393}
+{"recipe": "mxfp8", "shape": "gu", "M": 32, "N": 1280, "K": 2560, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.037560444325208664, "cos_vs_bf16": 0.9992945790290833, "diff_vs_cutlass": 0.0, "cold_us": 6.624, "cold_min_us": 6.335999999999999, "hot_us": 5.792000000000001, "hot_min_us": 5.728, "tflops_cold": 31.65990338164251, "gbs_cold": 535.2657004830918}
+{"recipe": "mxfp8", "shape": "gu", "M": 32, "N": 1280, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.037560444325208664, "cos_vs_bf16": 0.9992945790290833, "diff_vs_cutlass": 0.0, "cold_us": 6.56, "cold_min_us": 6.335, "hot_us": 5.792000000000001, "hot_min_us": 5.728, "tflops_cold": 31.968780487804878, "gbs_cold": 540.4878048780488}
+{"recipe": "mxfp8", "shape": "gu", "M": 32, "N": 1280, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.037560444325208664, "cos_vs_bf16": 0.9992945790290833, "diff_vs_cutlass": 0.0, "cold_us": 18.047, "cold_min_us": 17.951999999999998, "hot_us": 17.727, "hot_min_us": 17.663, "tflops_cold": 11.620502022496813, "gbs_cold": 196.46478639108994}
+{"recipe": "mxfp8", "shape": "gu", "M": 32, "N": 1280, "K": 2560, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "gu", "M": 128, "N": 1280, "K": 2560, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.037507764995098114, "cos_vs_bf16": 0.9992966055870056, "cold_us": 7.312, "cold_min_us": 7.072, "hot_us": 7.072, "hot_min_us": 6.976000000000001, "tflops_cold": 114.7238512035011, "gbs_cold": 553.1728665207877}
+{"recipe": "mxfp8", "shape": "gu", "M": 128, "N": 1280, "K": 2560, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.037507764995098114, "cos_vs_bf16": 0.9992966055870056, "diff_vs_cutlass": 0.0, "cold_us": 6.336, "cold_min_us": 6.112, "hot_us": 5.984, "hot_min_us": 5.92, "tflops_cold": 132.3959595959596, "gbs_cold": 638.3838383838383}
+{"recipe": "mxfp8", "shape": "gu", "M": 128, "N": 1280, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.037507764995098114, "cos_vs_bf16": 0.9992966055870056, "diff_vs_cutlass": 0.0, "cold_us": 6.336, "cold_min_us": 6.144, "hot_us": 5.9995, "hot_min_us": 5.92, "tflops_cold": 132.3959595959596, "gbs_cold": 638.3838383838383}
+{"recipe": "mxfp8", "shape": "gu", "M": 128, "N": 1280, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.037507764995098114, "cos_vs_bf16": 0.9992966055870056, "diff_vs_cutlass": 0.0, "cold_us": 18.4475, "cold_min_us": 18.24, "hot_us": 17.791999999999998, "hot_min_us": 17.728, "tflops_cold": 45.47287166282694, "gbs_cold": 219.26006233907034}
+{"recipe": "mxfp8", "shape": "gu", "M": 128, "N": 1280, "K": 2560, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "gu", "M": 1024, "N": 1280, "K": 2560, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.03772775083780289, "cos_vs_bf16": 0.9992882609367371, "cold_us": 20.991500000000002, "cold_min_us": 19.872, "hot_us": 20.799500000000002, "hot_min_us": 19.391, "tflops_cold": 319.69541957458966, "gbs_cold": 414.6440225805683}
+{"recipe": "mxfp8", "shape": "gu", "M": 1024, "N": 1280, "K": 2560, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.03772775083780289, "cos_vs_bf16": 0.9992882609367371, "diff_vs_cutlass": 0.0, "cold_us": 12.5915, "cold_min_us": 12.416, "hot_us": 12.319999999999999, "hot_min_us": 12.16, "tflops_cold": 532.9695747131001, "gbs_cold": 691.25997696859}
+{"recipe": "mxfp8", "shape": "gu", "M": 1024, "N": 1280, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.03772775083780289, "cos_vs_bf16": 0.9992882609367371, "diff_vs_cutlass": 0.0, "cold_us": 12.607999999999999, "cold_min_us": 12.416, "hot_us": 12.288, "hot_min_us": 12.127, "tflops_cold": 532.2720812182741, "gbs_cold": 690.3553299492387}
+{"recipe": "mxfp8", "shape": "gu", "M": 1024, "N": 1280, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.03772775083780289, "cos_vs_bf16": 0.9992882609367371, "diff_vs_cutlass": 0.0, "cold_us": 18.830999999999996, "cold_min_us": 18.656, "hot_us": 18.431, "hot_min_us": 18.24, "tflops_cold": 356.3744039084489, "gbs_cold": 462.21655780362175}
+{"recipe": "mxfp8", "shape": "gu", "M": 1024, "N": 1280, "K": 2560, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "gu", "M": 4096, "N": 1280, "K": 2560, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.0376100018620491, "cos_vs_bf16": 0.9992926120758057, "cold_us": 82.319, "cold_min_us": 81.69500000000001, "hot_us": 82.303, "hot_min_us": 80.766, "tflops_cold": 326.09173580825814, "gbs_cold": 299.789841956292}
+{"recipe": "mxfp8", "shape": "gu", "M": 4096, "N": 1280, "K": 2560, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.0376100018620491, "cos_vs_bf16": 0.9992926120758057, "diff_vs_cutlass": 0.0, "cold_us": 65.423, "cold_min_us": 64.479, "hot_us": 63.534000000000006, "hot_min_us": 60.831, "tflops_cold": 410.3074698500527, "gbs_cold": 377.2129067759045}
+{"recipe": "mxfp8", "shape": "gu", "M": 4096, "N": 1280, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.0376100018620491, "cos_vs_bf16": 0.9992926120758057, "diff_vs_cutlass": 0.0, "cold_us": 65.5025, "cold_min_us": 64.191, "hot_us": 65.13499999999999, "hot_min_us": 60.511, "tflops_cold": 409.80948208083663, "gbs_cold": 376.75508568375255}
+{"recipe": "mxfp8", "shape": "gu", "M": 4096, "N": 1280, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.0376100018620491, "cos_vs_bf16": 0.9992926120758057, "diff_vs_cutlass": 0.0, "cold_us": 51.647000000000006, "cold_min_us": 49.344, "hot_us": 51.694500000000005, "hot_min_us": 47.455, "tflops_cold": 519.7503359343233, "gbs_cold": 477.82833465641755}
+{"recipe": "mxfp8", "shape": "gu", "M": 4096, "N": 1280, "K": 2560, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "down", "M": 1, "N": 2560, "K": 640, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.038350604474544525, "cos_vs_bf16": 0.9992644190788269, "cold_us": 7.648000000000001, "cold_min_us": 7.518999999999999, "hot_us": 7.36, "hot_min_us": 7.328, "tflops_cold": 0.42845188284518826, "gbs_cold": 221.6762552301255}
+{"recipe": "mxfp8", "shape": "down", "M": 1, "N": 2560, "K": 640, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.038350604474544525, "cos_vs_bf16": 0.9992644190788269, "diff_vs_cutlass": 0.0, "cold_us": 2.9915000000000003, "cold_min_us": 2.784, "hot_us": 1.888, "hot_min_us": 1.856, "tflops_cold": 1.0953702156108973, "gbs_cold": 566.7324084907236}
+{"recipe": "mxfp8", "shape": "down", "M": 1, "N": 2560, "K": 640, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.038350604474544525, "cos_vs_bf16": 0.9992644190788269, "diff_vs_cutlass": 0.0, "cold_us": 3.0075000000000003, "cold_min_us": 2.816, "hot_us": 1.888, "hot_min_us": 1.8550000000000002, "tflops_cold": 1.0895428096425601, "gbs_cold": 563.7173732335826}
+{"recipe": "mxfp8", "shape": "down", "M": 1, "N": 2560, "K": 640, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.038350604474544525, "cos_vs_bf16": 0.9992644190788269, "diff_vs_cutlass": 0.0, "cold_us": 6.896, "cold_min_us": 6.784, "hot_us": 6.656, "hot_min_us": 6.592, "tflops_cold": 0.4751740139211137, "gbs_cold": 245.8497679814385}
+{"recipe": "mxfp8", "shape": "down", "M": 1, "N": 2560, "K": 640, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "down", "M": 8, "N": 2560, "K": 640, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.03819483146071434, "cos_vs_bf16": 0.9992706775665283, "cold_us": 7.6160000000000005, "cold_min_us": 7.552, "hot_us": 7.1995000000000005, "hot_min_us": 7.136, "tflops_cold": 3.442016806722689, "gbs_cold": 227.92016806722685}
+{"recipe": "mxfp8", "shape": "down", "M": 8, "N": 2560, "K": 640, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.03819483146071434, "cos_vs_bf16": 0.9992706775665283, "diff_vs_cutlass": 0.0, "cold_us": 3.088, "cold_min_us": 3.008, "hot_us": 2.48, "hot_min_us": 2.463, "tflops_cold": 8.489119170984456, "gbs_cold": 562.1243523316062}
+{"recipe": "mxfp8", "shape": "down", "M": 8, "N": 2560, "K": 640, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.03819483146071434, "cos_vs_bf16": 0.9992706775665283, "diff_vs_cutlass": 0.0, "cold_us": 3.12, "cold_min_us": 3.04, "hot_us": 2.464, "hot_min_us": 2.464, "tflops_cold": 8.402051282051282, "gbs_cold": 556.3589743589744}
+{"recipe": "mxfp8", "shape": "down", "M": 8, "N": 2560, "K": 640, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.03819483146071434, "cos_vs_bf16": 0.9992706775665283, "diff_vs_cutlass": 0.0, "cold_us": 6.88, "cold_min_us": 6.751, "hot_us": 6.656, "hot_min_us": 6.592, "tflops_cold": 3.810232558139535, "gbs_cold": 252.30232558139534}
+{"recipe": "mxfp8", "shape": "down", "M": 8, "N": 2560, "K": 640, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "down", "M": 32, "N": 2560, "K": 640, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.03799990937113762, "cos_vs_bf16": 0.9992780089378357, "cold_us": 6.624, "cold_min_us": 6.528, "hot_us": 6.319999999999999, "hot_min_us": 6.239, "tflops_cold": 15.829951690821256, "gbs_cold": 282.9951690821256}
+{"recipe": "mxfp8", "shape": "down", "M": 32, "N": 2560, "K": 640, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.03799990937113762, "cos_vs_bf16": 0.9992780089378357, "diff_vs_cutlass": 0.0, "cold_us": 3.264, "cold_min_us": 3.1679999999999997, "hot_us": 2.784, "hot_min_us": 2.719, "tflops_cold": 32.12549019607843, "gbs_cold": 574.3137254901961}
+{"recipe": "mxfp8", "shape": "down", "M": 32, "N": 2560, "K": 640, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.03799990937113762, "cos_vs_bf16": 0.9992780089378357, "diff_vs_cutlass": 0.0, "cold_us": 3.232, "cold_min_us": 3.1670000000000003, "hot_us": 2.784, "hot_min_us": 2.72, "tflops_cold": 32.443564356435644, "gbs_cold": 580.0}
+{"recipe": "mxfp8", "shape": "down", "M": 32, "N": 2560, "K": 640, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.03799990937113762, "cos_vs_bf16": 0.9992780089378357, "diff_vs_cutlass": 0.0, "cold_us": 6.896, "cold_min_us": 6.816, "hot_us": 6.688000000000001, "hot_min_us": 6.656, "tflops_cold": 15.205568445475638, "gbs_cold": 271.8329466357309}
+{"recipe": "mxfp8", "shape": "down", "M": 32, "N": 2560, "K": 640, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "down", "M": 128, "N": 2560, "K": 640, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.03774647414684296, "cos_vs_bf16": 0.999287486076355, "cold_us": 4.064, "cold_min_us": 3.8400000000000003, "hot_us": 3.68, "hot_min_us": 3.552, "tflops_cold": 103.20629921259842, "gbs_cold": 597.7952755905512}
+{"recipe": "mxfp8", "shape": "down", "M": 128, "N": 2560, "K": 640, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.03774647414684296, "cos_vs_bf16": 0.999287486076355, "diff_vs_cutlass": 0.0, "cold_us": 3.456, "cold_min_us": 3.264, "hot_us": 3.1679999999999997, "hot_min_us": 3.1350000000000002, "tflops_cold": 121.36296296296297, "gbs_cold": 702.9629629629629}
+{"recipe": "mxfp8", "shape": "down", "M": 128, "N": 2560, "K": 640, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.03774647414684296, "cos_vs_bf16": 0.999287486076355, "diff_vs_cutlass": 0.0, "cold_us": 3.424, "cold_min_us": 3.264, "hot_us": 3.1679999999999997, "hot_min_us": 3.104, "tflops_cold": 122.49719626168225, "gbs_cold": 709.5327102803739}
+{"recipe": "mxfp8", "shape": "down", "M": 128, "N": 2560, "K": 640, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.03774647414684296, "cos_vs_bf16": 0.999287486076355, "diff_vs_cutlass": 0.0, "cold_us": 7.088, "cold_min_us": 6.976000000000001, "hot_us": 6.688000000000001, "hot_min_us": 6.655, "tflops_cold": 59.17471783295711, "gbs_cold": 342.7539503386005}
+{"recipe": "mxfp8", "shape": "down", "M": 128, "N": 2560, "K": 640, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "down", "M": 1024, "N": 2560, "K": 640, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.03769330307841301, "cos_vs_bf16": 0.9992895126342773, "cold_us": 11.168000000000001, "cold_min_us": 10.944, "hot_us": 10.848, "hot_min_us": 10.719, "tflops_cold": 300.451575931232, "gbs_cold": 681.2607449856732}
+{"recipe": "mxfp8", "shape": "down", "M": 1024, "N": 2560, "K": 640, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.03769330307841301, "cos_vs_bf16": 0.9992895126342773, "diff_vs_cutlass": 0.0, "cold_us": 8.064, "cold_min_us": 7.808, "hot_us": 7.856, "hot_min_us": 7.744, "tflops_cold": 416.1015873015873, "gbs_cold": 943.4920634920635}
+{"recipe": "mxfp8", "shape": "down", "M": 1024, "N": 2560, "K": 640, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.03769330307841301, "cos_vs_bf16": 0.9992895126342773, "diff_vs_cutlass": 0.0, "cold_us": 8.048, "cold_min_us": 7.904, "hot_us": 7.808, "hot_min_us": 7.712, "tflops_cold": 416.9288270377734, "gbs_cold": 945.3677932405567}
+{"recipe": "mxfp8", "shape": "down", "M": 1024, "N": 2560, "K": 640, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.03769330307841301, "cos_vs_bf16": 0.9992895126342773, "diff_vs_cutlass": 0.0, "cold_us": 8.08, "cold_min_us": 7.967999999999999, "hot_us": 7.888, "hot_min_us": 7.712, "tflops_cold": 415.27762376237627, "gbs_cold": 941.6237623762377}
+{"recipe": "mxfp8", "shape": "down", "M": 1024, "N": 2560, "K": 640, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+{"recipe": "mxfp8", "shape": "down", "M": 4096, "N": 2560, "K": 640, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.03770224004983902, "cos_vs_bf16": 0.9992891550064087, "cold_us": 35.168000000000006, "cold_min_us": 34.848, "hot_us": 34.336, "hot_min_us": 34.01499999999999, "tflops_cold": 381.64731574158316, "gbs_cold": 721.2374886260235}
+{"recipe": "mxfp8", "shape": "down", "M": 4096, "N": 2560, "K": 640, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cutlass", "cudnn"], "err_vs_bf16": 0.03770224004983902, "cos_vs_bf16": 0.9992891550064087, "diff_vs_cutlass": 0.0, "cold_us": 27.5355, "cold_min_us": 26.208, "hot_us": 26.095999999999997, "hot_min_us": 24.192, "tflops_cold": 487.4352308837682, "gbs_cold": 921.1555991356612}
+{"recipe": "mxfp8", "shape": "down", "M": 4096, "N": 2560, "K": 640, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.03770224004983902, "cos_vs_bf16": 0.9992891550064087, "diff_vs_cutlass": 0.0, "cold_us": 27.534999999999997, "cold_min_us": 24.639000000000003, "hot_us": 25.567, "hot_min_us": 22.464000000000002, "tflops_cold": 487.44408207735614, "gbs_cold": 921.1723261303796}
+{"recipe": "mxfp8", "shape": "down", "M": 4096, "N": 2560, "K": 640, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.03770224004983902, "cos_vs_bf16": 0.9992891550064087, "diff_vs_cutlass": 0.0, "cold_us": 23.7755, "cold_min_us": 23.456, "hot_us": 23.1995, "hot_min_us": 22.944, "tflops_cold": 564.5211583352611, "gbs_cold": 1066.8326638766798}
+{"recipe": "mxfp8", "shape": "down", "M": 4096, "N": 2560, "K": 640, "backend": "cute-dsl", "error": "BackendSupportedError: mm_mxfp8 does not support backend 'cute-dsl' with capability 120"}
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 21:08:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+wrote /out/results.json (300 rows)
+nanobind: leaked 600 instances!
+ - leaked instance 0x3a836da0 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x33baa9c0 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x3a174260 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x7177ce451148 of type "cudnn._compiled_module._OrderedBindingSchema"
+ - leaked instance 0x3a375d00 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x3a317950 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x7177ce60f548 of type "cudnn._compiled_module._OrderedBindingSchema"
+ - leaked instance 0x2f8a9ce0 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x7177fc200f78 of type "cudnn._compiled_module.DeclaredLayout"
+ - leaked instance 0x3a83c150 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x7177fc63d1b8 of type "cudnn._compiled_module.DeclaredLayout"
+ - leaked instance 0x3aa0e0e0 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x335c71a0 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x30e0c8c0 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x2dc02580 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x39e35740 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x3389d900 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x3046e040 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x2e507fa0 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x7177ce646a18 of type "cudnn._compiled_module.DeclaredLayout"
+ - ... skipped remainder
+nanobind: leaked 438 keep_alive records!
+nanobind: leaked 14 types!
+ - leaked type "diagonal_alignment"
+ - leaked type "cudnn._compiled_module._OrderedBindingSchema"
+ - leaked type "reshape_mode"
+ - leaked type "build_plan_policy"
+ - leaked type "cudnn._compiled_module.tensor"
+ - leaked type "knob_type"
+ - leaked type "tensor_reordering"
+ - leaked type "cudnn._compiled_module.backend_graph"
+ - leaked type "moe_grouped_matmul_mode"
+ - leaked type "attention_implementation"
+ - ... skipped remainder
+nanobind: leaked 180 functions!
+ - leaked function "leaky_relu"
+ - leaked function "build_operation_graph"
+ - leaked function "moe_grouped_matmul"
+ - leaked function "set_ragged_offset"
+ - leaked function "gelu_approx_tanh_backward"
+ - leaked function "add_square"
+ - leaked function "genstats"
+ - leaked function "__int__"
+ - leaked function "min"
+ - leaked function "_execute_ordered"
+ - ... skipped remainder
+nanobind: this is likely caused by a reference counting issue in the binding code.
+See https://nanobind.readthedocs.io/en/latest/refleaks.html

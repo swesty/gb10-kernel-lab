@@ -1,0 +1,114 @@
+{
+ "environment": {
+  "flashinfer": "0.7.8",
+  "torch": "2.13.0+cu130",
+  "torch_cuda": "13.0",
+  "cudnn": 92000,
+  "python": "3.12.3",
+  "host": "252152ed7991",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "cc": "12.0",
+  "sm_count": 188,
+  "l2_bytes": 134217728,
+  "mem_available_gib": 159.1,
+  "env": {
+   "CUDA_VERSION": "13.0.2",
+   "FLASHINFER_WORKSPACE_BASE": "/cache/fi-src-fd2ac6612b-rn0",
+   "CUDA_HOME": "/usr/local/cuda",
+   "FLASHINFER_NVCC_THREADS": "1",
+   "FLASHINFER_JIT_PREBUILD_MAX_JOBS": "4",
+   "CUTE_DSL_CACHE_DIR": "/cache/fi-src-fd2ac6612b-rn0/.cache/flashinfer/cute_dsl"
+  },
+  "cudnn_py": "1.35.1",
+  "cutlass_py": "4.9.0",
+  "tvm_ffi_py": "0.1.11",
+  "dist:nvidia-cutlass-dsl": "4.9.0",
+  "dist:nvidia-cudnn-frontend": "1.35.1",
+  "dist:nvidia-cudnn-cu13": "9.20.0.48",
+  "dist:apache-tvm-ffi": "0.1.11",
+  "dist:flashinfer-python": "0.7.8",
+  "driver": "595.104.02, 3090 MHz, 2767 MHz"
+ },
+ "rows": [
+  {
+   "recipe": "nvfp4",
+   "M": 1,
+   "backend": "b12x",
+   "A_cold_cupti": 11.8395,
+   "B_cold_events": 14.368000440299511,
+   "C_hot_cupti": 10.656,
+   "D_by_hand": 59.35999937355518,
+   "E_by_hand_sleep": 128.9760023355484
+  },
+  {
+   "recipe": "nvfp4",
+   "M": 1,
+   "backend": "cudnn",
+   "A_cold_cupti": 18.272,
+   "B_cold_events": 18.687999807298183,
+   "C_hot_cupti": 17.552,
+   "D_by_hand": 76.89599692821503,
+   "E_by_hand_sleep": 156.71999752521515
+  },
+  {
+   "recipe": "nvfp4",
+   "M": 4096,
+   "backend": "b12x",
+   "A_cold_cupti": 114.66999999999999,
+   "B_cold_events": 106.84800148010254,
+   "C_hot_cupti": 110.09450000000001,
+   "D_by_hand": 165.74399918317795,
+   "E_by_hand_sleep": 227.10400074720383
+  },
+  {
+   "recipe": "nvfp4",
+   "M": 4096,
+   "backend": "cudnn",
+   "A_cold_cupti": 119.6785,
+   "B_cold_events": 110.1599968969822,
+   "C_hot_cupti": 114.846,
+   "D_by_hand": 183.32800269126892,
+   "E_by_hand_sleep": 255.98400831222534
+  },
+  {
+   "recipe": "mxfp8",
+   "M": 1,
+   "backend": "b12x",
+   "A_cold_cupti": 13.568,
+   "B_cold_events": 16.40000008046627,
+   "C_hot_cupti": 7.296,
+   "D_by_hand": 62.00000084936619,
+   "E_by_hand_sleep": 129.2480006814003
+  },
+  {
+   "recipe": "mxfp8",
+   "M": 1,
+   "backend": "cudnn",
+   "A_cold_cupti": 39.1995,
+   "B_cold_events": 41.071999818086624,
+   "C_hot_cupti": 38.6875,
+   "D_by_hand": 99.56799820065498,
+   "E_by_hand_sleep": 173.10399562120438
+  },
+  {
+   "recipe": "mxfp8",
+   "M": 4096,
+   "backend": "b12x",
+   "A_cold_cupti": 249.22850000000003,
+   "B_cold_events": 236.9919940829277,
+   "C_hot_cupti": 243.565,
+   "D_by_hand": 298.8480031490326,
+   "E_by_hand_sleep": 359.26400125026703
+  },
+  {
+   "recipe": "mxfp8",
+   "M": 4096,
+   "backend": "cudnn",
+   "A_cold_cupti": 229.9965,
+   "B_cold_events": 215.03999829292297,
+   "C_hot_cupti": 217.213,
+   "D_by_hand": 293.15200448036194,
+   "E_by_hand_sleep": 361.88800632953644
+  }
+ ]
+}

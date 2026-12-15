@@ -1,0 +1,14 @@
+[19:36:24] tree /tmp/fi1265/tree-raster (2d83e6efd SHA-1265 experiment: FI3170_RASTER_N switch in Sm120B12xBlockScaledDenseGemmKernel._compute_grid)
+[19:38:23] place-time-nvfp4-rn0 exit=0
+[19:40:23] place-time-nvfp4-rn1 exit=0
+[19:42:22] place-time-mxfp8-rn0 exit=0
+[19:44:21] place-time-mxfp8-rn1 exit=0
+[19:46:45] place-ncu-nvfp4-rn0 exit=0
+[19:49:10] place-ncu-nvfp4-rn1 exit=0
+[19:51:37] place-ncu-mxfp8-rn0 exit=0
+[19:54:02] place-ncu-mxfp8-rn1 exit=0
+[19:56:55] sweep-r1-rn0 exit=0
+[19:59:48] sweep-r1-rn1 exit=0
+[20:02:39] sweep-r2-rn0 exit=0
+[20:05:32] sweep-r2-rn1 exit=0
+[20:05:32] DONE

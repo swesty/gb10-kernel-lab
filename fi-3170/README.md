@@ -9,6 +9,10 @@ audit) and the issues filed from it. Measured on 2026-12-14 and 15.
 | DGX Spark | GB10, sm_121, 48 SMs, 24 MB L2, driver 580.178.04 | FlashInfer 0.7.7 (PyPI, JIT only), nvidia-cutlass-dsl 4.9.0, cuDNN 9.20 + cudnn-frontend 1.35.1, torch 2.13.0+cu130, CUDA 13.0.2, Python 3.12.3 |
 | workstation | RTX PRO 6000 Blackwell Workstation Edition, sm_120, 188 SMs, 128 MB L2, driver 595.104.02 | the same, from `vllm/vllm-openai:v0.30.0` with the same installs on top |
 
+> **Correction (2026-12-15):** the sm_120 sweep `results/fi-077-sm120` is about 3.6x too high in absolute terms
+> (a `torch.profiler` artifact on that machine; ratios unchanged). See [`sm120-recheck/`](sm120-recheck/). `fi_gemm_backends.py`
+> here is the fixed version (no profiler before timing); the GB10 results were not affected.
+
 Every run used a throwaway container; FlashInfer's prebuilt `flashinfer-jit-cache` / `flashinfer-cubin` from the
 base image were removed so nothing came from an older AOT build. GPU clocks were not locked.
 
@@ -25,6 +29,9 @@ base image were removed so nothing came from an older AOT build. GPU clocks were
 | `bisect-ima.sh` | bisects which earlier test file the order-dependent illegal memory access needs |
 | `junit_triage.py`, `compare_junit.py` | group pytest failures by message; compare two GPUs test by test |
 | `results/` | raw output of every run (JSON, JSONL, junit XML, logs, pip freezes, host state) |
+| [`pr-9457/`](pr-9457/) | #9457 tested on GB10, and the cause of b12x's large-M spread (placement) |
+| [`tile-order/`](tile-order/) | b12x dense GEMM tile order on FlashInfer main, GB10 and sm_120 |
+| [`sm120-recheck/`](sm120-recheck/) | the corrected sm_120 sweep |
 
 ## Results
 
