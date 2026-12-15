@@ -1,0 +1,54 @@
+{
+ "environment": {
+  "flashinfer": "0.7.8",
+  "torch": "2.13.0+cu130",
+  "torch_cuda": "13.0",
+  "cudnn": 92000,
+  "python": "3.12.3",
+  "host": "5d932bff4ed7",
+  "gpu": "NVIDIA GB10",
+  "cc": "12.1",
+  "sm_count": 48,
+  "l2_bytes": 25165824,
+  "mem_available_gib": 118.1,
+  "env": {
+   "CUDA_VERSION": "13.0.2",
+   "FLASHINFER_CUDA_ARCH_LIST": "12.1a",
+   "FLASHINFER_WORKSPACE_BASE": "/cache/fi-src-395df1e2b7",
+   "FLASHINFER_NVCC_THREADS": "1",
+   "FLASHINFER_JIT_PREBUILD_MAX_JOBS": "4",
+   "CUTE_DSL_CACHE_DIR": "/cache/fi-src-395df1e2b7/.cache/flashinfer/cute_dsl"
+  },
+  "cudnn_py": "1.35.1",
+  "cutlass_py": "4.9.0",
+  "tvm_ffi_py": "0.1.11",
+  "dist:nvidia-cutlass-dsl": "4.9.0",
+  "dist:nvidia-cudnn-frontend": "1.35.1",
+  "dist:nvidia-cudnn-cu13": "9.20.0.48",
+  "dist:apache-tvm-ffi": "0.1.11",
+  "dist:flashinfer-python": "0.7.8",
+  "driver": "580.178.04, 3003 MHz, 208 MHz"
+ },
+ "results": [
+  {
+   "recipe": "nvfp4",
+   "shape": "out",
+   "M": 4096,
+   "N": 2560,
+   "K": 6144,
+   "backend": "b12x",
+   "first_call_s": 0.56,
+   "err_vs_bf16": 0.13453873991966248,
+   "cos_vs_bf16": 0.990964949131012,
+   "kernels": [
+    "kernel_cutlass_kernel_flashinfergemmkernelsdense_blockscaled_gemm_sm120_b12xDenseGemmKernel_object_at__CopyAtom_ThrID10_TVLayoutSrc11638401_TVLayoutDst11638401_Valuetypef4E2M1FN_tensor00o_0"
+   ],
+   "cold_us": 398.38,
+   "cold_min_us": 390.172,
+   "hot_us": 367.37649999999996,
+   "hot_min_us": 362.43399999999997,
+   "tflops_cold": 323.43244861689845,
+   "gbs_cold": 110.38369396054019
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+image: sha256:06e0b04bcba1de0a20213324989595fd3c70013a287b7e2fb3d8671377b5e12b  flashinfer: src-2bfec9d93d  args: --recipes nvfp4 --shapes ba,out --ms 8,4096 --iters 50
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_gather_grouped_gemm_act_fusion.py:4208: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell/moe_w4a16_kernel.py:3428: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:29: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  a_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:31: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  b_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:34: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:968: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  a_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:970: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  b_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:450: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  epi_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2720: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:120: DSLDeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+  _SMEM_CAPACITY_BYTES = cutlass.utils.get_smem_capacity_in_bytes("sm_100")
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/grouped_gemm_masked_rubin.py:218: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95: DSLDeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+/usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6: DSLDeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+/usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/delta_rule_dsl/delta_rule_sm120.py:9: DSLDeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+/usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55: DSLDeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+/usr/local/lib/python3.12/dist-packages/flashinfer/cute_dsl/availability.py:136: DSLDeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+  from cutlass.base_dsl.arch import Arch
+flashinfer from source: 0.7.8 /usr/local/lib/python3.12/dist-packages/flashinfer
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_gather_grouped_gemm_act_fusion.py:4208: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/blackwell/moe_w4a16_kernel.py:3428: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:29: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  a_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:31: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  b_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:34: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:968: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  a_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:970: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  b_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:450: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  epi_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2720: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:120: DSLDeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+  _SMEM_CAPACITY_BYTES = cutlass.utils.get_smem_capacity_in_bytes("sm_100")
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/grouped_gemm_masked_rubin.py:218: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95: DSLDeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+/usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6: DSLDeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+/usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/delta_rule_dsl/delta_rule_sm120.py:9: DSLDeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+/usr/local/lib/python3.12/dist-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55: DSLDeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+/usr/local/lib/python3.12/dist-packages/flashinfer/cute_dsl/availability.py:136: DSLDeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+  from cutlass.base_dsl.arch import Arch
+{"flashinfer": "0.7.8", "torch": "2.13.0+cu130", "torch_cuda": "13.0", "cudnn": 92000, "python": "3.12.3", "host": "3263554ff3f0", "gpu": "NVIDIA GB10", "cc": "12.1", "sm_count": 48, "l2_bytes": 25165824, "mem_available_gib": 118.1, "env": {"CUDA_VERSION": "13.0.2", "FLASHINFER_CUDA_ARCH_LIST": "12.1a", "FLASHINFER_WORKSPACE_BASE": "/cache/fi-src-2bfec9d93d", "FLASHINFER_NVCC_THREADS": "1", "FLASHINFER_JIT_PREBUILD_MAX_JOBS": "4", "CUTE_DSL_CACHE_DIR": "/cache/fi-src-2bfec9d93d/.cache/flashinfer/cute_dsl"}, "cudnn_py": "1.35.1", "cutlass_py": "4.9.0", "tvm_ffi_py": "0.1.11", "dist:nvidia-cutlass-dsl": "4.9.0", "dist:nvidia-cudnn-frontend": "1.35.1", "dist:nvidia-cudnn-cu13": "9.20.0.48", "dist:apache-tvm-ffi": "0.1.11", "dist:flashinfer-python": "0.7.8", "driver": "580.178.04, 3003 MHz, 208 MHz"}
+USDT:2026-12-15 18:34:57 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 18:34:57 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "ba", "M": 8, "N": 96, "K": 2560, "backend": "cutlass", "first_call_s": 154.85, "err_vs_bf16": 0.1281462013721466, "cos_vs_bf16": 0.9917613863945007, "cold_us": 11.969000000000001, "cold_min_us": 11.776, "hot_us": 11.424499999999998, "hot_min_us": 11.392, "tflops_cold": 0.3285286991394435, "gbs_cold": 12.640655025482495}
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:318: DSLDeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+  self.smem_capacity = utils.get_smem_capacity_in_bytes("sm_120")
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/gemm_mm_fp4_cute_dsl.py:446: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+  a_sf_ptr = make_ptr(sf_dtype, 16, cute.AddressSpace.gmem, 16)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/gemm_mm_fp4_cute_dsl.py:447: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+  b_sf_ptr = make_ptr(sf_dtype, 16, cute.AddressSpace.gmem, 16)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:522: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  self.a_layout = utils.LayoutEnum.from_tensor(a)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:523: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  self.b_layout = utils.LayoutEnum.from_tensor(b)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:524: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  self.c_layout = utils.LayoutEnum.from_tensor(c)
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:2823: DSLDeprecationWarning: Migrated to examples/CuTeDSL/helpers/static_persistent_tile_scheduler.py (BSD-3). The wheel copy will be removed in a future release.
+  tile_sched_params = utils.PersistentTileSchedulerParams(
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/dense_blockscaled_gemm_sm120_b12x.py:1120: DSLDeprecationWarning: cutlass.utils.smem_allocator.SmemAllocator is deprecated; use cutlass.memory.SmemAllocator instead. It will be removed in a future release.
+  smem = cutlass.utils.SmemAllocator()
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+USDT:2026-12-15 18:34:58 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 18:34:58 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "ba", "M": 8, "N": 96, "K": 2560, "backend": "auto", "first_call_s": 0.46, "auto_list": ["b12x", "cudnn", "cutlass"], "err_vs_bf16": 0.1281462013721466, "cos_vs_bf16": 0.9917613863945007, "diff_vs_cutlass": 0.0, "cold_us": 6.064, "cold_min_us": 5.92, "hot_us": 4.064, "hot_min_us": 4.0, "tflops_cold": 0.64844327176781, "gbs_cold": 24.949868073878626}
+USDT:2026-12-15 18:34:58 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 18:34:58 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "ba", "M": 8, "N": 96, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.1281462013721466, "cos_vs_bf16": 0.9917613863945007, "diff_vs_cutlass": 0.0, "cold_us": 6.048, "cold_min_us": 5.92, "hot_us": 4.096, "hot_min_us": 4.0, "tflops_cold": 0.6501587301587302, "gbs_cold": 25.015873015873016}
+USDT:2026-12-15 18:34:58 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 18:34:58 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "ba", "M": 8, "N": 96, "K": 2560, "backend": "cudnn", "first_call_s": 0.34, "err_vs_bf16": 0.1281462013721466, "cos_vs_bf16": 0.9917613863945007, "diff_vs_cutlass": 0.0, "cold_us": 12.448, "cold_min_us": 12.257, "hot_us": 11.68, "hot_min_us": 11.616, "tflops_cold": 0.31588688946015425, "gbs_cold": 12.154241645244216}
+/usr/local/lib/python3.12/dist-packages/flashinfer/cute_dsl/availability.py:136: DSLDeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+  from cutlass.base_dsl.arch import Arch
+{"recipe": "nvfp4", "shape": "ba", "M": 8, "N": 96, "K": 2560, "backend": "cute-dsl", "error": "ValueError: SM12x cute-dsl requires M > 0, N % 64 = 0, K % 64 = 0"}
+USDT:2026-12-15 18:34:58 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 18:34:58 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "ba", "M": 4096, "N": 96, "K": 2560, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.13474416732788086, "cos_vs_bf16": 0.9909218549728394, "cold_us": 30.5095, "cold_min_us": 29.821, "hot_us": 14.64, "hot_min_us": 14.08, "tflops_cold": 65.98816499778758, "gbs_cold": 223.63237680066865}
+USDT:2026-12-15 18:34:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 18:34:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "ba", "M": 4096, "N": 96, "K": 2560, "backend": "auto", "first_call_s": 0.35, "auto_list": ["b12x", "cudnn", "cutlass"], "err_vs_bf16": 0.13474416732788086, "cos_vs_bf16": 0.9909218549728394, "diff_vs_cutlass": 0.0, "cold_us": 31.488000000000003, "cold_min_us": 30.656, "hot_us": 11.936, "hot_min_us": 11.808000000000002, "tflops_cold": 63.93756097560975, "gbs_cold": 216.68292682926827}
+USDT:2026-12-15 18:34:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 18:34:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "ba", "M": 4096, "N": 96, "K": 2560, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13474416732788086, "cos_vs_bf16": 0.9909218549728394, "diff_vs_cutlass": 0.0, "cold_us": 31.504, "cold_min_us": 30.816, "hot_us": 11.968, "hot_min_us": 11.84, "tflops_cold": 63.90508887760284, "gbs_cold": 216.57287963433214}
+USDT:2026-12-15 18:34:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 18:34:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "ba", "M": 4096, "N": 96, "K": 2560, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13474416732788086, "cos_vs_bf16": 0.9909218549728394, "diff_vs_cutlass": 0.0, "cold_us": 30.657, "cold_min_us": 30.081, "hot_us": 14.832, "hot_min_us": 13.984, "tflops_cold": 65.67067619140816, "gbs_cold": 222.5564145219689}
+{"recipe": "nvfp4", "shape": "ba", "M": 4096, "N": 96, "K": 2560, "backend": "cute-dsl", "error": "ValueError: SM12x cute-dsl requires M > 0, N % 64 = 0, K % 64 = 0"}
+USDT:2026-12-15 18:34:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 18:34:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "out", "M": 8, "N": 2560, "K": 6144, "backend": "cutlass", "first_call_s": 0.0, "err_vs_bf16": 0.13287249207496643, "cos_vs_bf16": 0.9911572933197021, "cold_us": 44.479, "cold_min_us": 43.04, "hot_us": 35.8875, "hot_min_us": 34.209, "tflops_cold": 5.657911373906788, "gbs_cold": 200.45342746014973}
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+USDT:2026-12-15 18:34:59 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 18:34:59 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "out", "M": 8, "N": 2560, "K": 6144, "backend": "auto", "first_call_s": 0.3, "auto_list": ["b12x", "cudnn", "cutlass"], "err_vs_bf16": 0.13287249207496643, "cos_vs_bf16": 0.9911572933197021, "diff_vs_cutlass": 0.0, "cold_us": 41.8715, "cold_min_us": 41.024, "hot_us": 17.951999999999998, "hot_min_us": 17.729000000000003, "tflops_cold": 6.010251364293135, "gbs_cold": 212.9364364782728}
+USDT:2026-12-15 18:35:00 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 18:35:00 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "out", "M": 8, "N": 2560, "K": 6144, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13287249207496643, "cos_vs_bf16": 0.9911572933197021, "diff_vs_cutlass": 0.0, "cold_us": 41.792, "cold_min_us": 41.215, "hot_us": 17.984, "hot_min_us": 17.76, "tflops_cold": 6.0216845329249615, "gbs_cold": 213.3415007656968}
+USDT:2026-12-15 18:35:00 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 18:35:00 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "out", "M": 8, "N": 2560, "K": 6144, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13287249207496643, "cos_vs_bf16": 0.9911572933197021, "diff_vs_cutlass": 0.0, "cold_us": 50.1095, "cold_min_us": 48.766, "hot_us": 32.8485, "hot_min_us": 32.481, "tflops_cold": 5.02216625589958, "gbs_cold": 177.92969397020525}
+USDT:2026-12-15 18:35:00 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 18:35:00 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "out", "M": 8, "N": 2560, "K": 6144, "backend": "cute-dsl", "first_call_s": 0.06, "err_vs_bf16": 0.13287249207496643, "cos_vs_bf16": 0.9911572933197021, "diff_vs_cutlass": 0.0, "cold_us": 38.817, "cold_min_us": 38.337, "hot_us": 7.728, "hot_min_us": 7.552, "tflops_cold": 6.483196537599506, "gbs_cold": 229.6923512893835}
+USDT:2026-12-15 18:35:00 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 18:35:00 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "out", "M": 4096, "N": 2560, "K": 6144, "backend": "cutlass", "first_call_s": 0.02, "err_vs_bf16": 0.13453873991966248, "cos_vs_bf16": 0.990964949131012, "cold_us": 384.85850000000005, "cold_min_us": 377.67499999999995, "hot_us": 375.07, "hot_min_us": 362.91, "tflops_cold": 334.7958246472404, "gbs_cold": 114.26188066523149}
+USDT:2026-12-15 18:35:00 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 18:35:00 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "out", "M": 4096, "N": 2560, "K": 6144, "backend": "auto", "first_call_s": 0.0, "auto_list": ["b12x", "cudnn", "cutlass"], "err_vs_bf16": 0.13453873991966248, "cos_vs_bf16": 0.990964949131012, "diff_vs_cutlass": 0.0, "cold_us": 480.617, "cold_min_us": 445.724, "hot_us": 452.28700000000003, "hot_min_us": 413.78999999999996, "tflops_cold": 268.09084755637025, "gbs_cold": 91.49625585445375}
+USDT:2026-12-15 18:35:00 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 18:35:00 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "out", "M": 4096, "N": 2560, "K": 6144, "backend": "b12x", "first_call_s": 0.0, "err_vs_bf16": 0.13453873991966248, "cos_vs_bf16": 0.990964949131012, "diff_vs_cutlass": 0.0, "cold_us": 480.46999999999997, "cold_min_us": 446.022, "hot_us": 452.00199999999995, "hot_min_us": 423.362, "tflops_cold": 268.1728700647283, "gbs_cold": 91.52424917268509}
+USDT:2026-12-15 18:35:00 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 18:35:00 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "out", "M": 4096, "N": 2560, "K": 6144, "backend": "cudnn", "first_call_s": 0.0, "err_vs_bf16": 0.13453873991966248, "cos_vs_bf16": 0.990964949131012, "diff_vs_cutlass": 0.0, "cold_us": 370.772, "cold_min_us": 365.79499999999996, "hot_us": 363.857, "hot_min_us": 358.81800000000004, "tflops_cold": 347.5155051622021, "gbs_cold": 118.60295815217978}
+/usr/local/lib/python3.12/dist-packages/flashinfer/gemm/kernels/sm12x_cute/raw.py:89: DSLDeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+  self.smem_capacity = utils.get_smem_capacity_in_bytes("sm_120")
+USDT:2026-12-15 18:35:00 1:1 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-15 18:35:00 1:1 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{"recipe": "nvfp4", "shape": "out", "M": 4096, "N": 2560, "K": 6144, "backend": "cute-dsl", "first_call_s": 0.0, "err_vs_bf16": 0.13453873991966248, "cos_vs_bf16": 0.990964949131012, "diff_vs_cutlass": 0.0, "cold_us": 417.19500000000005, "cold_min_us": 412.39500000000004, "hot_us": 425.5215, "hot_min_us": 420.162, "tflops_cold": 308.8460285478013, "gbs_cold": 105.4055202003859}
+wrote /out/results.json (20 rows)
+nanobind: leaked 48 instances!
+ - leaked instance 0x526d1180 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x537e7e30 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x5368f400 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x5237bc30 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0xed771710b4c8 of type "cudnn._compiled_module._OrderedBindingSchema"
+ - leaked instance 0x527759d0 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0xed77140d38a8 of type "cudnn._compiled_module.backend_graph"
+ - leaked instance 0x51181a50 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x517b7b60 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x52945dc0 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x511da340 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x51030a70 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0xed7714223bd8 of type "cudnn._compiled_module.backend_graph"
+ - leaked instance 0x51275500 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x538258d0 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x538bc380 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x5115dcc0 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0x53911bf0 of type "cudnn._compiled_module.tensor"
+ - leaked instance 0xed77141906b8 of type "cudnn._compiled_module.backend_graph"
+ - leaked instance 0xed76f753c2e8 of type "cudnn._compiled_module.DeclaredLayout"
+ - ... skipped remainder
+nanobind: leaked 36 keep_alive records!
+nanobind: leaked 14 types!
+ - leaked type "diagonal_alignment"
+ - leaked type "cudnn._compiled_module._OrderedBindingSchema"
+ - leaked type "reshape_mode"
+ - leaked type "build_plan_policy"
+ - leaked type "cudnn._compiled_module.tensor"
+ - leaked type "knob_type"
+ - leaked type "tensor_reordering"
+ - leaked type "cudnn._compiled_module.backend_graph"
+ - leaked type "moe_grouped_matmul_mode"
+ - leaked type "attention_implementation"
+ - ... skipped remainder
+nanobind: leaked 180 functions!
+ - leaked function "query_tensor_attributes_of_uid"
+ - leaked function "gelu"
+ - leaked function "get_knobs_for_engine"
+ - leaked function "cmp_lt"
+ - leaked function "bias"
+ - leaked function "leaky_relu_backward"
+ - leaked function "leaky_relu"
+ - leaked function "_execute_ordered"
+ - leaked function "erf"
+ - leaked function "batchnorm_inference"
+ - ... skipped remainder
+nanobind: this is likely caused by a reference counting issue in the binding code.
+See https://nanobind.readthedocs.io/en/latest/refleaks.htmlexit 0 -> /tmp/fi9457/r3-2bfec9d93d

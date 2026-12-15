@@ -1,0 +1,11 @@
+utc: 2026-12-15 18:02:11
+lane: 
+name, compute_cap, driver_version, utilization.gpu [%], clocks.current.sm [MHz], clocks.max.sm [MHz], temperature.gpu, power.draw [W]
+NVIDIA GB10, 12.1, 580.178.04, 0 %, 2411 MHz, 3003 MHz, 43, 11.92 W
+MemAvailable:   122111020 kB
+vllm_qwen38_next Up 2 weeks
+llamactl Up 5 weeks (healthy)
+dcgm-exporter Up 5 weeks
+node-exporter Up 5 weeks
+exit: 0
+(no Xid lines since 2026-12-15 17:55:06)

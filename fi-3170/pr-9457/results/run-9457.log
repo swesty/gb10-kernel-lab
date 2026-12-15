@@ -1,0 +1,11 @@
+[17:55:06] trees: /tmp/fi9457/trees/c-395df1e2b7 /tmp/fi9457/trees/c-2bfec9d93d /tmp/fi9457/trees/c-5a7d5b16d9 reps: 3
+[18:02:11] r1-395df1e2b7 exit=0 rows=20
+[18:06:59] r1-2bfec9d93d exit=0 rows=20
+[18:11:51] r1-5a7d5b16d9 exit=0 rows=20
+[18:16:38] r2-395df1e2b7 exit=0 rows=20
+[18:21:13] r2-2bfec9d93d exit=0 rows=20
+[18:25:53] r2-5a7d5b16d9 exit=0 rows=20
+[18:30:27] r3-395df1e2b7 exit=0 rows=20
+[18:35:03] r3-2bfec9d93d exit=0 rows=20
+[18:39:50] r3-5a7d5b16d9 exit=0 rows=20
+[18:39:50] DONE
