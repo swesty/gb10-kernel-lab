@@ -26,7 +26,7 @@ with teacher-forced log-probabilities, and the full set passed a mixed-load soak
 | [`reference/b12x-1.5.0/`](reference/b12x-1.5.0/) | Unmodified b12x source as deployed, for reading alongside the report |
 | [`upstream/`](upstream/) | Triage of the bugs and improvements for b12x and the vLLM fork, with issue drafts (checked against current upstream) |
 | `work/` | Raw working files from the investigation |
-| [`fi-3170/`](fi-3170/) | FlashInfer 0.7.7 on a DGX Spark with an RTX PRO 6000 control, for [flashinfer#3170](https://github.com/flashinfer-ai/flashinfer/issues/3170): `mm_fp4` / `mm_mxfp8` backend comparison, the b12x MoE tests, and two W4A16 MoE bugs (a cooperative launch the planner oversizes, a read past `packed_route_indices`) |
+| [`fi-3170/`](fi-3170/) | FlashInfer 0.7.7 on a DGX Spark with an RTX PRO 6000 control, for [flashinfer#3170](https://github.com/flashinfer-ai/flashinfer/issues/3170): `mm_fp4` / `mm_mxfp8` backend comparison, the b12x MoE tests, and two W4A16 MoE failures on GB10 (a cooperative launch too large, an out-of-bounds read), both from one bug in v0.7.7 that #10554 fixed on main |
 | [`qwen4-dflash2/`](qwen4-dflash2/) | **Separate project:** Qwen4-35B-A3B NVFP4 with RadixArk's DFlash2 drafter in vLLM (a two-file patch, serving recipe, test scripts and results from an RTX PRO 6000), plus a [guide to porting it to a DGX Spark](qwen4-dflash2/PORTING-DGX-SPARK.md) |
 
 Two large files are attached to the GitHub release instead of the tree: the 4-layer side-engine Nsight
