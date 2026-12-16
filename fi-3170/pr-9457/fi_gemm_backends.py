@@ -49,6 +49,7 @@ BACKENDS = {
 }
 DEV = torch.device("cuda", 0)
 MIN_AVAIL_GIB = 6.0
+PENDING_NAMES = []  # (record, recipe, shape, M, backend): kernel names, collected after all timing (--kernel-names)
 
 
 def mem_available_gib():
@@ -222,7 +223,10 @@ def run_one(p: Problem, backend, iters, cutlass_out, results, fh):
     rec["cos_vs_bf16"] = cosine(out, p.ref)
     if cutlass_out is not None:
         rec["diff_vs_cutlass"] = rel(out, cutlass_out)
-    rec["kernels"] = kernel_names(fn)
+    # No torch.profiler session before or between timings: on the RTX PRO 6000 (x86, driver 595) any earlier
+    # torch.profiler session in the process inflated every later cold-L2 CUPTI time 4x or more, while hot times and
+    # GB10 were unaffected (SHA-1265: the first row of each sweep was sane, every row after the first kernel_names()
+    # call was not). Kernel names are collected in main() after all timing.
     try:
         rec["cold_us"], rec["cold_min_us"] = bench(fn, True, iters)
         rec["hot_us"], rec["hot_min_us"] = bench(fn, False, iters)
@@ -230,6 +234,7 @@ def run_one(p: Problem, backend, iters, cutlass_out, results, fh):
         rec["gbs_cold"] = p.bytes_min() / (rec["cold_us"] * 1e3)
     except Exception as exc:  # noqa: BLE001
         rec["bench_error"] = f"{type(exc).__name__}: {str(exc)[:300]}"
+    PENDING_NAMES.append((rec, p.recipe, p.shape, p.m, backend))
     results.append(rec); fh.write(json.dumps(rec) + "\n"); fh.flush()
     print(json.dumps({k: v for k, v in rec.items() if k != "kernels"}), flush=True)
     return out
@@ -243,6 +248,7 @@ def main():
     ap.add_argument("--ms", default="1,8,32,128,1024,4096")
     ap.add_argument("--backends", default="", help="override the per-recipe backend list")
     ap.add_argument("--iters", type=int, default=30)
+    ap.add_argument("--kernel-names", action="store_true", help="record kernel names in a final pass after all timing")
     args = ap.parse_args()
 
     torch.backends.cuda.matmul.allow_tf32 = False
@@ -271,6 +277,16 @@ def main():
                             cutlass_out = out
                     del p
                     torch.cuda.empty_cache()
+    # kernel names, only now that no more timing follows (see run_one); each problem is rebuilt
+    if args.kernel_names:
+        for rec, recipe, shape, m, backend in PENDING_NAMES:
+            try:
+                p = Problem(recipe, shape, m)
+                rec["kernels"] = kernel_names(p.call(backend))
+                del p
+            except Exception as exc:  # noqa: BLE001
+                rec["kernels"] = [f"error: {type(exc).__name__}"]
+            torch.cuda.empty_cache()
     with open(args.json, "w") as f:
         json.dump(dict(environment=env, results=results), f, indent=1)
     print(f"wrote {args.json} ({len(results)} rows)", flush=True)

@@ -17,6 +17,7 @@ the difference against the cutlass output.
 | `summarize_9457.py` | `results/summary.md`: per build and shape, what `auto` ran, cold median and range, diff vs cutlass |
 | `clock-probe.sh`, `clock_windows.py` | SM clock and power sampled every 200 ms during b12x / cuDNN / b12x runs |
 | `results/r1..r3-<sha>/` | the interleaved runs; `r4-*` (base, b12x and cuDNN after an idle pause), `r5-*` + `clock-*` (clock sampling) |
+| `native_fp4_check.py`, `results/nativefp4b-<sha>/` | YaoleWu's follow-up on `302ca896d73`: (8, 96, 2560) with both packed operands as `torch.float4_e2m1fn_x2`; untuned auto picks and launches b12x, bit-identical to cutlass on `uint8` operands; `5a7d5b16` fails the native calls (`ValueError: Mismatched Tensor`) |
 | `placement_probe.py`, `ncu_placement.py` | one process, 10 copies of the operands at different addresses: per-copy timing, or per-copy Nsight Compute (time, SM clock, DRAM bytes read) |
 | `results/place-time-1/`, `results/place-ncu-1/`, `results/place-ncu-2/` | those runs (`place-ncu-*/summary.md`; `place.ncu-rep` and `place-raw.csv`) |
 
