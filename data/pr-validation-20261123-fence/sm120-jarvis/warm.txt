@@ -1,0 +1,15 @@
+warm T=16 patched stock:        39 us    21.6 TFLOPS  rel err 2.58e-03  bit-equal to BF16 ref 74.96%
+warm T=64 patched stock:        51 us    65.5 TFLOPS  rel err 2.65e-03  bit-equal to BF16 ref 76.43%
+warm T=256 patched stock:        59 us   226.0 TFLOPS  rel err 1.80e-03  bit-equal to BF16 ref 100.00%
+warm T=1024 patched stock:       207 us   259.5 TFLOPS  rel err 1.80e-03  bit-equal to BF16 ref 100.00%
+warm T=4096 patched stock:       690 us   311.2 TFLOPS  rel err 1.80e-03  bit-equal to BF16 ref 100.00%
+warm T=16 fenced stock:        48 us    17.4 TFLOPS  rel err 2.58e-03  bit-equal to BF16 ref 74.96%
+warm T=64 fenced stock:        52 us    64.3 TFLOPS  rel err 2.65e-03  bit-equal to BF16 ref 76.43%
+warm T=256 fenced stock:        59 us   225.9 TFLOPS  rel err 1.80e-03  bit-equal to BF16 ref 100.00%
+warm T=1024 fenced stock:       207 us   259.5 TFLOPS  rel err 1.80e-03  bit-equal to BF16 ref 100.00%
+warm T=4096 fenced stock:       691 us   310.7 TFLOPS  rel err 1.80e-03  bit-equal to BF16 ref 100.00%
+warm T=16 fallback stock:        41 us    20.5 TFLOPS  rel err 2.58e-03  bit-equal to BF16 ref 74.96%
+warm T=64 fallback stock:        51 us    65.5 TFLOPS  rel err 2.65e-03  bit-equal to BF16 ref 76.43%
+warm T=256 fallback stock:        59 us   225.9 TFLOPS  rel err 1.80e-03  bit-equal to BF16 ref 100.00%
+warm T=1024 fallback stock:       207 us   259.5 TFLOPS  rel err 1.80e-03  bit-equal to BF16 ref 100.00%
+warm T=4096 fallback stock:       692 us   310.2 TFLOPS  rel err 1.80e-03  bit-equal to BF16 ref 100.00%

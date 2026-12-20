@@ -1,0 +1,62 @@
+# Control bits around the first consumer release (Volta-through-Hopper encoding assumed for sm_120: wr_sb, rd_sb, wait mask, stall; '-' = none)
+
+== fenced, CUDA 13.4 inline-PTX branch (33d2f1b34ce4)
+08d0  wr_sb=- rd_sb=- wait=[3] stall=4  HMMA.16816.F32.BF16 R60, R48, R76, R60 ;
+08e0  wr_sb=1 rd_sb=- wait=[] stall=4  LDSM.16.M88.4 R108, [R157] ;
+08f0  wr_sb=2 rd_sb=- wait=[] stall=4  LDSM.16.M88.4 R96, [R157+0x800] ;
+0900  wr_sb=3 rd_sb=- wait=[] stall=1  LDSM.16.M88.4 R88, [R157+0x1000] ;
+0910  wr_sb=- rd_sb=- wait=[] stall=3  HMMA.16816.F32.BF16 R92, R48, R78, R92 ;
+0920  wr_sb=- rd_sb=- wait=[] stall=8  LDSM.16.M88.4 R76, [R157+0x2800] ;
+0930  wr_sb=- rd_sb=- wait=[] stall=11  HMMA.16816.F32.BF16 R12, R48, R84, R12 ;
+0940  wr_sb=- rd_sb=- wait=[] stall=1  HMMA.16816.F32.BF16 R16, R48, R86, R16 ;
+0950  wr_sb=4 rd_sb=- wait=[] stall=10  LDSM.16.M88.4 R84, [R157+0x1800] ;
+0960  wr_sb=- rd_sb=- wait=[] stall=11  HMMA.16816.F32.BF16 R20, R48, R80, R20 ;
+0970  wr_sb=- rd_sb=- wait=[] stall=1  HMMA.16816.F32.BF16 R24, R48, R82, R24 ;
+0980  wr_sb=5 rd_sb=- wait=[] stall=10  LDSM.16.M88.4 R80, [R157+0x2000] ;
+0990  wr_sb=- rd_sb=- wait=[0] stall=11  HMMA.16816.F32.BF16 R152, R48, R72, R152 ;
+09a0  wr_sb=- rd_sb=- wait=[] stall=1  HMMA.16816.F32.BF16 R148, R48, R74, R148 ;
+09b0  wr_sb=0 rd_sb=- wait=[] stall=10  LDSM.16.M88.4 R72, [R157+0x3000] ;
+09c0  wr_sb=- rd_sb=- wait=[] stall=1  HMMA.16816.F32.BF16 R40, R48, R10, R40 ;
+09d0  wr_sb=0 rd_sb=- wait=[] stall=2  LDSM.16.M88.4 R8, [R157+0x3800] ;
+09e0  wr_sb=- rd_sb=- wait=[0, 1, 2, 3, 4, 5] stall=1  NOP ;
+09f0  wr_sb=- rd_sb=- wait=[] stall=1  @!P1 SYNCS.ARRIVE.TRANS64.A1T0 RZ, [UR9+0x10], RZ ;
+0a00  wr_sb=0 rd_sb=- wait=[] stall=6  SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR9+0x8], R4 ;
+
+== patched, no fence (46d9d20ceb41)
+08b0  wr_sb=- rd_sb=- wait=[] stall=3  LOP3.LUT R40, R0, 0x1f, RZ, 0xc0, !PT ;
+08c0  wr_sb=1 rd_sb=- wait=[] stall=2  LDSM.16.M88.4 R104, [R68] ;
+08d0  wr_sb=- rd_sb=- wait=[] stall=1  ISETP.NE.U32.AND P1, PT, R40, RZ, PT ;
+08e0  wr_sb=- rd_sb=- wait=[] stall=1  HMMA.16816.F32.BF16 R60, R48, R80, R60 ;
+08f0  wr_sb=- rd_sb=- wait=[] stall=10  LDSM.16.M88.4 R40, [R157+0x3800] ;
+0900  wr_sb=- rd_sb=- wait=[] stall=1  HMMA.16816.F32.BF16 R8, R48, R82, R8 ;
+0910  wr_sb=- rd_sb=- wait=[] stall=10  LDSM.16.M88.4 R80, [R157+0x2000] ;
+0920  wr_sb=- rd_sb=- wait=[] stall=11  HMMA.16816.F32.BF16 R12, R48, R88, R12 ;
+0930  wr_sb=- rd_sb=- wait=[] stall=1  HMMA.16816.F32.BF16 R16, R48, R90, R16 ;
+0940  wr_sb=3 rd_sb=- wait=[] stall=10  LDSM.16.M88.4 R88, [R157+0x1000] ;
+0950  wr_sb=- rd_sb=- wait=[] stall=11  HMMA.16816.F32.BF16 R20, R48, R84, R20 ;
+0960  wr_sb=- rd_sb=- wait=[] stall=1  HMMA.16816.F32.BF16 R24, R48, R86, R24 ;
+0970  wr_sb=4 rd_sb=- wait=[] stall=10  LDSM.16.M88.4 R84, [R157+0x1800] ;
+0980  wr_sb=- rd_sb=- wait=[2] stall=11  HMMA.16816.F32.BF16 R28, R48, R72, R28 ;
+0990  wr_sb=- rd_sb=- wait=[] stall=1  HMMA.16816.F32.BF16 R32, R48, R74, R32 ;
+09a0  wr_sb=- rd_sb=- wait=[] stall=10  LDSM.16.M88.4 R72, [R157+0x3000] ;
+09b0  wr_sb=- rd_sb=- wait=[0] stall=11  HMMA.16816.F32.BF16 R152, R48, R76, R152 ;
+09c0  wr_sb=- rd_sb=- wait=[] stall=1  HMMA.16816.F32.BF16 R148, R48, R78, R148 ;
+09d0  wr_sb=0 rd_sb=- wait=[] stall=1  LDSM.16.M88.4 R76, [R157+0x2800] ;
+09e0  wr_sb=- rd_sb=- wait=[] stall=1  @!P1 SYNCS.ARRIVE.TRANS64.A1T0 RZ, [UR9+0x10], RZ ;
+09f0  wr_sb=2 rd_sb=- wait=[] stall=8  SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR9+0x8], R59 ;
+0a00  wr_sb=- rd_sb=- wait=[] stall=11  HMMA.16816.F32.BF16 R4, R48, R70, R4 ;
+
+== fallback, gate forced below 13.4 (74e3f93bed94)
+09b0  wr_sb=0 rd_sb=- wait=[] stall=10  LDSM.16.M88.4 R72, [R157+0x3000] ;
+09c0  wr_sb=- rd_sb=- wait=[] stall=1  HMMA.16816.F32.BF16 R40, R48, R10, R40 ;
+09d0  wr_sb=4 rd_sb=- wait=[] stall=1  LDSM.16.M88.4 R8, [R157+0x3800] ;
+09e0  wr_sb=- rd_sb=- wait=[] stall=6  MEMBAR.ALL.CTA ;
+09f0  wr_sb=5 rd_sb=- wait=[] stall=3  FENCE.VIEW.ASYNC.S ;
+0a00  wr_sb=- rd_sb=- wait=[] stall=11  HMMA.16816.F32.BF16 R32, R48, R70, R32 ;
+0a10  wr_sb=- rd_sb=- wait=[] stall=11  HMMA.16816.F32.BF16 R44, R48, R116, R44 ;
+0a20  wr_sb=- rd_sb=- wait=[] stall=11  HMMA.16816.F32.BF16 R48, R48, R118, R112 ;
+0a30  wr_sb=- rd_sb=- wait=[1] stall=11  HMMA.16816.F32.BF16 R52, R108, R104, R52 ;
+0a40  wr_sb=- rd_sb=- wait=[] stall=11  HMMA.16816.F32.BF16 R64, R108, R106, R64 ;
+0a50  wr_sb=- rd_sb=- wait=[] stall=11  HMMA.16816.F32.BF16 R60, R108, R96, R60 ;
+0a60  wr_sb=- rd_sb=- wait=[] stall=1  HMMA.16816.F32.BF16 R92, R108, R98, R92 ;
+0a70  wr_sb=- rd_sb=- wait=[5] stall=1  @!P1 SYNCS.ARRIVE.TRANS64.A1T0 RZ, [UR9+0x10], RZ ;

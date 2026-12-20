@@ -1,0 +1,60 @@
+r=1 T=16 patched stock:        39 us    21.6 TFLOPS  rel err 2.58e-03  bit-equal to BF16 ref 74.96%
+r=1 T=16 patched cuBLAS BF16 matmul (no epilogue):        18 us    45.6 TFLOPS
+r=1 T=16 fenced stock:        39 us    21.6 TFLOPS  rel err 2.58e-03  bit-equal to BF16 ref 74.96%
+r=1 T=16 fenced cuBLAS BF16 matmul (no epilogue):        18 us    45.6 TFLOPS
+r=1 T=16 fallback stock:        39 us    21.6 TFLOPS  rel err 2.58e-03  bit-equal to BF16 ref 74.96%
+r=1 T=16 fallback cuBLAS BF16 matmul (no epilogue):        18 us    45.6 TFLOPS
+r=1 T=64 patched stock:        51 us    65.5 TFLOPS  rel err 2.65e-03  bit-equal to BF16 ref 76.43%
+r=1 T=64 patched cuBLAS BF16 matmul (no epilogue):        25 us   136.5 TFLOPS
+r=1 T=64 fenced stock:        51 us    65.5 TFLOPS  rel err 2.65e-03  bit-equal to BF16 ref 76.43%
+r=1 T=64 fenced cuBLAS BF16 matmul (no epilogue):        25 us   136.5 TFLOPS
+r=1 T=64 fallback stock:        51 us    65.5 TFLOPS  rel err 2.65e-03  bit-equal to BF16 ref 76.43%
+r=1 T=64 fallback cuBLAS BF16 matmul (no epilogue):        25 us   136.5 TFLOPS
+r=1 T=256 patched stock:        61 us   218.5 TFLOPS  rel err 1.80e-03  bit-equal to BF16 ref 100.00%
+r=1 T=256 patched cuBLAS BF16 matmul (no epilogue):        49 us   273.1 TFLOPS
+r=1 T=256 fenced stock:        61 us   218.5 TFLOPS  rel err 1.80e-03  bit-equal to BF16 ref 100.00%
+r=1 T=256 fenced cuBLAS BF16 matmul (no epilogue):        49 us   272.9 TFLOPS
+r=1 T=256 fallback stock:        61 us   218.5 TFLOPS  rel err 1.80e-03  bit-equal to BF16 ref 100.00%
+r=1 T=256 fallback cuBLAS BF16 matmul (no epilogue):        49 us   273.1 TFLOPS
+r=1 T=1024 patched stock:       207 us   259.5 TFLOPS  rel err 1.80e-03  bit-equal to BF16 ref 100.00%
+r=1 T=1024 patched cuBLAS BF16 matmul (no epilogue):       154 us   349.6 TFLOPS
+r=1 T=1024 fenced stock:       207 us   259.6 TFLOPS  rel err 1.80e-03  bit-equal to BF16 ref 100.00%
+r=1 T=1024 fenced cuBLAS BF16 matmul (no epilogue):       154 us   349.6 TFLOPS
+r=1 T=1024 fallback stock:       207 us   259.5 TFLOPS  rel err 1.80e-03  bit-equal to BF16 ref 100.00%
+r=1 T=1024 fallback cuBLAS BF16 matmul (no epilogue):       154 us   349.6 TFLOPS
+r=1 T=4096 patched stock:       688 us   312.1 TFLOPS  rel err 1.80e-03  bit-equal to BF16 ref 100.00%
+r=1 T=4096 patched cuBLAS BF16 matmul (no epilogue):       543 us   395.7 TFLOPS
+r=1 T=4096 fenced stock:       688 us   312.1 TFLOPS  rel err 1.80e-03  bit-equal to BF16 ref 100.00%
+r=1 T=4096 fenced cuBLAS BF16 matmul (no epilogue):       543 us   395.7 TFLOPS
+r=1 T=4096 fallback stock:       692 us   310.2 TFLOPS  rel err 1.80e-03  bit-equal to BF16 ref 100.00%
+r=1 T=4096 fallback cuBLAS BF16 matmul (no epilogue):       543 us   395.7 TFLOPS
+r=2 T=16 fallback stock:        39 us    21.6 TFLOPS  rel err 2.58e-03  bit-equal to BF16 ref 74.96%
+r=2 T=16 fallback cuBLAS BF16 matmul (no epilogue):        18 us    45.6 TFLOPS
+r=2 T=16 fenced stock:        39 us    21.6 TFLOPS  rel err 2.58e-03  bit-equal to BF16 ref 74.96%
+r=2 T=16 fenced cuBLAS BF16 matmul (no epilogue):        18 us    45.6 TFLOPS
+r=2 T=16 patched stock:        39 us    21.6 TFLOPS  rel err 2.58e-03  bit-equal to BF16 ref 74.96%
+r=2 T=16 patched cuBLAS BF16 matmul (no epilogue):        18 us    45.6 TFLOPS
+r=2 T=64 fallback stock:        51 us    65.6 TFLOPS  rel err 2.65e-03  bit-equal to BF16 ref 76.43%
+r=2 T=64 fallback cuBLAS BF16 matmul (no epilogue):        25 us   136.5 TFLOPS
+r=2 T=64 fenced stock:        51 us    65.5 TFLOPS  rel err 2.65e-03  bit-equal to BF16 ref 76.43%
+r=2 T=64 fenced cuBLAS BF16 matmul (no epilogue):        25 us   136.7 TFLOPS
+r=2 T=64 patched stock:        51 us    65.5 TFLOPS  rel err 2.65e-03  bit-equal to BF16 ref 76.43%
+r=2 T=64 patched cuBLAS BF16 matmul (no epilogue):        25 us   136.7 TFLOPS
+r=2 T=256 fallback stock:        61 us   218.5 TFLOPS  rel err 1.80e-03  bit-equal to BF16 ref 100.00%
+r=2 T=256 fallback cuBLAS BF16 matmul (no epilogue):        49 us   273.1 TFLOPS
+r=2 T=256 fenced stock:        61 us   218.5 TFLOPS  rel err 1.80e-03  bit-equal to BF16 ref 100.00%
+r=2 T=256 fenced cuBLAS BF16 matmul (no epilogue):        49 us   273.1 TFLOPS
+r=2 T=256 patched stock:        61 us   218.5 TFLOPS  rel err 1.80e-03  bit-equal to BF16 ref 100.00%
+r=2 T=256 patched cuBLAS BF16 matmul (no epilogue):        49 us   273.1 TFLOPS
+r=2 T=1024 fallback stock:       207 us   259.5 TFLOPS  rel err 1.80e-03  bit-equal to BF16 ref 100.00%
+r=2 T=1024 fallback cuBLAS BF16 matmul (no epilogue):       154 us   349.6 TFLOPS
+r=2 T=1024 fenced stock:       205 us   262.1 TFLOPS  rel err 1.80e-03  bit-equal to BF16 ref 100.00%
+r=2 T=1024 fenced cuBLAS BF16 matmul (no epilogue):       154 us   349.5 TFLOPS
+r=2 T=1024 patched stock:       205 us   262.1 TFLOPS  rel err 1.80e-03  bit-equal to BF16 ref 100.00%
+r=2 T=1024 patched cuBLAS BF16 matmul (no epilogue):       154 us   349.6 TFLOPS
+r=2 T=4096 fallback stock:       692 us   310.2 TFLOPS  rel err 1.80e-03  bit-equal to BF16 ref 100.00%
+r=2 T=4096 fallback cuBLAS BF16 matmul (no epilogue):       545 us   394.2 TFLOPS
+r=2 T=4096 fenced stock:       688 us   312.1 TFLOPS  rel err 1.80e-03  bit-equal to BF16 ref 100.00%
+r=2 T=4096 fenced cuBLAS BF16 matmul (no epilogue):       545 us   394.2 TFLOPS
+r=2 T=4096 patched stock:       690 us   311.2 TFLOPS  rel err 1.80e-03  bit-equal to BF16 ref 100.00%
+r=2 T=4096 patched cuBLAS BF16 matmul (no epilogue):       543 us   395.7 TFLOPS

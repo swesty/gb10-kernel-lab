@@ -1,0 +1,5 @@
+085e37c9e282 arch=['sm_120a'] instrs=6128 consumer_releases=40 fenced_after_last_load=0 fence_kinds={} spec=['(3, 12, 3)']
+46d9d20ceb41 arch=['sm_120a'] instrs=6112 consumer_releases=40 fenced_after_last_load=0 fence_kinds={} spec=['(3, 12, 3)']
+6376e88a6f24 arch=['sm_120a'] instrs=6112 consumer_releases=40 fenced_after_last_load=0 fence_kinds={} spec=['(3, 12, 3)']
+cb773ff3ae50 arch=['sm_120a'] instrs=6112 consumer_releases=40 fenced_after_last_load=0 fence_kinds={} spec=['(3, 12, 3)']
+f220e5f5a6e0 arch=['sm_120a'] instrs=6112 consumer_releases=40 fenced_after_last_load=0 fence_kinds={} spec=['(3, 12, 3)']

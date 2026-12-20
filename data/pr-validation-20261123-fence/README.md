@@ -16,6 +16,10 @@ Two variants were run in fresh containers from image `06e0b04bcba1`, each with i
 - `pytest_fenced.txt`: `test_mtp_feedback_plus.py`, which is the upstream test file plus the new test, run on the fenced build. Result: 12 passed, 8 failed (the same 8 as without the change), 1 skipped.
 - `sass_check.txt` and `sass_check_patched.txt`: output of `sass_fenced.py` for every MTP GEMM kernel in each cache. For each consumer release, it checks that `MEMBAR` and then `FENCE.VIEW.ASYNC.S` come after the last shared-memory load of that k-block.
 
+## `sm120-jarvis/`: the same check on sm_120 (2026-11-24)
+
+Run on jarvis (RTX PRO 6000, sm_120a) in `vllm/vllm-openai:v0.34.0`, whose DSL reports `CUDA_VERSION` 13.4, so the gate's ≥ 13.4 inline-PTX branch is exercised there. The fallback branch is covered by a forced variant. Neither fence form changed time, registers or test results. See `sm120-jarvis/README.md`.
+
 ## `fence-ab-container/`: the first A/B, inside the serving container
 
 `make_fence_variant.py` builds a module copy in which `B12X_MTP_FENCE` selects the variant:

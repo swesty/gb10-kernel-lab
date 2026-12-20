@@ -1,0 +1,36 @@
+== patched
+085e37c9e282.sass releases=40 drained_by_scoreboard_wait=0 membar_fence=0
+46d9d20ceb41.sass releases=40 drained_by_scoreboard_wait=0 membar_fence=0
+6376e88a6f24.sass releases=40 drained_by_scoreboard_wait=0 membar_fence=0
+cb773ff3ae50.sass releases=40 drained_by_scoreboard_wait=0 membar_fence=0
+f220e5f5a6e0.sass releases=40 drained_by_scoreboard_wait=0 membar_fence=0
+== fenced
+026befd274f5.sass releases=40 drained_by_scoreboard_wait=40 membar_fence=0
+0a5d6a0e1509.sass releases=0 drained_by_scoreboard_wait=0 membar_fence=0
+29dcb59b3421.sass releases=40 drained_by_scoreboard_wait=40 membar_fence=0
+2d795bb70196.sass releases=40 drained_by_scoreboard_wait=40 membar_fence=0
+33d2f1b34ce4.sass releases=40 drained_by_scoreboard_wait=40 membar_fence=0
+46dbbe56bb6e.sass releases=40 drained_by_scoreboard_wait=40 membar_fence=0
+5333fb56b40d.sass releases=40 drained_by_scoreboard_wait=40 membar_fence=0
+6cc0aa233d1d.sass releases=40 drained_by_scoreboard_wait=40 membar_fence=0
+7089b92ba331.sass releases=40 drained_by_scoreboard_wait=40 membar_fence=0
+854e2ff6b530.sass releases=40 drained_by_scoreboard_wait=40 membar_fence=0
+a41001bd80d2.sass releases=40 drained_by_scoreboard_wait=40 membar_fence=0
+c2e33037833b.sass releases=40 drained_by_scoreboard_wait=40 membar_fence=0
+cda2d83782f9.sass releases=40 drained_by_scoreboard_wait=40 membar_fence=0
+e05b4c1c3d8b.sass releases=0 drained_by_scoreboard_wait=0 membar_fence=0
+== fallback
+03425fa8af30.sass releases=40 drained_by_scoreboard_wait=0 membar_fence=40
+1912b61870b1.sass releases=0 drained_by_scoreboard_wait=0 membar_fence=0
+277db35aacba.sass releases=0 drained_by_scoreboard_wait=0 membar_fence=0
+284023064a81.sass releases=40 drained_by_scoreboard_wait=0 membar_fence=40
+2f6896100202.sass releases=40 drained_by_scoreboard_wait=0 membar_fence=40
+4e5e41369f8d.sass releases=40 drained_by_scoreboard_wait=0 membar_fence=40
+74e3f93bed94.sass releases=40 drained_by_scoreboard_wait=0 membar_fence=40
+7a0d1cb53a3d.sass releases=40 drained_by_scoreboard_wait=0 membar_fence=40
+7c4589133c77.sass releases=40 drained_by_scoreboard_wait=0 membar_fence=40
+82961e65c905.sass releases=40 drained_by_scoreboard_wait=0 membar_fence=40
+83cb4038771c.sass releases=40 drained_by_scoreboard_wait=0 membar_fence=40
+a8c89af256eb.sass releases=40 drained_by_scoreboard_wait=0 membar_fence=40
+de30696ee993.sass releases=40 drained_by_scoreboard_wait=0 membar_fence=40
+ea5e128368f3.sass releases=40 drained_by_scoreboard_wait=0 membar_fence=40
